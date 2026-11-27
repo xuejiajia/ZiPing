@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "子平排盘追问输出",
+  "description": "基于本机会话的一轮追问回答；引用必须回查到会话已知书证，未回查标 supported=false。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "available", "provider", "is_mock", "session_id", "question",
+    "answer", "citations", "disclaimer", "warnings"
+  ],
+  "properties": {
+    "available": {"type": "boolean"},
+    "provider": {"enum": ["mock", "openai"]},
+    "is_mock": {"type": "boolean"},
+    "model": {"type": "string"},
+    "session_id": {"type": "string"},
+    "question": {"type": "string", "minLength": 1},
+    "answer": {"type": "string", "minLength": 1},
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["citation", "chunk_id", "line_start", "line_end", "quote"],
+        "properties": {
+          "citation": {"type": "string", "minLength": 1},
+          "chunk_id": {"type": "string", "minLength": 1},
+          "line_start": {"type": "integer", "minimum": 0},
+          "line_end": {"type": "integer", "minimum": 0},
+          "quote": {"type": "string"},
+          "supported": {"type": "boolean"}
+        }
+      }
+    },
+    "unsupported": {"type": "integer", "minimum": 0},
+    "turns": {"type": "integer", "minimum": 0},
+    "disclaimer": {"type": "string", "minLength": 1},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  }
+}

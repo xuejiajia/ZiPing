@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI 解读输入包",
+  "description": "engine.ai_input.build_ai_input 的结构化输出；只组装事实、候选与原文，不生成命理结论。",
+  "type": "object",
+  "required": [
+    "available", "version", "template", "input", "rules", "warnings", "chart",
+    "derived", "luck", "liunian", "retrieval", "coverage", "sections", "outline",
+    "constraints", "prompt", "prompt_chars"
+  ],
+  "properties": {
+    "available": {"const": true},
+    "version": {"type": "string", "minLength": 1},
+    "template": {"type": "string", "minLength": 1},
+    "input": {"type": "object"},
+    "rules": {"type": "object"},
+    "warnings": {"type": "array"},
+    "chart": {
+      "type": "object",
+      "required": ["pillars", "pillar_details", "day_master", "relations", "shensha"],
+      "additionalProperties": true
+    },
+    "derived": {
+      "type": "object",
+      "required": ["pattern", "climate", "strength", "bingyao", "conghua"],
+      "additionalProperties": true
+    },
+    "luck": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["direction", "direction_rule", "steps"],
+          "properties": {
+            "steps": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "type": "object",
+                "required": ["index", "ganzhi", "ten_star", "hidden_stems", "nayin",
+                             "terrain", "relations", "shensha", "start_age", "end_age",
+                             "start_date"],
+                "additionalProperties": true
+              }
+            }
+          },
+          "additionalProperties": true
+        }
+      ]
+    },
+    "liunian": {
+      "type": "object",
+      "required": ["start_year", "end_year", "rows"],
+      "properties": {
+        "start_year": {"type": "integer", "minimum": 1900, "maximum": 2100},
+        "end_year": {"type": "integer", "minimum": 1900, "maximum": 2100},
+        "rows": {"type": "array", "maxItems": 50}
+      },
+      "additionalProperties": true
+    },
+    "retrieval": {
+      "type": "object",
+      "required": ["available", "groups", "passages", "empty_queries", "counts"],
+      "properties": {
+        "available": {"type": "boolean"},
+        "groups": {"type": "array"},
+        "passages": {"type": "array"},
+        "empty_queries": {"type": "array"},
+        "counts": {
+          "type": "object",
+          "required": ["groups", "passages", "empty_queries"],
+          "properties": {
+            "groups": {"type": "integer", "minimum": 0},
+            "passages": {"type": "integer", "minimum": 0},
+            "empty_queries": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["sections", "passages", "groups", "empty_queries",
+                   "retrieval_available", "derived_available", "warnings", "prompt_chars", "liunian_years"],
+      "properties": {
+        "sections": {"const": 8},
+        "passages": {"type": "integer", "minimum": 0},
+        "groups": {"type": "integer", "minimum": 0},
+        "empty_queries": {"type": "integer", "minimum": 0},
+        "retrieval_available": {"type": "boolean"},
+        "derived_available": {"type": "boolean"},
+        "warnings": {"type": "integer", "minimum": 0},
+        "prompt_chars": {"type": "integer", "minimum": 1000},
+        "liunian_years": {"type": "integer", "minimum": 0, "maximum": 50},
+        "xiaoyun_steps": {"type": "integer", "minimum": 0, "maximum": 12},
+        "liuyue_months": {"type": "integer", "minimum": 0, "maximum": 24},
+        "liuri_days": {"type": "integer", "minimum": 0, "maximum": 90},
+        "activation_hits": {"type": "integer", "minimum": 0},
+        "position_hits": {"type": "integer", "minimum": 0},
+        "hehua_hits": {"type": "integer", "minimum": 0},
+        "review_kin_roles": {"type": "integer", "minimum": 0},
+        "review_conflicts": {"type": "integer", "minimum": 0},
+        "review_medicine": {"type": "integer", "minimum": 0},
+        "review_activations": {"type": "integer", "minimum": 0},
+        "adjudication_available": {"type": "boolean"},
+        "adjudication_confidence": {"enum": ["high", "medium", "low"]}
+      },
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["number", "title"],
+        "properties": {
+          "number": {"type": "integer", "minimum": 1, "maximum": 8},
+          "title": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "outline": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["number", "title", "summary"],
+        "properties": {
+          "number": {"type": "integer", "minimum": 1, "maximum": 8},
+          "title": {"type": "string", "minLength": 1},
+          "summary": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "constraints": {"type": "array", "minItems": 5, "items": {"type": "string"}},
+    "prompt": {"type": "string", "minLength": 1000},
+    "prompt_chars": {"type": "integer", "minimum": 1000},
+    "source_manifest": {"type": "object"}
+  },
+  "additionalProperties": true
+}

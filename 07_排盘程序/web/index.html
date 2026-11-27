@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="离线本地四柱排盘台：规则可配置，计算过程可追溯。">
+  <title>子平排盘台</title>
+  <link rel="stylesheet" href="/style.css?v=20261127a">
+  <script src="/app.js?v=20261127a" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">子</span>
+      <div>
+        <h1>子平排盘台</h1>
+        <p>四柱计算 · 规则留痕 · 本地离线</p>
+      </div>
+    </div>
+    <div class="header-side">
+      <nav class="header-links" aria-label="快捷跳转">
+        <a href="#api-settings">接口设置</a>
+        <a href="#session-history">会话历史</a>
+        <a href="#case-bank">命例库</a>
+      </nav>
+      <span class="local-badge"><span class="status-dot"></span>仅本机运行</span>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">历法为算，古籍为参</p>
+      <h2 id="intro-title">先把四柱算清楚，再谈解释。</h2>
+      <p>每张命盘都回显采用的规则、节气时刻、真太阳时修正和起运间隔。排盘结果用于传统文化研习，不构成现实决策依据。</p>
+    </section>
+
+    <section class="panel form-panel" aria-labelledby="birth-title">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">01 / 出生信息</p>
+          <h2 id="birth-title">输入出生时刻</h2>
+        </div>
+        <button type="button" id="load-example" class="button ghost small">载入示例</button>
+      </div>
+
+      <form id="chart-form">
+        <fieldset class="field-block">
+          <legend>历法</legend>
+          <div class="segmented">
+            <label><input type="radio" name="calendar" value="gregorian" checked><span>公历</span></label>
+            <label><input type="radio" name="calendar" value="traditional_lunar"><span>农历</span></label>
+          </div>
+          <label class="inline-check lunar-only" hidden>
+            <input type="checkbox" id="leap-month"> 闰月
+          </label>
+        </fieldset>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="birth-date">出生日期</label>
+            <input id="birth-date" name="birth-date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="birth-time">出生时间 <span class="muted">精确到秒</span></label>
+            <input id="birth-time" name="birth-time" type="time" step="1" required>
+          </div>
+          <div class="field">
+            <label for="gender">性别 <span class="muted">用于大运顺逆</span></label>
+            <select id="gender" name="gender">
+              <option value="male">男</option>
+              <option value="female">女</option>
+              <option value="unknown">不指定</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timezone">时区</label>
+            <select id="timezone" name="timezone" required>
+              <option value="Asia/Shanghai" selected>北京时间</option>
+              <option value="Asia/Chongqing">重庆时间</option>
+              <option value="Asia/Harbin">哈尔滨时间</option>
+              <option value="Asia/Urumqi">乌鲁木齐时间</option>
+              <option value="Asia/Hong_Kong">香港时间</option>
+              <option value="Asia/Macau">澳门时间</option>
+              <option value="Asia/Taipei">台北时间</option>
+              <option value="UTC">世界标准时间</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field city-field">
+          <label for="city-name">出生地</label>
+          <input id="city-name" name="city-name" type="text" list="city-list" autocomplete="off" placeholder="输入省／市／县区名，如“郑州”“义乌”“朝阳”">
+          <datalist id="city-list"></datalist>
+          <p id="city-hint" class="field-hint">内置全国省级、地级与县级行政区驻地近似坐标（共 3,200 余条），同名地点在括号内标上级；乡镇或高精度需求请手填经度。</p>
+        </div>
+
+        <div class="form-grid coordinates">
+          <div class="field">
+            <label for="latitude">纬度 <span class="muted">北纬为正</span></label>
+            <input id="latitude" name="latitude" type="number" min="-90" max="90" step="0.0001" required>
+          </div>
+          <div class="field">
+            <label for="longitude">经度 <span class="muted">东经为正</span></label>
+            <input id="longitude" name="longitude" type="number" min="-180" max="180" step="0.0001" required>
+          </div>
+          <div class="field location-readout">
+            <span class="mini-label">当前地点</span>
+            <strong id="location-readout">未选择</strong>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+        <div class="section-heading compact">
+          <div>
+            <p class="step-label">02 / 规则</p>
+            <h2>选择排盘口径</h2>
+          </div>
+          <label class="inline-check compare-check">
+            <input type="checkbox" id="compare"> 并排显示另一规则
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="rule-set">规则集</label>
+          <select id="rule-set" name="rule-set"></select>
+          <p id="rule-note" class="field-hint"></p>
+        </div>
+
+        <details class="advanced">
+          <summary>展开高级规则</summary>
+          <div class="form-grid advanced-grid">
+            <div class="field">
+              <label for="year-boundary">年界</label>
+              <select id="year-boundary" data-rule="year_boundary"></select>
+            </div>
+            <div class="field">
+              <label for="month-boundary">月界</label>
+              <select id="month-boundary" data-rule="month_boundary"></select>
+            </div>
+            <div class="field">
+              <label for="day-boundary">日界</label>
+              <select id="day-boundary" data-rule="day_boundary"></select>
+            </div>
+            <div class="field">
+              <label for="hour-policy">时辰来源</label>
+              <select id="hour-policy" data-rule="hour_policy"></select>
+            </div>
+            <div class="field">
+              <label for="direction-rule">大运顺逆</label>
+              <select id="direction-rule" data-rule="direction_rule"></select>
+            </div>
+            <div class="field">
+              <label for="start-age-rule">起运换算</label>
+              <select id="start-age-rule" data-rule="start_age_rule"></select>
+            </div>
+            <div class="field">
+              <label for="liunian-start">流年起始年</label>
+              <input id="liunian-start" type="number" min="1900" max="2100" step="1" placeholder="留空取当前年">
+            </div>
+            <div class="field">
+              <label for="liunian-end">流年结束年</label>
+              <input id="liunian-end" type="number" min="1900" max="2100" step="1" placeholder="留空取起年 + 9">
+            </div>
+            <div class="field fine-time-field">
+              <label>细时间粒度 <span class="muted">默认关闭，只补结构</span></label>
+              <div class="fine-time-toggles">
+                <label class="inline-check"><input type="checkbox" id="fine-xiaoyun"> 小运</label>
+                <label class="inline-check"><input type="checkbox" id="fine-liuyue"> 流月</label>
+                <label class="inline-check"><input type="checkbox" id="fine-liuri"> 流日</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="liuyue-year">流月起始年</label>
+              <input id="liuyue-year" type="number" min="1900" max="2100" step="1" placeholder="留空取当前年">
+            </div>
+            <div class="field">
+              <label for="liuyue-months">流月个数 <span class="muted">1–24</span></label>
+              <input id="liuyue-months" type="number" min="1" max="24" step="1" value="12">
+            </div>
+            <div class="field">
+              <label for="liuri-start">流日起始日</label>
+              <input id="liuri-start" type="date">
+            </div>
+            <div class="field">
+              <label for="liuri-days">流日天数 <span class="muted">1–90</span></label>
+              <input id="liuri-days" type="number" min="1" max="90" step="1" value="30">
+            </div>
+            <div class="field verdict-field">
+              <label for="verdict-enabled">断语层 <span class="muted">解释层推论，默认关闭</span></label>
+              <label class="inline-check"><input type="checkbox" id="verdict-enabled"> 启用古籍规则断语</label>
+              <p class="field-hint">按性别规则集（男命财为妻／女命官杀为夫）与主题输出古籍推论；非事实、不可证伪、不作现实决策依据。</p>
+            </div>
+          </div>
+        </details>
+
+        <div class="form-actions">
+          <button type="submit" id="cast-button" class="button primary">开始排盘</button>
+          <span id="form-status" class="form-status" role="status" aria-live="polite">等待输入</span>
+        </div>
+      </form>
+    </section>
+
+    <div id="error-box" class="error-box" role="alert" hidden></div>
+
+    <section id="results" class="results" aria-live="polite" hidden>
+      <div class="result-toolbar">
+        <div>
+          <p class="step-label">排盘结果</p>
+          <h2 id="result-title">命盘</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="lore-open" class="button ghost small">查原文</button>
+          <button type="button" id="copy-json" class="button ghost small">复制数据</button>
+          <button type="button" id="download-json" class="button ghost small">下载数据</button>
+          <button type="button" id="print-result" class="button ghost small">打印</button>
+        </div>
+      </div>
+      <div id="primary-result"></div>
+      <div id="comparison-result"></div>
+    </section>
+
+    <section id="lore" class="panel lore-panel" aria-labelledby="lore-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="step-label">03 / 古籍依据</p>
+          <h2 id="lore-title">按流派查原文</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="lore-context" class="button ghost small">按本盘生成依据</button>
+          <button type="button" id="lore-copy" class="button ghost small">复制上下文</button>
+          <button type="button" id="lore-close" class="button ghost small">收起</button>
+        </div>
+      </div>
+      <p class="field-hint">
+        检索式只由盘面事实生成（日主、月令、十神、合冲刑害），不判定格局、不合成用神。
+        同一版本族只列首选本；引用精确到行号，可直接回查原书。
+      </p>
+      <form id="lore-search" class="lore-search">
+        <input id="lore-query" type="search" placeholder="直接查条文，例如「伤官见官」「正月庚金」" aria-label="检索词">
+        <select id="lore-school" aria-label="流派">
+          <option value="">全部流派</option>
+        </select>
+        <button type="submit" class="button primary small">检索</button>
+      </form>
+      <div class="lore-toolbar">
+        <label class="lore-toggle">
+          <input type="checkbox" id="lore-simplified">
+          显示简体转写
+        </label>
+          <label class="lore-toggle">
+            <input type="checkbox" id="lore-variant-diff">
+            显示同源逐字异文
+          </label>
+        <span class="field-hint">引用行号始终对应原书原文；简体仅作阅读辅助。</span>
+      </div>
+      <p id="lore-status" class="form-status" role="status" aria-live="polite"></p>
+      <div id="lore-results" class="lore-results"></div>
+    </section>
+
+    <details id="appendix" class="appendix">
+      <summary class="appendix-summary">
+        <span class="step-label">04 / 设置与评分基准</span>
+        <strong>模型接口设置 · 命例对照样本库</strong>
+        <span class="appendix-hint">默认收起，不影响排盘与解读</span>
+      </summary>
+
+    <section id="api-settings" class="panel api-panel" aria-labelledby="api-title">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">模型接口</p>
+          <h2 id="api-title">API 接口设置</h2>
+        </div>
+        <span id="api-state" class="badge">未配置</span>
+      </div>
+      <p class="field-hint">
+        凭据只保存在本机用户目录（<code id="api-storage">—</code>），不写入项目／同步盘、不回显、不写服务端日志。
+        网页只显示脱敏值；请求只从本机发往你填写的接口。调用真实模型可能产生费用；不选外部模型稿时一律本地结构稿，不联网。
+      </p>
+      <div class="form-grid api-grid">
+        <div class="field">
+          <label for="api-base-url">Base URL <span class="muted">OpenAI 兼容</span></label>
+          <input id="api-base-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.example.com/v1">
+        </div>
+        <div class="field">
+          <label for="api-model">模型名称</label>
+          <input id="api-model" type="text" autocomplete="off" spellcheck="false" placeholder="例如 gpt-4o-mini">
+        </div>
+        <div class="field">
+          <label for="api-key">API Key <span class="muted">仅本机保存</span></label>
+          <input id="api-key" type="password" autocomplete="new-password" spellcheck="false" placeholder="留空则沿用已保存的密钥">
+        </div>
+        <div class="field">
+          <label for="api-timeout">请求超时 <span class="muted">秒</span></label>
+          <input id="api-timeout" type="number" min="3" max="180" step="1" value="120">
+        </div>
+      </div>
+      <div class="form-actions api-actions">
+        <button type="button" id="api-save" class="button primary small">保存设置</button>
+        <button type="button" id="api-test" class="button ghost small">测试连接</button>
+        <button type="button" id="api-clear" class="button ghost small">清除本机凭据</button>
+        <span id="api-status" class="form-status" role="status" aria-live="polite"></span>
+      </div>
+      <p id="api-detail" class="field-hint"></p>
+    </section>
+
+    <section id="session-history" class="panel session-panel" aria-labelledby="session-title">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">本机记录</p>
+          <h2 id="session-title">会话历史</h2>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" id="sessions-refresh" class="button ghost small">刷新</button>
+          <button type="button" id="sessions-clear" class="button ghost small">清空历史</button>
+        </div>
+      </div>
+      <p class="field-hint">历史快照只存于本机用户目录，可恢复排盘、解读、追问和评分；不会上传到外部服务。</p>
+      <div id="sessions-list" class="sessions-list"></div>
+      <div id="sessions-detail" class="session-detail" hidden></div>
+      <p id="sessions-status" class="form-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="case-bank" class="panel case-panel" aria-labelledby="case-title">
+      <div class="section-heading">
+        <div>
+          <p class="step-label">评分基准</p>
+          <h2 id="case-title">命例对照样本库</h2>
+        </div>
+        <span id="case-bank-badge" class="badge">载入中</span>
+      </div>
+      <p class="field-hint">
+        从 720 条古籍命例分层抽样，含 29 处已定谳校勘。命例只有四柱与大运，<strong>没有出生日期，不能排盘</strong>；
+        本面板只用于校勘事实核对与解释层质量评分，不产出命理结论、不合成唯一用神。
+      </p>
+      <div id="case-bank-summary" class="case-summary"></div>
+      <div class="form-grid case-grid">
+        <div class="field">
+          <label for="case-sample">选择样本</label>
+          <select id="case-sample"></select>
+        </div>
+        <div class="field">
+          <label for="case-filter">筛选</label>
+          <select id="case-filter">
+            <option value="all">全部样本</option>
+            <option value="errata">只看含校勘项</option>
+            <option value="clean">只看干净样本</option>
+          </select>
+        </div>
+      </div>
+      <div id="case-sample-card" class="case-card"></div>
+      <details class="case-rubric" open>
+        <summary>五维评分基准（1–5 分）</summary>
+        <div id="case-rubric"></div>
+      </details>
+      <p id="case-status" class="form-status" role="status" aria-live="polite"></p>
+    </section>
+    </details>
+
+    <noscript>
+      <p class="error-box">此页面需要浏览器脚本支持；也可直接使用排盘接口，或运行校验脚本。</p>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <span>子平排盘台 · 本地计算，不上传出生信息</span>
+    <span>程序结果可复核，古籍解释需另查出处</span>
+  </footer>
+</body>
+</html>

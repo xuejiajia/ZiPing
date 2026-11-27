@@ -1,0 +1,45 @@
+{
+  "rule_set_id": "alternative_comparison",
+  "version": "0.2.0",
+  "created_at": "2026-11-24",
+  "notes": "用于与子平参考配置并排比较，不应覆盖主结果。",
+  "calendar": {
+    "input_calendar": "gregorian",
+    "year_boundary": "lunar_new_year",
+    "month_boundary": "lunar_month",
+    "day_boundary": "zi_start",
+    "hour_policy": "true_solar_time"
+  },
+  "timezone": {
+    "require_iana_name": true,
+    "default": "Asia/Shanghai",
+    "historical_dst": "use_timezone_database"
+  },
+  "solar_terms": {
+    "provider": "tyme4py_shouxing",
+    "longitude_target_degrees": 15,
+    "store_event_timestamp": true,
+    "event_time_zone": "UTC+8"
+  },
+  "day_pillar": {
+    "anchor_required": true,
+    "algorithm_version": "tyme4py_1.5.1",
+    "return_candidate_for_boundary": true
+  },
+  "true_solar_time": {
+    "enabled": true,
+    "standard_meridian_policy": "timezone_utc_offset_times_15",
+    "store_correction_details": true
+  },
+  "luck": {
+    "direction_rule": "yang_male_yin_female_forward",
+    "start_age_rule": "lunar_sect1",
+    "store_intermediate_values": true,
+    "return_alternative_rule_result": true
+  },
+  "warnings": {
+    "solar_term_boundary_minutes": 120,
+    "zi_boundary_minutes": 120,
+    "true_solar_time_changes_hour": true
+  }
+}

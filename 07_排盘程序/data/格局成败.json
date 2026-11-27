@@ -1,0 +1,1441 @@
+{
+  "version": "1.0",
+  "built_at": "2026-11-25T10:43:22",
+  "source": {
+    "book": "子平真诠评注",
+    "book_id": "ziping_zhenquan_pingzhu",
+    "chapter": "9、论用神成败救应",
+    "line_start": 1619,
+    "line_end": 1855,
+    "note": "成、败、带忌、救应四层取自原章；条件化只保留可计算的显性标志，位置轻重与会合变化仍留解释层。"
+  },
+  "confidence": "规则命中（粗判）",
+  "status_definitions": {
+    "成格": "成格条件命中，败格条件未命中。",
+    "成中有败": "成格与败格条件同时命中；有救应条目者标“见救应”。",
+    "败中有成": "败格条件命中，同时命中救应条件。",
+    "破格": "败格条件命中，未见救应条件。",
+    "待核": "成、败、救应条件均未命中，须人工复核。"
+  },
+  "patterns": [
+    {
+      "ge": "正官格",
+      "aliases": [
+        "正官格"
+      ],
+      "cheng": [
+        {
+          "id": "guan_cai_yin",
+          "label": "官逢财印，两不相碍",
+          "check": "有财或印；身旺财生官、身弱印化官；财印并见时不直接相邻",
+          "when": {
+            "any": [
+              {
+                "all": [
+                  "has_cai",
+                  "strength_not_weak"
+                ]
+              },
+              {
+                "all": [
+                  "has_yin",
+                  "strength_not_strong"
+                ]
+              },
+              {
+                "all": [
+                  "has_cai",
+                  "has_yin",
+                  "cai_yin_not_adjacent"
+                ]
+              }
+            ]
+          },
+          "text": "官格以财生官、印化官为成；财印并见须位置妥贴，不能相邻相克。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "guan_shang",
+          "label": "官逢伤克",
+          "check": "命中正官，又见伤官",
+          "when": {
+            "all": [
+              "guan_shang"
+            ]
+          },
+          "text": "伤官克官，官星被制。"
+        },
+        {
+          "id": "guan_chong",
+          "label": "官星刑冲破害",
+          "check": "月支或官星所在支见冲、刑、害、破",
+          "when": {
+            "all": [
+              "has_guan",
+              "month_bad_relation"
+            ]
+          },
+          "text": "刑冲破害以冲为重，官格受损。"
+        },
+        {
+          "id": "guan_he",
+          "label": "官星被合",
+          "check": "正官透干，被另一透干合去",
+          "when": {
+            "all": [
+              "has_guan",
+              "guan_combined"
+            ]
+          },
+          "text": "官星被合，官气不清。"
+        },
+        {
+          "id": "guan_sha_mixed",
+          "label": "官煞混杂",
+          "check": "正官与七杀并见",
+          "when": {
+            "all": [
+              "guan_sha_mixed"
+            ]
+          },
+          "text": "官煞混杂，须合煞或制煞以清。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "guan_shang_yin",
+          "label": "官逢伤透印以解",
+          "check": "官格见伤，印星透干制伤护官",
+          "when": {
+            "all": [
+              "guan_shang",
+              "yin_visible"
+            ]
+          },
+          "text": "透印制伤，去病护官。"
+        },
+        {
+          "id": "guan_sha_he",
+          "label": "杂煞合煞以清",
+          "check": "官煞混杂，七杀透干被合",
+          "when": {
+            "all": [
+              "guan_sha_mixed",
+              "sha_combined"
+            ]
+          },
+          "text": "合去七杀，官星自清。"
+        },
+        {
+          "id": "guan_chong_he",
+          "label": "刑冲会合以解",
+          "check": "月支见冲刑，又有六合、三合、三会解冲",
+          "when": {
+            "all": [
+              "month_bad_relation",
+              "month_relation_resolved"
+            ]
+          },
+          "text": "会合解冲，破而得救。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    },
+    {
+      "ge": "财格",
+      "aliases": [
+        "正财格",
+        "偏财格"
+      ],
+      "cheng": [
+        {
+          "id": "cai_guan",
+          "label": "财旺生官",
+          "check": "财星与正官并见，日主不弱",
+          "when": {
+            "all": [
+              "cai_guan",
+              "strength_not_weak"
+            ]
+          },
+          "text": "财旺自生官，财格成。"
+        },
+        {
+          "id": "cai_shi_bi",
+          "label": "财逢食生而身强带比",
+          "check": "财、食神、比劫并见，日主偏强",
+          "when": {
+            "all": [
+              "shi_cai",
+              "strength_strong",
+              "has_bijie"
+            ]
+          },
+          "text": "食神泄秀转而生财，比劫不专夺财。"
+        },
+        {
+          "id": "cai_yin",
+          "label": "财格透印而位置妥贴",
+          "check": "财与印俱透，不相邻，或中间隔官星",
+          "when": {
+            "all": [
+              "cai_visible",
+              "yin_visible",
+              {
+                "any": [
+                  "cai_yin_not_adjacent",
+                  "cai_yin_separated_by_guan"
+                ]
+              }
+            ]
+          },
+          "text": "财印两不相克，财格成。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "cai_light_bijie",
+          "label": "财轻比重",
+          "check": "财星占比低，比劫占比高",
+          "when": {
+            "all": [
+              "cai_light",
+              "bijie_heavy"
+            ]
+          },
+          "text": "财被分夺。"
+        },
+        {
+          "id": "cai_sha",
+          "label": "财透七煞",
+          "check": "财星透干，七杀也透干",
+          "when": {
+            "all": [
+              "cai_visible",
+              "sha_visible"
+            ]
+          },
+          "text": "财不为自己所用，反党煞克身。"
+        },
+        {
+          "id": "cai_he",
+          "label": "财星被合",
+          "check": "财星透干，被另一透干合去",
+          "when": {
+            "all": [
+              "has_cai",
+              "cai_combined"
+            ]
+          },
+          "text": "财被合去，气势不流通。"
+        },
+        {
+          "id": "cai_yin_adjacent",
+          "label": "财印相邻相克",
+          "check": "财星与印星透干且直接相邻",
+          "when": {
+            "all": [
+              "cai_yin_adjacent"
+            ]
+          },
+          "text": "财印相碍，位置不贴。"
+        },
+        {
+          "id": "cai_jie",
+          "label": "财逢劫",
+          "check": "财与比劫并见，不见食伤化劫",
+          "when": {
+            "all": [
+              "cai_bijie",
+              "no_shishang"
+            ]
+          },
+          "text": "比劫争财。"
+        },
+        {
+          "id": "cai_guan_weak",
+          "label": "身弱透官",
+          "check": "财官并见而日主偏弱",
+          "when": {
+            "all": [
+              "cai_guan",
+              "strength_weak"
+            ]
+          },
+          "text": "身弱不能任财官，成中有败。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "cai_jie_shi",
+          "label": "财逢劫透食以化",
+          "check": "财、比劫并见，食伤透干",
+          "when": {
+            "all": [
+              "cai_bijie",
+              "shishang_visible"
+            ]
+          },
+          "text": "比劫生食，转而生财。"
+        },
+        {
+          "id": "cai_sha_shi",
+          "label": "财逢煞而食神制煞以生财",
+          "check": "财、七杀并见，食神透干",
+          "when": {
+            "all": [
+              "cai_sha",
+              "shi_visible"
+            ]
+          },
+          "text": "食神制煞，财不受党。"
+        },
+        {
+          "id": "cai_sha_he",
+          "label": "存财而合煞",
+          "check": "财、七杀并见，七杀被合",
+          "when": {
+            "all": [
+              "cai_sha",
+              "sha_combined"
+            ]
+          },
+          "text": "合煞以存财。"
+        },
+        {
+          "id": "cai_jie_guan",
+          "label": "透官制劫",
+          "check": "财、比劫并见，正官透干",
+          "when": {
+            "all": [
+              "cai_bijie",
+              "guan_visible"
+            ]
+          },
+          "text": "官制比劫，财得保全。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    },
+    {
+      "ge": "印格",
+      "aliases": [
+        "正印格",
+        "偏印格"
+      ],
+      "cheng": [
+        {
+          "id": "yin_sha",
+          "label": "印轻逢煞",
+          "check": "印星偏轻，七杀并见",
+          "when": {
+            "all": [
+              "yin_light",
+              "yin_sha"
+            ]
+          },
+          "text": "煞生印，煞印相生。"
+        },
+        {
+          "id": "yin_guan",
+          "label": "官印双全",
+          "check": "印与正官并见",
+          "when": {
+            "all": [
+              "yin_guan"
+            ]
+          },
+          "text": "官生印，印生身。"
+        },
+        {
+          "id": "yin_shi",
+          "label": "身印两旺而用食伤泄气",
+          "check": "日主偏强、印重，食伤并见",
+          "when": {
+            "all": [
+              "strength_strong",
+              "yin_heavy",
+              "yin_shi"
+            ]
+          },
+          "text": "印旺身强，以食伤泄秀。"
+        },
+        {
+          "id": "yin_duo_cai",
+          "label": "印多逢财而财透根轻",
+          "check": "印重，财星透而根轻",
+          "when": {
+            "all": [
+              "yin_heavy",
+              "cai_visible_light"
+            ]
+          },
+          "text": "去其有余，补其不足。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "yin_qing_cai",
+          "label": "印轻逢财",
+          "check": "印星偏轻，财星并见",
+          "when": {
+            "all": [
+              "yin_light",
+              "has_cai"
+            ]
+          },
+          "text": "财破印。"
+        },
+        {
+          "id": "yin_zhong_sha",
+          "label": "身强印重而透煞",
+          "check": "日主偏强、印重，七杀透干",
+          "when": {
+            "all": [
+              "strength_strong",
+              "yin_heavy",
+              "sha_visible"
+            ]
+          },
+          "text": "煞生印、印生身，旺无极。"
+        },
+        {
+          "id": "yin_cai_adjacent",
+          "label": "财印相邻相克",
+          "check": "财星与印星透干且直接相邻",
+          "when": {
+            "all": [
+              "cai_yin_adjacent"
+            ]
+          },
+          "text": "财印相碍。"
+        },
+        {
+          "id": "yin_he",
+          "label": "印星被合",
+          "check": "印星透干，被另一透干合去",
+          "when": {
+            "all": [
+              "has_yin",
+              "yin_combined"
+            ]
+          },
+          "text": "印被合去，生身无力。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "yin_cai_jie",
+          "label": "印逢财而劫财以解",
+          "check": "印、财并见，比劫透干",
+          "when": {
+            "all": [
+              "yin_cai",
+              "bijie_visible"
+            ]
+          },
+          "text": "劫财制财，护印。"
+        },
+        {
+          "id": "yin_cai_he",
+          "label": "合财以存印",
+          "check": "印、财并见，财星被合",
+          "when": {
+            "all": [
+              "yin_cai",
+              "cai_combined"
+            ]
+          },
+          "text": "合去财星，印得保全。"
+        },
+        {
+          "id": "yin_cai_guan",
+          "label": "透官隔财",
+          "check": "财印俱透，中间隔官星",
+          "when": {
+            "all": [
+              "cai_yin_separated_by_guan"
+            ]
+          },
+          "text": "官星间隔，财印不相碍。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    },
+    {
+      "ge": "食神格",
+      "aliases": [
+        "食神格"
+      ],
+      "cheng": [
+        {
+          "id": "shi_cai",
+          "label": "食神生财",
+          "check": "食神与财星并见",
+          "when": {
+            "all": [
+              "shi_cai"
+            ]
+          },
+          "text": "食神泄秀，转而生财。"
+        },
+        {
+          "id": "shi_sha_yin",
+          "label": "食带煞而无财，弃食就煞而透印",
+          "check": "食神、七杀并见，无财，印星透干",
+          "when": {
+            "all": [
+              "shi_sha",
+              "no_cai",
+              "yin_visible"
+            ]
+          },
+          "text": "弃食就煞，以印化煞。"
+        },
+        {
+          "id": "shi_sha",
+          "label": "食神制煞",
+          "check": "食神与七杀并见",
+          "when": {
+            "all": [
+              "shi_sha"
+            ]
+          },
+          "text": "食神制煞为用。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "shi_xiao",
+          "label": "食神逢枭",
+          "check": "食神与偏印并见",
+          "when": {
+            "all": [
+              "shi_xiao"
+            ]
+          },
+          "text": "枭印夺食。"
+        },
+        {
+          "id": "shi_cai_sha",
+          "label": "食神生财露煞",
+          "check": "食神、财星、七杀透干",
+          "when": {
+            "all": [
+              "shi_cai_sha"
+            ]
+          },
+          "text": "财转生煞，食神制煞之功被夺。"
+        },
+        {
+          "id": "shi_he",
+          "label": "食神被合",
+          "check": "食神透干，被另一透干合去",
+          "when": {
+            "all": [
+              "has_shi",
+              "shi_combined"
+            ]
+          },
+          "text": "食神被合，泄秀无力。"
+        },
+        {
+          "id": "shi_sha_yin_cai",
+          "label": "食神带煞印而又逢财",
+          "check": "食神、七杀、印、财并见",
+          "when": {
+            "all": [
+              "shi_sha_yin_cai"
+            ]
+          },
+          "text": "财来党煞破印，格局俱损。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "shi_xiao_sha",
+          "label": "食逢枭而就煞以成格",
+          "check": "食神、偏印、七杀并见",
+          "when": {
+            "all": [
+              "shi_xiao_sha"
+            ]
+          },
+          "text": "弃食就煞，以煞成格。"
+        },
+        {
+          "id": "shi_xiao_cai",
+          "label": "食逢枭而生财以护食",
+          "check": "食神、偏印、财星并见",
+          "when": {
+            "all": [
+              "shi_xiao_cai"
+            ]
+          },
+          "text": "财制枭护食。"
+        },
+        {
+          "id": "shi_cai_sha_he",
+          "label": "食神生财露煞而煞逢合",
+          "check": "食神、财、七杀并见，七杀被合",
+          "when": {
+            "all": [
+              "shi_cai_sha",
+              "sha_combined"
+            ]
+          },
+          "text": "合煞以护食财。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    },
+    {
+      "ge": "七杀格",
+      "aliases": [
+        "七杀格"
+      ],
+      "cheng": [
+        {
+          "id": "sha_shi",
+          "label": "身强七煞逢制",
+          "check": "七杀与食伤并见，日主不弱",
+          "when": {
+            "all": [
+              "sha_shi",
+              "strength_not_weak"
+            ]
+          },
+          "text": "食伤制煞，煞为我用。"
+        },
+        {
+          "id": "sha_yin",
+          "label": "煞印相生",
+          "check": "七杀与印星并见",
+          "when": {
+            "all": [
+              "sha_yin"
+            ]
+          },
+          "text": "印化煞生身。"
+        },
+        {
+          "id": "sha_shi_liangting",
+          "label": "身煞两停，食神制煞",
+          "check": "七杀、食神并见，日主接近中和",
+          "when": {
+            "all": [
+              "sha_shi",
+              "strength_mid"
+            ]
+          },
+          "text": "身煞两停，方可制伏。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "sha_cai_wuzhi",
+          "label": "七煞逢财无制",
+          "check": "七杀、财星并见，不见食伤",
+          "when": {
+            "all": [
+              "sha_cai_wuzhi"
+            ]
+          },
+          "text": "财党煞，煞肆逞而身危。"
+        },
+        {
+          "id": "sha_shi_yin",
+          "label": "煞逢食制而印夺食",
+          "check": "七杀、食伤、印星并见",
+          "when": {
+            "all": [
+              "sha_shi_yin"
+            ]
+          },
+          "text": "印夺食，制煞之功被破。"
+        },
+        {
+          "id": "sha_wuzhi",
+          "label": "七煞无制",
+          "check": "七杀既无食伤制，又无印化",
+          "when": {
+            "all": [
+              "sha_wuzhi"
+            ]
+          },
+          "text": "煞无制化，攻身。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "sha_shi_yin_cai",
+          "label": "煞逢食制，印来护煞，而逢财去印存食",
+          "check": "七杀、食伤、印、财并见",
+          "when": {
+            "all": [
+              "sha_shi_yin_cai"
+            ]
+          },
+          "text": "财去印，存食制煞。"
+        },
+        {
+          "id": "sha_cai_shi",
+          "label": "煞逢财无制，透食制煞",
+          "check": "七杀、财并见，食神透干",
+          "when": {
+            "all": [
+              "sha_cai",
+              "shi_visible"
+            ]
+          },
+          "text": "食神制煞，财不党煞。"
+        },
+        {
+          "id": "sha_he_shi",
+          "label": "煞被合而透食制煞",
+          "check": "七杀被合，食伤并见",
+          "when": {
+            "all": [
+              "sha_he_shi"
+            ]
+          },
+          "text": "合煞兼制，去病成格。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    },
+    {
+      "ge": "伤官格",
+      "aliases": [
+        "伤官格"
+      ],
+      "cheng": [
+        {
+          "id": "shang_cai",
+          "label": "伤官生财",
+          "check": "伤官与财星并见",
+          "when": {
+            "all": [
+              "shang_cai"
+            ]
+          },
+          "text": "伤官泄秀，转而生财。"
+        },
+        {
+          "id": "shang_yin",
+          "label": "伤官佩印而伤官旺，印有根",
+          "check": "伤官、印星并见，伤官偏旺，印藏支有根",
+          "when": {
+            "all": [
+              "shang_yin",
+              "shishang_heavy",
+              "yin_hidden"
+            ]
+          },
+          "text": "印制伤，伤不肆虐。"
+        },
+        {
+          "id": "shang_sha_yin",
+          "label": "伤官旺、身主弱而透煞印",
+          "check": "伤官旺、日主弱，七杀与印透干",
+          "when": {
+            "all": [
+              "shang_sha_yin",
+              "strength_weak",
+              "shishang_heavy"
+            ]
+          },
+          "text": "印制伤、化煞、滋身。"
+        },
+        {
+          "id": "shang_sha_nocai",
+          "label": "伤官带煞而无财",
+          "check": "伤官、七杀并见，无财",
+          "when": {
+            "all": [
+              "shang_sha_nocai"
+            ]
+          },
+          "text": "伤官驾煞，忌财党煞。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "shang_guan",
+          "label": "伤官见官（非金水）",
+          "check": "伤官与正官并见，非金水伤官",
+          "when": {
+            "all": [
+              "shang_guan_non_goldwater"
+            ]
+          },
+          "text": "伤官见官为忌；金水伤官调候为急，另论。"
+        },
+        {
+          "id": "shang_cai_sha",
+          "label": "伤官生财带煞",
+          "check": "伤官、财、七杀并见",
+          "when": {
+            "all": [
+              "shang_cai_sha"
+            ]
+          },
+          "text": "财转生煞。"
+        },
+        {
+          "id": "shang_yin_qing",
+          "label": "佩印而伤轻身旺",
+          "check": "伤官、印星并见，伤官偏轻，日主偏强",
+          "when": {
+            "all": [
+              "shang_yin_qing"
+            ]
+          },
+          "text": "印制伤，秀气不能发舒。"
+        },
+        {
+          "id": "shang_he",
+          "label": "伤官被合",
+          "check": "伤官透干，被另一透干合去",
+          "when": {
+            "all": [
+              "has_shang",
+              "shang_combined"
+            ]
+          },
+          "text": "伤官被合，泄秀无力。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "shang_guan_cai",
+          "label": "伤官见官，透财以解",
+          "check": "伤官、正官并见，财星透干",
+          "when": {
+            "all": [
+              "shang_guan",
+              "has_cai"
+            ]
+          },
+          "text": "伤官生财，财生官，反成通关。"
+        },
+        {
+          "id": "shang_cai_sha_he",
+          "label": "伤官生财透煞而煞逢合",
+          "check": "伤官、财、七杀并见，七杀被合",
+          "when": {
+            "all": [
+              "shang_cai_sha_he"
+            ]
+          },
+          "text": "合煞以存伤官生财。"
+        },
+        {
+          "id": "shang_yin_cai_jie",
+          "label": "佩印而印遭财伤，透比劫去财",
+          "check": "伤官、印、财并见，比劫透干",
+          "when": {
+            "all": [
+              "shang_yin_cai",
+              "bijie_visible"
+            ]
+          },
+          "text": "比劫去财，护印。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    },
+    {
+      "ge": "阳刃格",
+      "aliases": [
+        "阳刃格"
+      ],
+      "cheng": [
+        {
+          "id": "ren_guan_sha_cai_yin",
+          "label": "阳刃透官煞而露财印，不见伤官",
+          "check": "阳刃、官杀、财、印并见，不见伤官",
+          "when": {
+            "all": [
+              "ren_guan_sha",
+              "has_cai",
+              "has_yin",
+              "no_shang"
+            ]
+          },
+          "text": "官煞制刃，财印相随。"
+        },
+        {
+          "id": "ren_guan_sha",
+          "label": "阳刃用官煞制刃",
+          "check": "阳刃与官杀并见",
+          "when": {
+            "all": [
+              "ren_guan_sha"
+            ]
+          },
+          "text": "刃宜伏制，官煞为用。"
+        },
+        {
+          "id": "ren_shishang",
+          "label": "刃旺用食伤泄秀",
+          "check": "阳刃无官杀，食伤并见",
+          "when": {
+            "all": [
+              "has_shishang",
+              "no_guan_sha"
+            ]
+          },
+          "text": "刃旺无制，以食伤泄秀。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "ren_wu_guan_sha",
+          "label": "阳刃无官煞",
+          "check": "阳刃既无官杀，又无食伤",
+          "when": {
+            "all": [
+              "no_guan_sha",
+              "no_shishang"
+            ]
+          },
+          "text": "刃旺无裁抑之神。"
+        },
+        {
+          "id": "ren_guan_sha_shishang",
+          "label": "阳刃带伤食",
+          "check": "阳刃有官杀，又见伤食",
+          "when": {
+            "all": [
+              "ren_guan_sha_shishang"
+            ]
+          },
+          "text": "伤食制官杀，失制刃之用。"
+        },
+        {
+          "id": "ren_guan_sha_he",
+          "label": "阳刃官煞被合",
+          "check": "阳刃有官杀，官或煞被合",
+          "when": {
+            "all": [
+              "ren_guan_sha_he"
+            ]
+          },
+          "text": "官煞被合，制刃无力。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "ren_guan_sha_shishang_yin",
+          "label": "阳刃用官煞带伤食，重印以护",
+          "check": "阳刃、官杀、伤食并见，印重",
+          "when": {
+            "all": [
+              "ren_guan_sha_shishang",
+              "yin_heavy"
+            ]
+          },
+          "text": "重印去伤食，护官煞制刃。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    },
+    {
+      "ge": "建禄月劫",
+      "aliases": [
+        "建禄格",
+        "月劫格"
+      ],
+      "cheng": [
+        {
+          "id": "lu_guan_cai_yin",
+          "label": "透官而逢财印",
+          "check": "正官透干，财或印透干",
+          "when": {
+            "all": [
+              "lu_guan_cai_yin"
+            ]
+          },
+          "text": "同官格，财生官、印化官。"
+        },
+        {
+          "id": "lu_cai_shishang",
+          "label": "透财而逢食伤",
+          "check": "财星透干，食伤并见",
+          "when": {
+            "all": [
+              "lu_cai_shishang"
+            ]
+          },
+          "text": "同财格，食伤生财。"
+        },
+        {
+          "id": "lu_sha_zhi",
+          "label": "透煞而遇制伏",
+          "check": "七杀透干，食伤并见",
+          "when": {
+            "all": [
+              "lu_sha_zhi"
+            ]
+          },
+          "text": "同煞格，食伤制煞。"
+        }
+      ],
+      "bai": [
+        {
+          "id": "lu_wu_cai_guan_sha_yin",
+          "label": "无财官，透煞印",
+          "check": "无财无官，七杀与印透干",
+          "when": {
+            "all": [
+              "lu_wu_cai_guan_sha_yin"
+            ]
+          },
+          "text": "煞生印、印生身，旺无极。"
+        },
+        {
+          "id": "lu_guan_shang",
+          "label": "用官遇伤",
+          "check": "正官透干，伤官透干",
+          "when": {
+            "all": [
+              "lu_guan_shang"
+            ]
+          },
+          "text": "伤官克官，失制劫之用。"
+        },
+        {
+          "id": "lu_cai_sha",
+          "label": "用财带煞",
+          "check": "财星透干，七杀透干",
+          "when": {
+            "all": [
+              "lu_cai_sha"
+            ]
+          },
+          "text": "财党煞以伤身。"
+        },
+        {
+          "id": "lu_guan_he",
+          "label": "用官而官被合",
+          "check": "正官透干，被另一透干合去",
+          "when": {
+            "all": [
+              "lu_guan_he"
+            ]
+          },
+          "text": "官星被合，制劫无力。"
+        }
+      ],
+      "jiu": [
+        {
+          "id": "lu_guan_shang_he",
+          "label": "用官遇伤而伤被合",
+          "check": "正官、伤官透干，伤官被合",
+          "when": {
+            "all": [
+              "lu_guan_shang_he"
+            ]
+          },
+          "text": "合伤护官。"
+        },
+        {
+          "id": "lu_cai_sha_he",
+          "label": "用财带煞而煞被合",
+          "check": "财、七杀透干，七杀被合",
+          "when": {
+            "all": [
+              "lu_cai_sha_he"
+            ]
+          },
+          "text": "合煞存财。"
+        },
+        {
+          "id": "lu_guan_shang_yin",
+          "label": "用官遇伤透印",
+          "check": "正官、伤官透干，印星透干",
+          "when": {
+            "all": [
+              "lu_guan_shang_yin"
+            ]
+          },
+          "text": "印制伤护官。"
+        },
+        {
+          "id": "lu_cai_sha_shi",
+          "label": "用财带煞透食",
+          "check": "财、七杀透干，食神透干",
+          "when": {
+            "all": [
+              "lu_cai_sha_shi"
+            ]
+          },
+          "text": "食神制煞，财不受党。"
+        }
+      ],
+      "citations": {
+        "cheng": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "quote": "用神专寻月令，以四柱配之，必有成败。何谓成？如官逢财印，又无刑冲破害，官格成也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0230",
+            "line_start": 1619,
+            "line_end": 1619
+          }
+        },
+        "bai": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1640",
+          "quote": "何谓败？官逢伤克刑冲，官格败也；财轻比重，财透七煞，财格败也；印轻逢财，或身强印重而透煞，印格败也；食神逢枭，或生财露煞，食神格败也；七煞逢财无制，七煞格败也；伤官非金水而见官，或生财而带煞，或佩印而伤轻身旺，伤官格败也；阳刃无官煞，刃格败也；建禄月劫，无财官，透煞印，建禄月劫之格败也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0234",
+            "line_start": 1640,
+            "line_end": 1640
+          }
+        },
+        "jiu": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1855",
+          "quote": "何谓救应？如官逢伤而透印以解之，杂煞而合煞以清之，刑冲而会合以解之；财逢劫而透食以化之，生官以制之，逢煞而食神制煞以生财，或存财而合煞；印逢财而劫财以解之，或合财而存印；食逢枭而就煞以成格，或生财以护食；煞逢食制，印来护煞，而逢财以去印存食；伤官生财透煞而煞逢合；阳刃用官煞带伤食，而重印以护之；建禄月劫用官，遇伤而伤被合，用财带煞而煞被合，是谓之救应也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0264",
+            "line_start": 1855,
+            "line_end": 1855
+          }
+        },
+        "dai_ji": {
+          "chapter": "9、论用神成败救应",
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "quote": "成中有败，必是带忌；败中有成，全凭救应。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0236",
+            "line_start": 1655,
+            "line_end": 1655
+          }
+        }
+      }
+    }
+  ]
+}

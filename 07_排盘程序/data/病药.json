@@ -1,0 +1,321 @@
+{
+  "version": "1.0",
+  "built_at": "2026-11-25T10:50:39",
+  "source": {
+    "note": "病类→药类映射由派生层按十神占比推导；引文只说明病药取用法与个别对应，不是逐条原文直断。旺衰为粗判，须结合刑冲合会、调候与成败救应复核。"
+  },
+  "general": [
+    {
+      "chapter": "卷三·论病药",
+      "citation": "《命理探源》·卷三·论病药·L1061",
+      "quote": "何以为之病？原八字中原有所害之神也。何以为之药？如八字有所害之字，而得一字而去之之谓也。",
+      "source": {
+        "book_id": "mingli_tanyuan",
+        "chunk_id": "mingli_tanyuan#0096",
+        "line_start": 1061,
+        "line_end": 1061
+      }
+    },
+    {
+      "chapter": "病药说类",
+      "citation": "《神峰通考》·病药说类·L82",
+      "quote": "如用财见比肩为病，喜见官杀为药也。如用食神伤官，以印为病，喜财为药也。",
+      "source": {
+        "book_id": "shenfeng_tongkao",
+        "chunk_id": "shenfeng_tongkao#0014",
+        "line_start": 82,
+        "line_end": 82
+      }
+    },
+    {
+      "chapter": "8、论用神",
+      "citation": "《子平真诠评注》·8、论用神·L1163",
+      "quote": "(二)病药。以扶为喜，则以伤其扶者为病；以抑为喜，则以去其抑者为病。除其病神，即谓之药。",
+      "source": {
+        "book_id": "ziping_zhenquan_pingzhu",
+        "chunk_id": "ziping_zhenquan_pingzhu#0165",
+        "line_start": 1163,
+        "line_end": 1163
+      }
+    }
+  ],
+  "principles": {
+    "比劫": {
+      "disease": "比劫偏重（帮身太过）",
+      "medicines": [
+        {
+          "god": "官杀",
+          "direction": "制",
+          "rank": 1,
+          "basis": "比劫过旺，取官杀制之"
+        },
+        {
+          "god": "食伤",
+          "direction": "泄",
+          "rank": 2,
+          "basis": "原局无官杀可倚时，取食伤泄身"
+        }
+      ],
+      "citations": [
+        {
+          "chapter": "卷三·论病药",
+          "citation": "《命理探源》·卷三·论病药·L1061",
+          "quote": "如用财见比肩为病，喜官煞为药也",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0096",
+            "line_start": 1061,
+            "line_end": 1061
+          }
+        },
+        {
+          "chapter": "8、论用神",
+          "citation": "《子平真诠评注》·8、论用神·L1163",
+          "quote": "(二)病药。以扶为喜，则以伤其扶者为病；以抑为喜，则以去其抑者为病。除其病神，即谓之药。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0165",
+            "line_start": 1163,
+            "line_end": 1163
+          }
+        }
+      ]
+    },
+    "印": {
+      "disease": "印星偏重（生身太过）",
+      "medicines": [
+        {
+          "god": "财",
+          "direction": "破",
+          "rank": 1,
+          "basis": "印重以财破印"
+        }
+      ],
+      "citations": [
+        {
+          "chapter": "渊海子平十神",
+          "citation": "《渊海子平》·渊海子平十神·L2553",
+          "quote": "身旺印多，喜行财地",
+          "source": {
+            "book_id": "yuanhai_ziping",
+            "chunk_id": "yuanhai_ziping#0079",
+            "line_start": 2553,
+            "line_end": 2553
+          }
+        },
+        {
+          "chapter": "卷三·论病药",
+          "citation": "《命理探源》·卷三·论病药·L1061",
+          "quote": "如用食神伤官，以印为病，喜财为药也",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0096",
+            "line_start": 1061,
+            "line_end": 1061
+          }
+        },
+        {
+          "chapter": "8、论用神",
+          "citation": "《子平真诠评注》·8、论用神·L1163",
+          "quote": "(二)病药。以扶为喜，则以伤其扶者为病；以抑为喜，则以去其抑者为病。除其病神，即谓之药。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0165",
+            "line_start": 1163,
+            "line_end": 1163
+          }
+        }
+      ]
+    },
+    "财": {
+      "disease": "财星偏重（财多身弱）",
+      "medicines": [
+        {
+          "god": "比劫",
+          "direction": "帮",
+          "rank": 1,
+          "basis": "财多身弱，取比劫帮身"
+        },
+        {
+          "god": "印",
+          "direction": "生",
+          "rank": 2,
+          "basis": "比劫不足时，取印星生身"
+        }
+      ],
+      "citations": [
+        {
+          "chapter": "卷五·官煞去㽞並官鬼互變雜論",
+          "citation": "《三命通会》·卷五·官煞去㽞並官鬼互變雜論·L3326",
+          "quote": "身弱財多喜兄弟羊刃為助",
+          "source": {
+            "book_id": "sanming_tonghui",
+            "chunk_id": "sanming_tonghui#0357",
+            "line_start": 3326,
+            "line_end": 3326
+          }
+        },
+        {
+          "chapter": "卷五·官煞去㽞並官鬼互變雜論",
+          "citation": "《三命通会》·卷五·官煞去㽞並官鬼互變雜論·L3326",
+          "quote": "財多身弱要印扶身",
+          "source": {
+            "book_id": "sanming_tonghui",
+            "chunk_id": "sanming_tonghui#0357",
+            "line_start": 3326,
+            "line_end": 3326
+          }
+        },
+        {
+          "chapter": "渊海子平十神",
+          "citation": "《渊海子平》·渊海子平十神·L2554",
+          "quote": "财多身弱，畏入财乡",
+          "source": {
+            "book_id": "yuanhai_ziping",
+            "chunk_id": "yuanhai_ziping#0079",
+            "line_start": 2554,
+            "line_end": 2554
+          }
+        },
+        {
+          "chapter": "38、论食神取运",
+          "citation": "《子平真诠评注》·38、论食神取运·L5338",
+          "quote": "食重喜印，财重喜劫",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0874",
+            "line_start": 5338,
+            "line_end": 5338
+          }
+        }
+      ]
+    },
+    "官杀": {
+      "disease": "官杀偏重（攻身太过）",
+      "medicines": [
+        {
+          "god": "印",
+          "direction": "化",
+          "rank": 1,
+          "basis": "杀重喜印，以印化杀生身"
+        },
+        {
+          "god": "食伤",
+          "direction": "制",
+          "rank": 2,
+          "basis": "印星不足时，取食伤制杀"
+        }
+      ],
+      "citations": [
+        {
+          "chapter": "渊海子平十神",
+          "citation": "《渊海子平》·渊海子平十神·L2552",
+          "quote": "杀重身轻，制乡为福",
+          "source": {
+            "book_id": "yuanhai_ziping",
+            "chunk_id": "yuanhai_ziping#0079",
+            "line_start": 2552,
+            "line_end": 2552
+          }
+        },
+        {
+          "chapter": "滴天髓阐微·上篇·通关第二十一",
+          "citation": "《滴天髓阐微》·滴天髓阐微·上篇·通关第二十一·L1361",
+          "quote": "杀重喜印",
+          "source": {
+            "book_id": "ditiansui_chanwei",
+            "chunk_id": "ditiansui_chanwei#0083",
+            "line_start": 1361,
+            "line_end": 1361
+          }
+        },
+        {
+          "chapter": "8、论用神",
+          "citation": "《子平真诠评注》·8、论用神·L1163",
+          "quote": "(二)病药。以扶为喜，则以伤其扶者为病；以抑为喜，则以去其抑者为病。除其病神，即谓之药。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0165",
+            "line_start": 1163,
+            "line_end": 1163
+          }
+        }
+      ]
+    },
+    "食伤": {
+      "disease": "食伤偏重（泄身太过）",
+      "medicines": [
+        {
+          "god": "印",
+          "direction": "制",
+          "rank": 1,
+          "basis": "食重喜印，以印制食伤"
+        },
+        {
+          "god": "比劫",
+          "direction": "帮",
+          "rank": 2,
+          "basis": "印星不足时，取比劫帮身"
+        }
+      ],
+      "citations": [
+        {
+          "chapter": "38、论食神取运",
+          "citation": "《子平真诠评注》·38、论食神取运·L5338",
+          "quote": "食重喜印，财重喜劫",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0874",
+            "line_start": 5338,
+            "line_end": 5338
+          }
+        },
+        {
+          "chapter": "8、论用神",
+          "citation": "《子平真诠评注》·8、论用神·L1163",
+          "quote": "(二)病药。以扶为喜，则以伤其扶者为病；以抑为喜，则以去其抑者为病。除其病神，即谓之药。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0165",
+            "line_start": 1163,
+            "line_end": 1163
+          }
+        }
+      ]
+    }
+  },
+  "caveats": [
+    {
+      "text": "若日主全无根气、满局财杀，须先辨从格；从格不立病药。",
+      "citations": [
+        {
+          "chapter": "月支正财格 附弃从财格",
+          "citation": "《神峰通考》·月支正财格 附弃从财格·L635",
+          "quote": "亦有身弱全克根气，满局财杀，弃命从之者",
+          "source": {
+            "book_id": "shenfeng_tongkao",
+            "chunk_id": "shenfeng_tongkao#0049",
+            "line_start": 635,
+            "line_end": 635
+          }
+        }
+      ]
+    },
+    {
+      "text": "若气势偏于一方、其势不可逆，须先辨专旺；专旺不立病药。",
+      "citations": [
+        {
+          "chapter": "8、论用神",
+          "citation": "《子平真诠评注》·8、论用神·L1165",
+          "quote": "(四)专旺。四柱之气势，偏于一方其势不可逆，惟有顺其气势为用",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0165",
+            "line_start": 1165,
+            "line_end": 1165
+          }
+        }
+      ]
+    }
+  ]
+}

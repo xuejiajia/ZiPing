@@ -1,0 +1,22 @@
+{
+  "birth": {
+    "local_datetime": "1990-02-04T23:30:00+08:00",
+    "calendar": "gregorian",
+    "timezone": "Asia/Shanghai",
+    "location": {
+      "name": "上海",
+      "latitude": 31.2304,
+      "longitude": 121.4737
+    },
+    "gender": "male"
+  },
+  "rules": "ziping_reference",
+  "requested_outputs": [
+    "pillars",
+    "hidden_stems",
+    "ten_gods",
+    "relations",
+    "na_yin",
+    "luck"
+  ]
+}

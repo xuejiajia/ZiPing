@@ -1,0 +1,14 @@
+{
+  "built_at": "2026-11-25 10:50:05",
+  "chunk_total": 6955,
+  "chunks_path": "chunks.jsonl.gz",
+  "seconds": {
+    "write": 0.7,
+    "index": 2.85
+  },
+  "docs": 6955,
+  "vocab": 295191,
+  "postings": 1644772,
+  "avg_doc_len": 297.5,
+  "total_chars": 2115097
+}

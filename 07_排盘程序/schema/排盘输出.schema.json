@@ -1,0 +1,505 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "四柱排盘输出",
+  "description": "engine.paipan.cast 的结构化输出；四柱键固定为年、月、日、时。",
+  "type": "object",
+  "required": ["input", "rules", "normalized_time", "solar_terms", "pillars", "derived", "luck", "liunian", "warnings", "candidates", "engine_versions"],
+  "properties": {
+    "input": {
+      "type": "object",
+      "required": ["birth", "rules"],
+      "properties": {
+        "birth": {"type": "object"},
+        "rules": {
+          "oneOf": [
+            {"type": "string", "minLength": 1},
+            {"type": "object"}
+          ]
+        },
+        "requested_outputs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "rules": {
+      "type": "object",
+      "required": ["rule_set_id", "version", "created_at", "notes", "input_calendar", "year_boundary", "month_boundary", "day_boundary", "hour_policy", "direction_rule", "start_age_rule", "true_solar_time_enabled", "labels", "engine"],
+      "properties": {
+        "rule_set_id": {"type": "string"},
+        "version": {"type": "string"},
+        "created_at": {"type": "string"},
+        "notes": {"type": "string"},
+        "input_calendar": {"enum": ["gregorian", "lunar"]},
+        "year_boundary": {"enum": ["lichun", "lunar_new_year"]},
+        "month_boundary": {"enum": ["solar_term_jie", "lunar_month"]},
+        "day_boundary": {"enum": ["midnight", "zi_start"]},
+        "hour_policy": {"enum": ["civil_time", "true_solar_time"]},
+        "direction_rule": {"type": "string"},
+        "start_age_rule": {"enum": ["days_div_3_year", "china95", "lunar_sect1", "lunar_sect2"]},
+        "solar_term_boundary_minutes": {"type": "integer", "minimum": 0},
+        "zi_boundary_minutes": {"type": "integer", "minimum": 0},
+        "true_solar_time_enabled": {"type": "boolean"},
+        "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+        "engine": {
+          "type": "object",
+          "required": ["calendar", "year_month_basis", "day_hour_basis", "day_pillar_anchor", "start_age_impl", "true_solar_time", "cross_check"],
+          "properties": {
+            "calendar": {"type": "string"},
+            "year_month_basis": {"type": "string"},
+            "day_hour_basis": {"type": "string"},
+            "day_pillar_anchor": {
+              "type": "object",
+              "required": ["date", "ganzhi", "note"],
+              "properties": {
+                "date": {"type": "string", "format": "date"},
+                "ganzhi": {"$ref": "#/$defs/ganzhi"},
+                "note": {"type": "string"}
+              },
+              "additionalProperties": false
+            },
+            "start_age_impl": {"type": "string"},
+            "true_solar_time": {"type": "string"},
+            "cross_check": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "normalized_time": {
+      "type": "object",
+      "required": ["input_local_time", "normalized_utc_time", "beijing_time", "calculation_local_time", "timezone", "utc_offset", "true_solar_time_detail", "notes"],
+      "properties": {
+        "input_local_time": {"type": "string"},
+        "normalized_utc_time": {"type": "string"},
+        "beijing_time": {"type": "string"},
+        "calculation_local_time": {"type": "string"},
+        "timezone": {"type": "string"},
+        "utc_offset": {"type": "string"},
+        "true_solar_time_detail": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "required": ["enabled", "longitude", "utc_offset_hours", "standard_meridian", "standard_meridian_source", "longitude_correction_minutes", "equation_of_time_minutes", "total_correction_minutes", "civil_local_time", "true_solar_time", "eot_algorithm", "eot_sign_convention"],
+              "properties": {
+                "enabled": {"const": true},
+                "longitude": {"type": "number"},
+                "utc_offset_hours": {"type": "number"},
+                "standard_meridian": {"type": "number"},
+                "standard_meridian_source": {"type": "string"},
+                "longitude_correction_minutes": {"type": "number"},
+                "equation_of_time_minutes": {"type": "number"},
+                "total_correction_minutes": {"type": "number"},
+                "civil_local_time": {"type": "string"},
+                "true_solar_time": {"type": "string"},
+                "eot_algorithm": {"type": "string"},
+                "eot_sign_convention": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "notes": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "solar_terms": {
+      "type": "object",
+      "required": ["current_term", "prev_jie", "next_jie"],
+      "properties": {
+        "current_term": {"type": "string"},
+        "prev_jie": {"$ref": "#/$defs/jie"},
+        "next_jie": {"$ref": "#/$defs/jie"}
+      },
+      "additionalProperties": false
+    },
+    "pillars": {"$ref": "#/$defs/pillar_map"},
+    "derived": {
+      "type": "object",
+      "required": ["pillar_details", "day_master", "element_count", "xun", "kong_wang", "relations", "shensha", "fetal_origin", "fetal_breath", "own_sign", "body_sign"],
+      "properties": {
+        "pillar_details": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/pillar_detail"}
+        },
+        "day_master": {"$ref": "#/$defs/stem"},
+        "element_count": {
+          "type": "object",
+          "required": ["surface", "including_hidden", "note"],
+          "properties": {
+            "surface": {"$ref": "#/$defs/element_counts"},
+            "including_hidden": {"$ref": "#/$defs/element_counts"},
+            "note": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "xun": {
+          "type": "object",
+          "required": ["day", "year"],
+          "properties": {
+            "day": {"$ref": "#/$defs/ganzhi"},
+            "year": {"$ref": "#/$defs/ganzhi"}
+          },
+          "additionalProperties": false
+        },
+        "kong_wang": {
+          "type": "object",
+          "required": ["day", "year"],
+          "properties": {
+            "day": {"$ref": "#/$defs/branch_list"},
+            "year": {"$ref": "#/$defs/branch_list"}
+          },
+          "additionalProperties": false
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "positions", "members", "note", "rule_source"],
+            "properties": {
+              "type": {"type": "string"},
+              "positions": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/position"}},
+              "members": {"type": "string"},
+              "note": {"type": "string"},
+              "rule_source": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "shensha": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "detail", "positions", "present", "rule_source"],
+            "properties": {
+              "name": {"type": "string"},
+              "detail": {"type": "string"},
+              "positions": {"type": "array", "items": {"$ref": "#/$defs/position"}},
+              "present": {"type": ["boolean", "null"]},
+              "rule_source": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "fetal_origin": {"$ref": "#/$defs/ganzhi"},
+        "fetal_breath": {"$ref": "#/$defs/ganzhi"},
+        "own_sign": {"$ref": "#/$defs/ganzhi"},
+        "body_sign": {"$ref": "#/$defs/ganzhi"},
+        "reading": {
+          "type": "object",
+          "description": "派生层第二阶段：格局候选（附成/败/救应规则命中）、调候、病药与从化候选，只列规则命中与依据，不合成唯一用神",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "luck": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["gender", "direction", "direction_rule", "direction_basis", "start_age_rule", "start_age_impl", "term_used", "term_used_beijing_time", "interval_seconds", "interval_readable", "converted", "start_time_beijing", "start_time_local", "age_convention", "date_convention", "steps"],
+          "properties": {
+            "gender": {"enum": ["male", "female"]},
+            "direction": {"enum": ["顺排", "逆排"]},
+            "direction_rule": {"type": "string"},
+            "direction_basis": {"type": "string"},
+            "start_age_rule": {"enum": ["days_div_3_year", "china95", "lunar_sect1", "lunar_sect2"]},
+            "start_age_impl": {"type": "string"},
+            "term_used": {"type": "string"},
+            "term_used_beijing_time": {"type": "string"},
+            "interval_seconds": {"type": "integer"},
+            "interval_readable": {"type": "string"},
+            "converted": {
+              "type": "object",
+              "required": ["years", "months", "days", "hours", "minutes"],
+              "properties": {
+                "years": {"type": "integer", "minimum": 0},
+                "months": {"type": "integer", "minimum": 0},
+                "days": {"type": "integer", "minimum": 0},
+                "hours": {"type": "integer", "minimum": 0},
+                "minutes": {"type": "integer", "minimum": 0}
+              },
+              "additionalProperties": false
+            },
+            "start_time_beijing": {"type": "string"},
+            "start_time_local": {"type": "string"},
+            "age_convention": {"type": "string"},
+            "date_convention": {"type": "string"},
+            "steps": {
+              "type": "array",
+              "minItems": 10,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "required": ["index", "ganzhi", "ten_star", "hidden_stems", "nayin", "terrain", "relations", "shensha", "start_age", "end_age", "start_date", "end_date", "start_time_local"],
+                "properties": {
+                  "index": {"type": "integer", "minimum": 1},
+                  "ganzhi": {"$ref": "#/$defs/ganzhi"},
+                  "ten_star": {"type": "string"},
+                  "hidden_stems": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"$ref": "#/$defs/hidden_stem"}},
+                  "nayin": {"type": "string"},
+                  "terrain": {"type": "string"},
+                  "relations": {"type": "array", "items": {"$ref": "#/$defs/liunian_relation"}},
+                  "shensha": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["name", "detail", "hit", "rule_source"],
+                      "properties": {
+                        "name": {"type": "string"},
+                        "detail": {"type": "string"},
+                        "hit": {"type": "string"},
+                        "rule_source": {"type": "string"}
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "start_age": {"type": "integer", "minimum": 0},
+                  "end_age": {"type": "integer", "minimum": 0},
+                  "start_date": {"type": "string", "format": "date"},
+                  "end_date": {"type": "string", "format": "date"},
+                  "start_time_local": {"type": "string"}
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "timeline": {
+      "type": "object",
+      "description": "细时间粒度：小运／流月／流日。默认三层均 available=false，需 payload.fine_time 显式开启；只列干支与起止时间，不判吉凶。",
+      "required": ["enabled", "xiaoyun", "liuyue", "liuri", "limits", "note"],
+      "properties": {
+        "enabled": {"type": "object"},
+        "xiaoyun": {"type": "object"},
+        "liuyue": {"type": "object"},
+        "liuri": {"type": "object"},
+        "limits": {"type": "object"},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "liunian": {
+      "type": "object",
+      "required": ["start_year", "end_year", "count", "source", "year_boundary", "boundary_label", "age_convention", "date_convention", "luck_convention", "note", "rows"],
+      "properties": {
+        "start_year": {"type": "integer", "minimum": 1900, "maximum": 2100},
+        "end_year": {"type": "integer", "minimum": 1900, "maximum": 2100},
+        "count": {"type": "integer", "minimum": 1, "maximum": 50},
+        "source": {"enum": ["requested", "default_current_decade"]},
+        "year_boundary": {"enum": ["lichun", "lunar_new_year"]},
+        "boundary_label": {"type": "string"},
+        "age_convention": {"type": "string"},
+        "date_convention": {"type": "string"},
+        "luck_convention": {"type": "string"},
+        "note": {"type": "string"},
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "required": ["year", "ganzhi", "start_date", "end_date", "start_time_beijing", "end_time_beijing", "age", "stem", "branch", "nayin", "luck_status", "luck_note", "luck_steps", "relations"],
+            "properties": {
+              "year": {"type": "integer", "minimum": 1900, "maximum": 2100},
+              "ganzhi": {"$ref": "#/$defs/ganzhi"},
+              "start_date": {"type": "string", "format": "date"},
+              "end_date": {"type": "string", "format": "date"},
+              "start_time_beijing": {"type": "string"},
+              "end_time_beijing": {"type": "string"},
+              "age": {"type": "integer", "minimum": 1},
+              "stem": {"$ref": "#/$defs/stem"},
+              "branch": {
+                "type": "object",
+                "required": ["name", "element", "yin_yang", "hidden_stems", "terrain"],
+                "properties": {
+                  "name": {"$ref": "#/$defs/branch"},
+                  "element": {"enum": ["木", "火", "土", "金", "水"]},
+                  "yin_yang": {"enum": ["阴", "阳"]},
+                  "hidden_stems": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"$ref": "#/$defs/hidden_stem"}},
+                  "terrain": {"type": "string"}
+                },
+                "additionalProperties": false
+              },
+              "nayin": {"type": "string"},
+              "luck_status": {"enum": ["未计算大运", "未起运", "交运年", "在运", "超出十步", "运外空档"]},
+              "luck_note": {"type": "string"},
+              "luck_steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["index", "ganzhi", "start_date", "end_date", "overlap_start", "overlap_end"],
+                  "properties": {
+                    "index": {"type": "integer", "minimum": 1},
+                    "ganzhi": {"$ref": "#/$defs/ganzhi"},
+                    "start_date": {"type": "string", "format": "date"},
+                    "end_date": {"type": "string", "format": "date"},
+                    "overlap_start": {"type": "string", "format": "date"},
+                    "overlap_end": {"type": "string", "format": "date"}
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "relations": {
+                "type": "object",
+                "required": ["natal", "luck"],
+                "properties": {
+                  "natal": {"type": "array", "items": {"$ref": "#/$defs/liunian_relation"}},
+                  "luck": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["index", "ganzhi", "items"],
+                      "properties": {
+                        "index": {"type": "integer", "minimum": 1},
+                        "ganzhi": {"$ref": "#/$defs/ganzhi"},
+                        "items": {"type": "array", "items": {"$ref": "#/$defs/liunian_relation"}}
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["changed_rule", "pillars"],
+        "properties": {
+          "changed_rule": {
+            "type": "object",
+            "required": ["day_boundary"],
+            "properties": {
+              "day_boundary": {"enum": ["midnight", "zi_start"]}
+            },
+            "additionalProperties": true
+          },
+          "pillars": {"$ref": "#/$defs/pillar_map"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "engine_versions": {
+      "type": "object",
+      "required": ["tyme4py", "lunar-python", "astral"],
+      "properties": {
+        "tyme4py": {"type": "string"},
+        "lunar-python": {"type": "string"},
+        "astral": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "position": {"enum": ["年", "月", "日", "时"]},
+    "ganzhi": {"type": "string", "pattern": "^[甲乙丙丁戊己庚辛壬癸][子丑寅卯辰巳午未申酉戌亥]$"},
+    "branch": {"type": "string", "pattern": "^[子丑寅卯辰巳午未申酉戌亥]$"},
+    "branch_list": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/branch"}},
+    "pillar_map": {
+      "type": "object",
+      "required": ["年", "月", "日", "时"],
+      "properties": {
+        "年": {"$ref": "#/$defs/ganzhi"},
+        "月": {"$ref": "#/$defs/ganzhi"},
+        "日": {"$ref": "#/$defs/ganzhi"},
+        "时": {"$ref": "#/$defs/ganzhi"}
+      },
+      "additionalProperties": false
+    },
+    "stem": {
+      "type": "object",
+      "required": ["name", "element", "yin_yang"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[甲乙丙丁戊己庚辛壬癸]$"},
+        "element": {"enum": ["木", "火", "土", "金", "水"]},
+        "yin_yang": {"enum": ["阴", "阳"]},
+        "ten_star": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "hidden_stem": {
+      "type": "object",
+      "required": ["name", "role", "element", "ten_star"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[甲乙丙丁戊己庚辛壬癸]$"},
+        "role": {"enum": ["本气", "中气", "余气"]},
+        "element": {"enum": ["木", "火", "土", "金", "水"]},
+        "ten_star": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "pillar_detail": {
+      "type": "object",
+      "required": ["position", "ganzhi", "stem", "branch", "nayin"],
+      "properties": {
+        "position": {"$ref": "#/$defs/position"},
+        "ganzhi": {"$ref": "#/$defs/ganzhi"},
+        "stem": {"$ref": "#/$defs/stem"},
+        "branch": {
+          "type": "object",
+          "required": ["name", "element", "yin_yang", "hidden_stems", "terrain"],
+          "properties": {
+            "name": {"$ref": "#/$defs/branch"},
+            "element": {"enum": ["木", "火", "土", "金", "水"]},
+            "yin_yang": {"enum": ["阴", "阳"]},
+            "hidden_stems": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"$ref": "#/$defs/hidden_stem"}},
+            "terrain": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "nayin": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "element_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "jie": {
+      "type": "object",
+      "required": ["name", "beijing_time", "minutes_from_birth"],
+      "properties": {
+        "name": {"type": "string"},
+        "beijing_time": {"type": "string"},
+        "minutes_from_birth": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "liunian_relation": {
+      "type": "object",
+      "required": ["type", "positions", "members", "note", "rule_source"],
+      "properties": {
+        "type": {"type": "string"},
+        "positions": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "members": {"type": "string"},
+        "note": {"type": "string"},
+        "rule_source": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,553 @@
+{
+  "version": "1.0",
+  "built_at": "2026-11-25T10:50:43",
+  "source": {
+    "note": "从化候选由日主根气、十神占比、月令、支全与合化条件粗判；引文说明取格总则与个别条件，不是逐盘定论。"
+  },
+  "general": [
+    {
+      "chapter": "滴天髓阐微·下篇·从象第四十七",
+      "citation": "《滴天髓阐微》·滴天髓阐微·下篇·从象第四十七·L3066",
+      "quote": "日主孤立无气，无地人元，绝无一毫生扶之意，财官强甚，乃为真从也。",
+      "source": {
+        "book_id": "ditiansui_chanwei",
+        "chunk_id": "ditiansui_chanwei#0176",
+        "line_start": 3066,
+        "line_end": 3066
+      }
+    },
+    {
+      "chapter": "47、论杂格",
+      "citation": "《子平真诠评注》·47、论杂格·L6959",
+      "quote": "从财从煞，其理一也。气势偏旺，日主无根，不得不从其旺势也。",
+      "source": {
+        "book_id": "ziping_zhenquan_pingzhu",
+        "chunk_id": "ziping_zhenquan_pingzhu#1156",
+        "line_start": 6959,
+        "line_end": 6959
+      }
+    },
+    {
+      "chapter": "47、论杂格",
+      "citation": "《子平真诠评注》·47、论杂格·L6959",
+      "quote": "从财格而有印，须看印是否通根，如印无根，不碍相从。",
+      "source": {
+        "book_id": "ziping_zhenquan_pingzhu",
+        "chunk_id": "ziping_zhenquan_pingzhu#1156",
+        "line_start": 6959,
+        "line_end": 6959
+      }
+    }
+  ],
+  "follow": {
+    "财": {
+      "name": "从财格",
+      "condition": "日主无根，财星独旺；印透而无根不碍相从。",
+      "citations": [
+        {
+          "chapter": "47、论杂格",
+          "citation": "《子平真诠评注》·47、论杂格·L6955",
+          "quote": "有弃命保财者，四柱皆财而身无气，舍而从之，格成大贵。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1155",
+            "line_start": 6955,
+            "line_end": 6955
+          }
+        },
+        {
+          "chapter": "卷三·论财星宜忌",
+          "citation": "《命理探源》·卷三·论财星宜忌·L1035",
+          "quote": "日主无根，弃命从财。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0092",
+            "line_start": 1035,
+            "line_end": 1035
+          }
+        }
+      ]
+    },
+    "官杀": {
+      "name": "从官杀格（从煞）",
+      "condition": "日主无根，官杀独旺；有印化煞或食伤制煞则不从。",
+      "citations": [
+        {
+          "chapter": "47、论杂格",
+          "citation": "《子平真诠评注》·47、论杂格·L6955",
+          "quote": "有弃命从煞者，四柱皆煞，而日主无根，舍而从之，格成大贵。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1155",
+            "line_start": 6955,
+            "line_end": 6955
+          }
+        },
+        {
+          "chapter": "卷三·论七煞宜忌",
+          "citation": "《命理探源》·卷三·论七煞宜忌·L1047",
+          "quote": "日主无根，弃命从煞。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0094",
+            "line_start": 1047,
+            "line_end": 1047
+          }
+        },
+        {
+          "chapter": "卷五·棄命從煞",
+          "citation": "《三命通会》·卷五·棄命從煞·L3290",
+          "quote": "棄命從煞須要㑹煞從財忌煞從煞喜財",
+          "source": {
+            "book_id": "sanming_tonghui",
+            "chunk_id": "sanming_tonghui#0346",
+            "line_start": 3290,
+            "line_end": 3290
+          }
+        }
+      ]
+    },
+    "食伤": {
+      "name": "从儿格",
+      "condition": "食伤成势、财星有继，官杀不显；从儿不论身强弱。",
+      "citations": [
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《子平真诠评注》·曲直仁寿格·L7281",
+          "quote": "从格忌见比劫，而从儿有食伤引化，不忌比劫，此为不同之点。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1204",
+            "line_start": 7281,
+            "line_end": 7281
+          }
+        }
+      ]
+    },
+    "从势": {
+      "name": "从势格",
+      "condition": "日主无根，财官食伤并旺而不能从一神，宜和解顺其旺势。",
+      "citations": [
+        {
+          "chapter": "滴天髓阐微·下篇·从象第四十七",
+          "citation": "《滴天髓阐微》·滴天髓阐微·下篇·从象第四十七·L3080",
+          "quote": "从势者，日主无根，四柱财官食伤并旺，不分强弱，又无劫印生扶日主，又不能从一神而去，惟有和解之可也。",
+          "source": {
+            "book_id": "ditiansui_chanwei",
+            "chunk_id": "ditiansui_chanwei#0177",
+            "line_start": 3080,
+            "line_end": 3080
+          }
+        }
+      ]
+    }
+  },
+  "special": {
+    "木": {
+      "name": "曲直仁寿格",
+      "branches": [
+        "亥卯未",
+        "寅卯辰"
+      ],
+      "citations": [
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《子平真诠评注》·曲直仁寿格·L7028",
+          "quote": "甲乙日主，支全亥卯未或寅卯辰，乃曲直仁寿格也。气势偏旺于木，宜行水木火运，官煞运最忌，财运亦不宜。丙丁日主，支全寅午戌、或巳午未，为炎上格。戊已日主，支全辰戌丑未为稼穑格。庚辛日主，支全巳酉丑或申酉戌，为从革格。壬癸日主支全甲子辰或亥子丑，为润下格。五种意义相同。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1171",
+            "line_start": 7028,
+            "line_end": 7028
+          }
+        },
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《神峰通考》·曲直仁寿格·L1529",
+          "quote": "此格日干甲乙木，地支要寅卯辰，或亥卯未全，无半分庚辛之气",
+          "source": {
+            "book_id": "shenfeng_tongkao",
+            "chunk_id": "shenfeng_tongkao#0110",
+            "line_start": 1529,
+            "line_end": 1529
+          }
+        }
+      ]
+    },
+    "火": {
+      "name": "炎上格",
+      "branches": [
+        "寅午戌",
+        "巳午未"
+      ],
+      "citations": [
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《子平真诠评注》·曲直仁寿格·L7028",
+          "quote": "甲乙日主，支全亥卯未或寅卯辰，乃曲直仁寿格也。气势偏旺于木，宜行水木火运，官煞运最忌，财运亦不宜。丙丁日主，支全寅午戌、或巳午未，为炎上格。戊已日主，支全辰戌丑未为稼穑格。庚辛日主，支全巳酉丑或申酉戌，为从革格。壬癸日主支全甲子辰或亥子丑，为润下格。五种意义相同。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1171",
+            "line_start": 7028,
+            "line_end": 7028
+          }
+        }
+      ]
+    },
+    "土": {
+      "name": "稼穑格",
+      "branches": [
+        "辰戌丑未"
+      ],
+      "citations": [
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《子平真诠评注》·曲直仁寿格·L7028",
+          "quote": "甲乙日主，支全亥卯未或寅卯辰，乃曲直仁寿格也。气势偏旺于木，宜行水木火运，官煞运最忌，财运亦不宜。丙丁日主，支全寅午戌、或巳午未，为炎上格。戊已日主，支全辰戌丑未为稼穑格。庚辛日主，支全巳酉丑或申酉戌，为从革格。壬癸日主支全甲子辰或亥子丑，为润下格。五种意义相同。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1171",
+            "line_start": 7028,
+            "line_end": 7028
+          }
+        },
+        {
+          "chapter": "稼穑格",
+          "citation": "《神峰通考》·稼穑格·L1547",
+          "quote": "此格日干戊己，地支要辰戌丑未全，无木克制，有水为用，方成此格。",
+          "source": {
+            "book_id": "shenfeng_tongkao",
+            "chunk_id": "shenfeng_tongkao#0111",
+            "line_start": 1547,
+            "line_end": 1547
+          }
+        }
+      ]
+    },
+    "金": {
+      "name": "从革格",
+      "branches": [
+        "巳酉丑",
+        "申酉戌"
+      ],
+      "citations": [
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《子平真诠评注》·曲直仁寿格·L7028",
+          "quote": "甲乙日主，支全亥卯未或寅卯辰，乃曲直仁寿格也。气势偏旺于木，宜行水木火运，官煞运最忌，财运亦不宜。丙丁日主，支全寅午戌、或巳午未，为炎上格。戊已日主，支全辰戌丑未为稼穑格。庚辛日主，支全巳酉丑或申酉戌，为从革格。壬癸日主支全甲子辰或亥子丑，为润下格。五种意义相同。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1171",
+            "line_start": 7028,
+            "line_end": 7028
+          }
+        },
+        {
+          "chapter": "从 革 格",
+          "citation": "《神峰通考》·从 革 格·L1588",
+          "quote": "且如庚辛日，见巳酉丑全，或申酉戌全者是也。",
+          "source": {
+            "book_id": "shenfeng_tongkao",
+            "chunk_id": "shenfeng_tongkao#0114",
+            "line_start": 1588,
+            "line_end": 1588
+          }
+        }
+      ]
+    },
+    "水": {
+      "name": "润下格",
+      "branches": [
+        "申子辰",
+        "亥子丑"
+      ],
+      "citations": [
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《子平真诠评注》·曲直仁寿格·L7028",
+          "quote": "甲乙日主，支全亥卯未或寅卯辰，乃曲直仁寿格也。气势偏旺于木，宜行水木火运，官煞运最忌，财运亦不宜。丙丁日主，支全寅午戌、或巳午未，为炎上格。戊已日主，支全辰戌丑未为稼穑格。庚辛日主，支全巳酉丑或申酉戌，为从革格。壬癸日主支全甲子辰或亥子丑，为润下格。五种意义相同。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1171",
+            "line_start": 7028,
+            "line_end": 7028
+          }
+        },
+        {
+          "chapter": "润 下 格",
+          "citation": "《神峰通考》·润 下 格·L1578",
+          "quote": "且如壬癸日，要申子辰全，或亥子丑全是也。",
+          "source": {
+            "book_id": "shenfeng_tongkao",
+            "chunk_id": "shenfeng_tongkao#0113",
+            "line_start": 1578,
+            "line_end": 1578
+          }
+        }
+      ]
+    }
+  },
+  "transformation": {
+    "甲己": {
+      "target": "土",
+      "branches": [
+        "辰",
+        "戌",
+        "丑",
+        "未"
+      ],
+      "citations": [
+        {
+          "chapter": "5、论十干合而不合",
+          "citation": "《子平真诠评注》·5、论十干合而不合·L646",
+          "quote": "甲己相合，生于戌月，土旺乘权，化气有余；年得戊辰，原神透出，为甲己化土格。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0092",
+            "line_start": 646,
+            "line_end": 646
+          }
+        },
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1122",
+          "quote": "化气有得时失令之不同，如化土于季月为得时，反此皆为失令。化木为亥卯未月，及正月，为得时，反此皆为失令。得时者为真化，失令者为假化。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0110",
+            "line_start": 1122,
+            "line_end": 1122
+          }
+        },
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1118",
+          "quote": "甲遇己，得辰戌丑未则旺相。乙遇庚，得巳酉丑则掀轰。丙遇辛，得申子辰则奋发。丁遇壬，得亥卯未则清高。戊遇癸，得寅午戌则显荣。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0109",
+            "line_start": 1118,
+            "line_end": 1118
+          }
+        }
+      ]
+    },
+    "乙庚": {
+      "target": "金",
+      "branches": [
+        "巳",
+        "酉",
+        "丑"
+      ],
+      "citations": [
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1122",
+          "quote": "化气有得时失令之不同，如化土于季月为得时，反此皆为失令。化木为亥卯未月，及正月，为得时，反此皆为失令。得时者为真化，失令者为假化。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0110",
+            "line_start": 1122,
+            "line_end": 1122
+          }
+        },
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1118",
+          "quote": "甲遇己，得辰戌丑未则旺相。乙遇庚，得巳酉丑则掀轰。丙遇辛，得申子辰则奋发。丁遇壬，得亥卯未则清高。戊遇癸，得寅午戌则显荣。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0109",
+            "line_start": 1118,
+            "line_end": 1118
+          }
+        }
+      ]
+    },
+    "丙辛": {
+      "target": "水",
+      "branches": [
+        "申",
+        "子",
+        "辰"
+      ],
+      "citations": [
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1122",
+          "quote": "化气有得时失令之不同，如化土于季月为得时，反此皆为失令。化木为亥卯未月，及正月，为得时，反此皆为失令。得时者为真化，失令者为假化。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0110",
+            "line_start": 1122,
+            "line_end": 1122
+          }
+        },
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1118",
+          "quote": "甲遇己，得辰戌丑未则旺相。乙遇庚，得巳酉丑则掀轰。丙遇辛，得申子辰则奋发。丁遇壬，得亥卯未则清高。戊遇癸，得寅午戌则显荣。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0109",
+            "line_start": 1118,
+            "line_end": 1118
+          }
+        }
+      ]
+    },
+    "丁壬": {
+      "target": "木",
+      "branches": [
+        "亥",
+        "卯",
+        "未",
+        "寅"
+      ],
+      "citations": [
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1122",
+          "quote": "化气有得时失令之不同，如化土于季月为得时，反此皆为失令。化木为亥卯未月，及正月，为得时，反此皆为失令。得时者为真化，失令者为假化。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0110",
+            "line_start": 1122,
+            "line_end": 1122
+          }
+        },
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1118",
+          "quote": "甲遇己，得辰戌丑未则旺相。乙遇庚，得巳酉丑则掀轰。丙遇辛，得申子辰则奋发。丁遇壬，得亥卯未则清高。戊遇癸，得寅午戌则显荣。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0109",
+            "line_start": 1118,
+            "line_end": 1118
+          }
+        }
+      ]
+    },
+    "戊癸": {
+      "target": "火",
+      "branches": [
+        "寅",
+        "午",
+        "戌"
+      ],
+      "citations": [
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1122",
+          "quote": "化气有得时失令之不同，如化土于季月为得时，反此皆为失令。化木为亥卯未月，及正月，为得时，反此皆为失令。得时者为真化，失令者为假化。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0110",
+            "line_start": 1122,
+            "line_end": 1122
+          }
+        },
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1118",
+          "quote": "甲遇己，得辰戌丑未则旺相。乙遇庚，得巳酉丑则掀轰。丙遇辛，得申子辰则奋发。丁遇壬，得亥卯未则清高。戊遇癸，得寅午戌则显荣。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0109",
+            "line_start": 1118,
+            "line_end": 1118
+          }
+        }
+      ]
+    }
+  },
+  "caveats": [
+    {
+      "text": "从格最忌逆其旺势；从财忌比劫，从煞忌食伤制煞。",
+      "citations": [
+        {
+          "chapter": "47、论杂格",
+          "citation": "《子平真诠评注》·47、论杂格·L6959",
+          "quote": "从财从煞，其理一也。气势偏旺，日主无根，不得不从其旺势也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1156",
+            "line_start": 6959,
+            "line_end": 6959
+          }
+        }
+      ]
+    },
+    {
+      "text": "化气有真有假：日主有根苗劫印、化神不足、闲神伤化，皆作偏假看。",
+      "citations": [
+        {
+          "chapter": "5、论十干合而不合",
+          "citation": "《子平真诠评注》·5、论十干合而不合·L647",
+          "quote": "化气有真有假。上两造为化气之真者，亦有化气有余，而日带根苗劫印者；有日主无根，而化神不足者；更有合化虽真，而闲神来伤化气者，皆为假化。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0092",
+            "line_start": 647,
+            "line_end": 647
+          }
+        },
+        {
+          "chapter": "滴天髓阐微·下篇·假化第五十",
+          "citation": "《滴天髓阐微》·滴天髓阐微·下篇·假化第五十·L3235",
+          "quote": "假化之局，其象不一，有合神真而日主孤弱者，有化神有余而日带根苗者，有合神不真而日主夫根者，有化神不足而日主无气者，有既合化神而日主得劫印生扶者，有既合化而闲神来伤化气者，故假化比真化尤难，更宜细究，庶得假化之机。",
+          "source": {
+            "book_id": "ditiansui_chanwei",
+            "chunk_id": "ditiansui_chanwei#0185",
+            "line_start": 3235,
+            "line_end": 3235
+          }
+        }
+      ]
+    },
+    {
+      "text": "化气得时者为真、失令者为假；月令与日辰旺气都要看。",
+      "citations": [
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1122",
+          "quote": "化气有得时失令之不同，如化土于季月为得时，反此皆为失令。化木为亥卯未月，及正月，为得时，反此皆为失令。得时者为真化，失令者为假化。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0110",
+            "line_start": 1122,
+            "line_end": 1122
+          }
+        },
+        {
+          "chapter": "卷五·论十干从化",
+          "citation": "《命理探源》·卷五·论十干从化·L1118",
+          "quote": "化气主体，首重日干，年月时次之，须要日辰得旺气，始为美备。",
+          "source": {
+            "book_id": "mingli_tanyuan",
+            "chunk_id": "mingli_tanyuan#0109",
+            "line_start": 1118,
+            "line_end": 1118
+          }
+        }
+      ]
+    },
+    {
+      "text": "专旺五格以支全为条件，官煞为破格之首；支未全者只作疑似。",
+      "citations": [
+        {
+          "chapter": "曲直仁寿格",
+          "citation": "《子平真诠评注》·曲直仁寿格·L7028",
+          "quote": "甲乙日主，支全亥卯未或寅卯辰，乃曲直仁寿格也。气势偏旺于木，宜行水木火运，官煞运最忌，财运亦不宜。丙丁日主，支全寅午戌、或巳午未，为炎上格。戊已日主，支全辰戌丑未为稼穑格。庚辛日主，支全巳酉丑或申酉戌，为从革格。壬癸日主支全甲子辰或亥子丑，为润下格。五种意义相同。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1171",
+            "line_start": 7028,
+            "line_end": 7028
+          }
+        }
+      ]
+    }
+  ]
+}

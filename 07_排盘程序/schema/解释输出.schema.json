@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "子平排盘解释输出",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "available", "version", "provider", "is_mock", "model", "generated_at",
+    "sections", "citations", "coverage", "source_manifest", "disclaimer", "warnings"
+  ],
+  "properties": {
+    "available": {"type": "boolean"},
+    "version": {"type": "string", "minLength": 1},
+    "provider": {"enum": ["mock", "openai"]},
+    "is_mock": {"type": "boolean"},
+    "model": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "sections": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {"$ref": "#/$defs/section"}
+    },
+    "citations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/citation"}
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sections", "evidence", "unsupported", "prompt_chars",
+        "retrieval_available", "liunian_years"
+      ],
+      "properties": {
+        "sections": {"type": "integer", "minimum": 8, "maximum": 8},
+        "evidence": {"type": "integer", "minimum": 0},
+        "unsupported": {"type": "integer", "minimum": 0},
+        "prompt_chars": {"type": "integer", "minimum": 0},
+        "retrieval_available": {"type": "boolean"},
+        "liunian_years": {"type": "integer", "minimum": 0}
+      }
+    },
+    "source_manifest": {"type": "object"},
+    "disclaimer": {"type": "string", "minLength": 1},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "session_id": {"type": "string", "description": "本机会话 ID，供多轮追问与人工评分使用。"},
+    "session_warning": {"type": "string", "description": "本机会话存储不可用时的降级提示。"}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citation", "chunk_id", "line_start", "line_end", "quote", "supported"
+      ],
+      "properties": {
+        "citation": {"type": "string", "minLength": 1},
+        "chunk_id": {"type": "string", "minLength": 1},
+        "line_start": {"type": "integer", "minimum": 0},
+        "line_end": {"type": "integer", "minimum": 0},
+        "quote": {"type": "string", "minLength": 1},
+        "supported": {"type": "boolean"}
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "section", "citation", "chunk_id", "line_start", "line_end", "quote", "supported"
+      ],
+      "properties": {
+        "section": {"type": "integer", "minimum": 1, "maximum": 8},
+        "citation": {"type": "string", "minLength": 1},
+        "chunk_id": {"type": "string", "minLength": 1},
+        "line_start": {"type": "integer", "minimum": 0},
+        "line_end": {"type": "integer", "minimum": 0},
+        "quote": {"type": "string", "minLength": 1},
+        "supported": {"type": "boolean"}
+      }
+    },
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "title", "summary", "confidence", "evidence", "disputes", "caveats"],
+      "properties": {
+        "number": {"type": "integer", "minimum": 1, "maximum": 8},
+        "title": {"type": "string", "minLength": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "confidence": {"enum": ["high", "medium", "low"]},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "disputes": {"type": "array", "items": {"type": "string"}},
+        "caveats": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

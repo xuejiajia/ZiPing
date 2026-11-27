@@ -1,0 +1,45 @@
+{
+  "rule_set_id": "ziping_reference",
+  "version": "0.2.0",
+  "created_at": "2026-11-24",
+  "notes": "子平参考配置，不代表所有传统流派的唯一标准；边界规则仍应允许切换。",
+  "calendar": {
+    "input_calendar": "gregorian",
+    "year_boundary": "lichun",
+    "month_boundary": "solar_term_jie",
+    "day_boundary": "midnight",
+    "hour_policy": "civil_time"
+  },
+  "timezone": {
+    "require_iana_name": true,
+    "default": "Asia/Shanghai",
+    "historical_dst": "use_timezone_database"
+  },
+  "solar_terms": {
+    "provider": "tyme4py_shouxing",
+    "longitude_target_degrees": 15,
+    "store_event_timestamp": true,
+    "event_time_zone": "UTC+8"
+  },
+  "day_pillar": {
+    "anchor_required": true,
+    "algorithm_version": "tyme4py_1.5.1",
+    "return_candidate_for_boundary": true
+  },
+  "true_solar_time": {
+    "enabled": false,
+    "standard_meridian_policy": "timezone_utc_offset_times_15",
+    "store_correction_details": true
+  },
+  "luck": {
+    "direction_rule": "yang_male_yin_female_forward",
+    "start_age_rule": "days_div_3_year",
+    "store_intermediate_values": true,
+    "return_alternative_rule_result": true
+  },
+  "warnings": {
+    "solar_term_boundary_minutes": 120,
+    "zi_boundary_minutes": 120,
+    "true_solar_time_changes_hour": true
+  }
+}

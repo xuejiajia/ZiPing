@@ -1,0 +1,413 @@
+{
+  "available": true,
+  "version": "0.1.0",
+  "provider": "openai",
+  "is_mock": false,
+  "model": "deepseek-flash",
+  "generated_at": "2026-11-26T14:25:46+08:00",
+  "sections": [
+    {
+      "number": 1,
+      "title": "输入与规则核对",
+      "summary": "本段核对出生时间、历法、地点与规则集。出生时间为公历1990年2月4日23时30分，北京时间，地点上海，性别男。规则集为子平参考规则0.2.0，年界立春、月界节气、日界00:00。边界提示指出计算时刻距子时边界30分钟，日界规则会改变日柱与时柱：midnight得庚子，zi_start得辛丑；晚子时另有日柱留当日、时干用次日一派，本引擎不采用，时干一律由所选日柱日干经五鼠遁推出。真太阳时未启用。",
+      "confidence": "high",
+      "evidence": [
+        {
+          "citation": "《渊海子平》·基础·L130-140",
+          "chunk_id": "yuanhai_ziping#0006",
+          "line_start": 130,
+          "line_end": 140,
+          "quote": "基础",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "日界规则存在midnight与zi_start两种口径，导致日柱不同。",
+        "晚子时另有日柱留当日、时干用次日一派，本引擎不采用。"
+      ],
+      "caveats": [
+        "真太阳时未启用，时辰来源为当地民用时间。",
+        "边界提示仅作结构登记，不构成吉凶判断。"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "程序排盘结果",
+      "summary": "本段复述程序排盘结果：四柱为年庚午、月戊寅、日庚子、时丙子；日主庚金阳。年柱庚午，庚为比肩，午藏丁正官、己正印；月柱戊寅，戊为偏印，寅藏甲偏财、丙七杀、戊偏印；日柱庚子，子藏癸伤官；时柱丙子，丙为七杀，子藏癸伤官。合冲刑害有六冲午子（年日）、六冲午子（年时）、三合半合午寅（年月）。神煞出现将星、驿马。旬空日空辰巳，胎元己巳，胎息乙丑，命宫己卯，身宫己卯。大运顺排，起运1999年10月29日。",
+      "confidence": "high",
+      "evidence": [
+        {
+          "citation": "《渊海子平》·基础·L144-150",
+          "chunk_id": "yuanhai_ziping#0007",
+          "line_start": 144,
+          "line_end": 150,
+          "quote": "基础",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "日柱存在庚子与辛丑两种可能，取决于日界规则。"
+      ],
+      "caveats": [
+        "排盘结果仅作结构登记，不重新计算四柱。",
+        "神煞与合冲刑害为程序输出，不直接断吉凶。"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "子平格局 / 月令用神",
+      "summary": "本段登记格局与用神候选。程序未命中明确格局。用神候选并列四套口径：子平格局·月令用神取丙、忌无；旺衰扶抑·日元平衡取戊己庚辛、忌甲乙丙丁壬癸；调候·寒暖燥湿取丙甲丁戊、忌无；病药·去病之药取戊己壬癸、忌无。交叉冲突3条。四套用神同名异实，程序不合成唯一答案。原局有药至少一味透干，但药名对上不等于药已得力，是否须待岁运仍须复核。",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "citation": "《子平真诠评注》·8、论用神·L1153",
+          "chunk_id": "ziping_zhenquan_pingzhu#0163",
+          "line_start": 1153,
+          "line_end": 1153,
+          "quote": "论用神",
+          "supported": true
+        },
+        {
+          "citation": "《命理探源》·卷三·论病药·L1061-1063",
+          "chunk_id": "mingli_tanyuan#0096",
+          "line_start": 1061,
+          "line_end": 1063,
+          "quote": "论病药",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "四套用神口径并列，不可合并为唯一用神。",
+        "格局未命中，不能据候选断格局高低。"
+      ],
+      "caveats": [
+        "用神候选仅为程序粗判，非定论。",
+        "药是否得力须结合岁运复核，本层不判吉凶。"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "旺衰扶抑",
+      "summary": "本段登记六亲星结构与喜忌并列。六亲配属三套口径并列：月谈赋、命清通性、古法象类均以正财偏财为妻星，仅藏支甲、乙，占比20%。日支子为配偶宫，只登记藏干与关系，不推断具体六亲吉凶。喜忌并列四套：子平格局取丙；旺衰扶抑取戊己庚辛、忌甲乙丙丁壬癸；调候取丙甲丁戊；病药取戊己壬癸。交叉冲突3条。药在原局有透干，但须复核是否得力。",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "citation": "《滴天髓阐微》·下篇·夫妻第三十六（原注）·L2192",
+          "chunk_id": "ditiansui_chanwei#0127",
+          "line_start": 2192,
+          "line_end": 2192,
+          "quote": "夫妻第三十六",
+          "supported": true
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·父母第三十八（原注）·L2348",
+          "chunk_id": "ditiansui_chanwei#0134",
+          "line_start": 2348,
+          "line_end": 2348,
+          "quote": "父母第三十八",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "六亲配属三套口径并列，不择一为定论。",
+        "喜忌四套口径存在交叉冲突。"
+      ],
+      "caveats": [
+        "六亲定位只作结构登记，不推断具体六亲吉凶。",
+        "药名对上不等于药已得力，须待岁运复核。"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "调候 / 寒暖燥湿",
+      "summary": "本段登记岁运引动与复核优先级。岁运引动共19条，按触及月令、日支、六亲星排复核优先级；优先级不是应期，也不是吉凶断语。流年表2026至2035只登记干支、十神、藏干、所属大运与合冲刑害，不直接断吉凶。应期候补按主口径，2026至2035十年中最值得复核的年份是2028、2031，因同时触及月令提纲、日支或格局用神；但《渊海子平》说太岁乃众杀之主，入命未必为灾，故仅为复核窗口，非事件预测。",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "citation": "《渊海子平》·基础·L12-54",
+          "chunk_id": "yuanhai_ziping#0001",
+          "line_start": 12,
+          "line_end": 54,
+          "quote": "基础",
+          "supported": true
+        },
+        {
+          "citation": "《神峰通考》·继善篇·L3816-3852",
+          "chunk_id": "shenfeng_tongkao#0259",
+          "line_start": 3816,
+          "line_end": 3852,
+          "quote": "继善篇",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "岁运引动优先级不是应期，也不是吉凶断语。",
+        "流年表只登记结构，不直接断吉凶。"
+      ],
+      "caveats": [
+        "复核窗口不是事件预测，更不是必然发生。",
+        "流月流日窗口只作引动登记，非日级事件预测。"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "病药 / 通关 / 中和",
+      "summary": "本段复述断语层各主题推论，均为规则推论，非事实、非医学或心理判断。事业：官星有理会、印绶卫官，古法读作贵征，但只登记官印同透一项，非全条件成立，且官杀混。财运：比劫透干夺财，成中有败，须看官杀制劫或食伤通关。健康：五行俱全且无独旺，结构代理五行和，原注明言和不等于全。子女：男命官杀为子，只登记子女星结构。父母：以财为父、印为母，看岁月为紧，只登记印财占比与年月结构。性情：五气配五常，只登记古法象类。格局未命中。",
+      "confidence": "low",
+      "evidence": [
+        {
+          "citation": "《神峰通考》·正官格·L114-132",
+          "chunk_id": "shenfeng_tongkao#0020",
+          "line_start": 114,
+          "line_end": 132,
+          "quote": "正官格",
+          "supported": true
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·疾病第六十（原注）·L4002",
+          "chunk_id": "ditiansui_chanwei#0220",
+          "line_start": 4002,
+          "line_end": 4002,
+          "quote": "疾病第六十",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "事业只登记官印同透一项，非全条件成立。",
+        "健康话题只是古法脏腑象类，不是医学诊断。"
+      ],
+      "caveats": [
+        "断语层为解释层推论，非事实、不可证伪。",
+        "含价值评判的字眼不采信，不评价具体人。"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "流派差异",
+      "summary": "本段登记流派口径与分歧。六亲星配属三套口径并列，不择一为定论；未指定性别时不得猜配六亲，本盘性别男，按男命财为妻。用神四套口径同名异实，程序不合成唯一答案。日界规则存在midnight与zi_start两种，导致日柱不同；晚子时另有日柱留当日、时干用次日一派，本引擎不采用。化气成立会改变日主性质，但本输入包不据此改写四柱，也不据此改写大运干支。岁运引动、位置轻重、合化成败都是规则命中或候补，不是断语。",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "citation": "《子平真诠评注》·子平真诠评注凡例·L113-120",
+          "chunk_id": "ziping_zhenquan_pingzhu#0001",
+          "line_start": 113,
+          "line_end": 120,
+          "quote": "凡例",
+          "supported": true
+        },
+        {
+          "citation": "《命理探源》·卷六·先贤名论·L1273-1275",
+          "chunk_id": "mingli_tanyuan#0130",
+          "line_start": 1273,
+          "line_end": 1275,
+          "quote": "先贤名论",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "六亲配属三套口径并列，不择一为定论。",
+        "用神四套口径同名异实，不合成唯一答案。",
+        "日界规则两种口径导致日柱不同。"
+      ],
+      "caveats": [
+        "化气成立不据此改写四柱与大运干支。",
+        "岁运引动、合化成败是规则命中或候补，不是断语。"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "综合意见",
+      "summary": "本段为综合提示与免责声明。本解读只复述排盘引擎输出与输入包中的书证，不重新排盘，不合成唯一用神，不把候选当定论。所有引用均来自输入包 passage 或 derived citation，未列出的书证不得引用。断语层为Y先生授权解释层推论，非事实、不可证伪、不作现实决策依据。健康话题只是古法脏腑象类，不是医学诊断；性情话题只是五常象类，不是心理评估。含价值评判的字眼不采信，不据以评价具体人。岁运引动、流月流日窗口只作结构登记，不是事件预测。",
+      "confidence": "high",
+      "evidence": [
+        {
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+          "chunk_id": "ziping_zhenquan_pingzhu#0230",
+          "line_start": 1619,
+          "line_end": 1619,
+          "quote": "论用神成败救应",
+          "supported": true
+        },
+        {
+          "citation": "《神峰通考》·病药说类·L82",
+          "chunk_id": "shenfeng_tongkao#0014",
+          "line_start": 82,
+          "line_end": 82,
+          "quote": "病药说类",
+          "supported": true
+        }
+      ],
+      "disputes": [
+        "断语层推论非事实，不可证伪，不作现实决策依据。",
+        "健康与性情话题不是医学诊断或心理评估。"
+      ],
+      "caveats": [
+        "本解读不重新排盘，不合成唯一用神。",
+        "所有引用必须来自输入包，未列出的书证不得引用。"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation": "《渊海子平》·基础·L130-140",
+      "chunk_id": "yuanhai_ziping#0006",
+      "line_start": 130,
+      "line_end": 140,
+      "quote": "基础",
+      "supported": true,
+      "section": 1
+    },
+    {
+      "citation": "《渊海子平》·基础·L144-150",
+      "chunk_id": "yuanhai_ziping#0007",
+      "line_start": 144,
+      "line_end": 150,
+      "quote": "基础",
+      "supported": true,
+      "section": 2
+    },
+    {
+      "citation": "《子平真诠评注》·8、论用神·L1153",
+      "chunk_id": "ziping_zhenquan_pingzhu#0163",
+      "line_start": 1153,
+      "line_end": 1153,
+      "quote": "论用神",
+      "supported": true,
+      "section": 3
+    },
+    {
+      "citation": "《命理探源》·卷三·论病药·L1061-1063",
+      "chunk_id": "mingli_tanyuan#0096",
+      "line_start": 1061,
+      "line_end": 1063,
+      "quote": "论病药",
+      "supported": true,
+      "section": 3
+    },
+    {
+      "citation": "《滴天髓阐微》·下篇·夫妻第三十六（原注）·L2192",
+      "chunk_id": "ditiansui_chanwei#0127",
+      "line_start": 2192,
+      "line_end": 2192,
+      "quote": "夫妻第三十六",
+      "supported": true,
+      "section": 4
+    },
+    {
+      "citation": "《滴天髓阐微》·下篇·父母第三十八（原注）·L2348",
+      "chunk_id": "ditiansui_chanwei#0134",
+      "line_start": 2348,
+      "line_end": 2348,
+      "quote": "父母第三十八",
+      "supported": true,
+      "section": 4
+    },
+    {
+      "citation": "《渊海子平》·基础·L12-54",
+      "chunk_id": "yuanhai_ziping#0001",
+      "line_start": 12,
+      "line_end": 54,
+      "quote": "基础",
+      "supported": true,
+      "section": 5
+    },
+    {
+      "citation": "《神峰通考》·继善篇·L3816-3852",
+      "chunk_id": "shenfeng_tongkao#0259",
+      "line_start": 3816,
+      "line_end": 3852,
+      "quote": "继善篇",
+      "supported": true,
+      "section": 5
+    },
+    {
+      "citation": "《神峰通考》·正官格·L114-132",
+      "chunk_id": "shenfeng_tongkao#0020",
+      "line_start": 114,
+      "line_end": 132,
+      "quote": "正官格",
+      "supported": true,
+      "section": 6
+    },
+    {
+      "citation": "《滴天髓阐微》·下篇·疾病第六十（原注）·L4002",
+      "chunk_id": "ditiansui_chanwei#0220",
+      "line_start": 4002,
+      "line_end": 4002,
+      "quote": "疾病第六十",
+      "supported": true,
+      "section": 6
+    },
+    {
+      "citation": "《子平真诠评注》·子平真诠评注凡例·L113-120",
+      "chunk_id": "ziping_zhenquan_pingzhu#0001",
+      "line_start": 113,
+      "line_end": 120,
+      "quote": "凡例",
+      "supported": true,
+      "section": 7
+    },
+    {
+      "citation": "《命理探源》·卷六·先贤名论·L1273-1275",
+      "chunk_id": "mingli_tanyuan#0130",
+      "line_start": 1273,
+      "line_end": 1275,
+      "quote": "先贤名论",
+      "supported": true,
+      "section": 7
+    },
+    {
+      "citation": "《子平真诠评注》·9、论用神成败救应·L1619",
+      "chunk_id": "ziping_zhenquan_pingzhu#0230",
+      "line_start": 1619,
+      "line_end": 1619,
+      "quote": "论用神成败救应",
+      "supported": true,
+      "section": 8
+    },
+    {
+      "citation": "《神峰通考》·病药说类·L82",
+      "chunk_id": "shenfeng_tongkao#0014",
+      "line_start": 82,
+      "line_end": 82,
+      "quote": "病药说类",
+      "supported": true,
+      "section": 8
+    }
+  ],
+  "coverage": {
+    "sections": 8,
+    "evidence": 14,
+    "unsupported": 0,
+    "prompt_chars": 28611,
+    "retrieval_available": true,
+    "liunian_years": 10
+  },
+  "source_manifest": {
+    "engine": {
+      "tyme4py": "1.5.1",
+      "lunar-python": "1.4.9",
+      "astral": "3.2"
+    },
+    "rule_set": "ziping_reference",
+    "derived": [
+      "data/格局.json",
+      "data/调候.json",
+      "data/病药.json",
+      "data/从化.json",
+      "data/六亲.json",
+      "data/断语规则.json",
+      "engine/judgement.py",
+      "engine/review.py",
+      "engine/verdict.py",
+      "engine/timeline.py"
+    ],
+    "retrieval": "08_检索库/context.py::build_context",
+    "template": "templates/AI分析输出模板.md"
+  },
+  "disclaimer": "本稿由外部模型按输入包生成，引用已做回查，但模型仍可能误读原文或过度推断；不构成命理结论，须由人工结合成败救应与岁运复核。",
+  "warnings": [
+    "模型稿：按输入包生成，引用已回查，但仍需人工复核。"
+  ],
+  "session_id": "05389b289a864c9a"
+}

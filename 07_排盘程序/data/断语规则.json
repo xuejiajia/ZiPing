@@ -1,0 +1,1056 @@
+{
+  "version": "0.3.0",
+  "authorization": {
+    "granted_by": "Y先生",
+    "date": "2026-11-26",
+    "scope": "解除「程序不判断现实人生」对解释层推论的限制；计算层仍只产出结构，断语层须显式开启。",
+    "not_granted": "不解除古籍原文照录、引用回查、版本族纪律、不合成唯一用神、不改写四柱与格局 status。"
+  },
+  "convention": "本层输出是「按所采口径的古籍规则推论」，非事实、不是古籍原文直断、不可证伪，也不构成现实决策依据。每条结论必须挂可回查引文；命中与不命中的条文都要列，避免套公式。规则按性别过滤（男命／女命／通用），按主题分组（婚姻、事业、财运、健康、子女、父母、性情、岁运、应期）；不同流派口径并列登记，不合成唯一答案。含价值评判的字眼（主贱、欺夫、使唤人等）一律不采信，只取结构义。",
+  "variants": [
+    {
+      "id": "mingqing_tongxing",
+      "name": "明清通行（主口径）",
+      "basis": "《子平真诠评注》《渊海子平》《月谈赋》《神峰通考》《滴天髓阐微》；与项目既有格局层（子平真诠）同源，男命财为妻有明确原文。",
+      "citation": "《子平真诠评注》·33、论财·L4300",
+      "chunk_id": "ziping_zhenquan_pingzhu#0696",
+      "line_start": 4300,
+      "line_end": 4300
+    },
+    {
+      "id": "gufa_xianglei",
+      "name": "《渊海子平》古法象类（副口径）",
+      "basis": "十神配象，不分男女；同一十神兼数象，结论可能与主口径不同。",
+      "citation": "《渊海子平》·基础·L12-54",
+      "chunk_id": "yuanhai_ziping#0001",
+      "line_start": 12,
+      "line_end": 54
+    },
+    {
+      "id": "ditianshui_chanwei",
+      "name": "《滴天髓阐微》任铁樵注（并列口径）",
+      "basis": "夫妻、子女、父母、女命、性情、疾病各章以喜神与五行和乱立论，与子平真诠直断口径不同；与《滴天髓辑要》是两套注文系统，引用须标注释家，不作独立旁证。",
+      "citation": "《滴天髓阐微》·下篇·夫妻第三十六（原注）·L2192",
+      "chunk_id": "ditiansui_chanwei#0127",
+      "line_start": 2192,
+      "line_end": 2192
+    }
+  ],
+  "rules": [
+    {
+      "id": "cai_duo_shen_ruo",
+      "topic": "六亲·婚姻",
+      "when": {
+        "strength_verdict": "偏弱",
+        "spouse_share_min": 0.25
+      },
+      "tone": "偏不利",
+      "confidence": "medium",
+      "claim": "按明清通行口径，男命以财为妻；本盘扶助占比偏低而妻星透干并藏支、占比偏高，古书归入「财多身弱」。《子平真诠评注》说「若身弱，虽有财不能任，则财反为祸」，《月谈赋》说「男逢财多身弱，离祖求婚」，《渊海子平》说「男遇财多身弱，妻话偏听」。落到婚姻话题，古法会读作：妻星虽现而日主承托不足，关系易失衡、成家过程偏周折。",
+      "citations": [
+        {
+          "citation": "《子平真诠评注》·33、论财·L4304",
+          "chunk_id": "ziping_zhenquan_pingzhu#0697",
+          "line_start": 4304,
+          "line_end": 4304,
+          "quote": "财为我克，必须身强，万能克制。若身弱，虽有财不能任，则财反为祸矣。"
+        },
+        {
+          "citation": "《月谈赋》·月谈赋·L20",
+          "chunk_id": "yuetianfu#0001",
+          "line_start": 16,
+          "line_end": 20,
+          "quote": "男逢财多身弱，离祖求婚。偏财若见劫，定损妻和妾。"
+        },
+        {
+          "citation": "《渊海子平》·渊海子平十神·L3480-3554",
+          "chunk_id": "yuanhai_ziping#0093",
+          "line_start": 3480,
+          "line_end": 3554,
+          "quote": "男遇财多身弱，妻话偏听……出现偏财，少爱正妻偏爱妾。"
+        }
+      ],
+      "gender": "male",
+      "school": "ziping",
+      "reading": "妻星明现而日主承托不足，古书归入财多身弱，婚姻读作偏不利"
+    },
+    {
+      "id": "guan_tou_feng_he",
+      "topic": "格局·成中有败",
+      "when": {
+        "guan_he": true
+      },
+      "tone": "中性偏不利",
+      "confidence": "medium",
+      "claim": "正官透年干却与日主相合，正合《子平真诠评注》「透官而又逢合」的带忌条目；程序判「成中有败、见救应」的古法依据在此。注意：这是格局层面的带忌，不是婚姻吉凶断语。",
+      "citations": [
+        {
+          "citation": "《子平真诠评注》·9、论用神成败救应·L1655",
+          "chunk_id": "ziping_zhenquan_pingzhu#0236",
+          "line_start": 1655,
+          "line_end": 1655,
+          "quote": "成中有败，必是带忌……何谓带忌？如正官逢财而又逢伤；透官而又逢合。"
+        }
+      ],
+      "gender": "any",
+      "school": "ziping",
+      "reading": "正官透而逢合，格局成中有败、带忌（非婚姻断语）"
+    },
+    {
+      "id": "cai_lin_taohua",
+      "topic": "六亲·古法象类（不采信）",
+      "when": {
+        "spouse_branch_in_taohua": true
+      },
+      "tone": "存疑不采",
+      "confidence": "low",
+      "claim": "妻星所在地支同时被神煞层标为桃花，古法有「财临沐浴桃花」一类带道德评判的断语。本层**命中但不采信**：该条含价值判断、无统计依据，且神煞层本身只作结构提示。列出仅为说明「哪些古书条文会被联想到」，不据以评价具体人。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·渊海子平十神·L980-1012",
+          "chunk_id": "yuanhai_ziping#0042",
+          "line_start": 980,
+          "line_end": 1012,
+          "quote": "比肩分夺、财临沐浴桃花，主妻妾私通……财多身弱，妻反胜夫。"
+        }
+      ],
+      "gender": "male",
+      "school": "yuanhai",
+      "reading": "含道德评判的古法象类，命中但不采信"
+    },
+    {
+      "id": "cai_ru_ku",
+      "topic": "六亲·不命中登记",
+      "when": {
+        "spouse_branch_is_storage": true
+      },
+      "tone": "不适用",
+      "confidence": "high",
+      "claim": "《月谈赋》「财入库而妻离」只在妻星落入辰戌丑未四库时适用；本盘妻星在申、酉，非库，该条不命中。列为不命中项，防止见字就套。",
+      "citations": [
+        {
+          "citation": "《月谈赋》·月谈赋·L20",
+          "chunk_id": "yuetianfu#0001",
+          "line_start": 16,
+          "line_end": 20,
+          "quote": "财入库而妻离，官入库而子散。"
+        }
+      ],
+      "gender": "male",
+      "school": "yuetanfu",
+      "reading": "财入库而妻离：妻星非库，不命中登记"
+    },
+    {
+      "id": "cai_qing_feng_jie",
+      "topic": "六亲·不命中登记",
+      "when": {
+        "spouse_share_max": 0.15,
+        "bijie_visible": true
+      },
+      "tone": "不适用",
+      "confidence": "high",
+      "claim": "《月谈赋》「财轻再逢劫，三妻未许齐眉」要求财轻且比劫透；本盘财不轻、比劫未透，该条不命中。",
+      "citations": [
+        {
+          "citation": "《月谈赋》·月谈赋·L20",
+          "chunk_id": "yuetianfu#0001",
+          "line_start": 16,
+          "line_end": 20,
+          "quote": "财轻再逢劫，三妻未许齐眉。"
+        }
+      ],
+      "gender": "male",
+      "school": "yuetanfu",
+      "reading": "财轻再逢劫：财不轻、比劫未透，不命中登记"
+    },
+    {
+      "id": "cai_duo_shen_ruo_xi_yin_yun",
+      "topic": "岁运·倾向",
+      "when": {
+        "strength_verdict": "偏弱",
+        "luck_ten_star_group": "印"
+      },
+      "tone": "偏有利",
+      "confidence": "medium",
+      "claim": "按《子平真诠评注》「财旺用印扶身」与《滴天髓阐微》「运遇生旺扶身之地」，身弱财旺之局遇印运，古法读作扶身任财的顺境。本盘 2026–2035 第 4 步乙卯，乙、卯对丁火皆印，正落此条。这是趋势性推论，不指具体事件。",
+      "citations": [
+        {
+          "citation": "《子平真诠评注》·论财·L6093-6095",
+          "chunk_id": "ziping_zhenquan_pingzhu#1006",
+          "line_start": 6093,
+          "line_end": 6095,
+          "quote": "财多身弱，喜其财印不相碍，为财旺用印扶身……运行丁未丙午印地固美。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·L3470-3474",
+          "chunk_id": "ditiansui_chanwei#0196",
+          "line_start": 3470,
+          "line_end": 3474,
+          "quote": "如主日主不健，为财多身弱，终身困苦矣……运遇生旺扶身之地，自然出人头地。"
+        }
+      ],
+      "gender": "any",
+      "school": "ziping",
+      "reading": "身弱财旺逢印运扶身，古法读作偏有利"
+    },
+    {
+      "id": "cai_xing_shou_chong",
+      "topic": "岁运·波动",
+      "when": {
+        "luck_chong_spouse_branch": true
+      },
+      "tone": "中性偏波动",
+      "confidence": "low",
+      "claim": "大运地支冲妻星所在之时支，按《渊海子平》「若遇战斗之乡，必主刑于本命」与《神峰通考》「岁君月建日辰猜忌者，最为刑害」，古法会读作该十年妻星一线易有变动。但同一段原文紧接着说「太岁乃众杀之主，入命未必为灾」，所以只能作为波动提示，不能当灾祸断语。此条为类比引用（大运冲，非流年岁君）。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·基础·L130-140",
+          "chunk_id": "yuanhai_ziping#0006",
+          "line_start": 130,
+          "line_end": 140,
+          "quote": "太岁乃众杀之主，入命未必为灾；若遇战斗之乡，必主刑于本命。"
+        },
+        {
+          "citation": "《神峰通考》·继善篇·L3816-3852",
+          "chunk_id": "shenfeng_tongkao#0259",
+          "line_start": 3816,
+          "line_end": 3852,
+          "quote": "岁君月建日辰猜忌者，最为刑害……如逢此者，必生灾祸，宜精研喜忌。"
+        }
+      ],
+      "gender": "male",
+      "school": "yuanhai",
+      "reading": "大运冲妻星地支，该十年妻星一线易有波动（非灾祸断语）"
+    },
+    {
+      "id": "sui_jun_bu_bi_wei_zai",
+      "topic": "应期·自我约束",
+      "when": {
+        "always": true
+      },
+      "tone": "约束",
+      "confidence": "high",
+      "claim": "《渊海子平》自述「太岁乃众杀之主，入命未必为灾」，《渊海子平》另说日干支合太岁为「晦」，主「一年反覆、欲速不达」。因此应期候补只能列复核窗口，不得写成必然发生的事件。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·基础·L130-140",
+          "chunk_id": "yuanhai_ziping#0006",
+          "line_start": 130,
+          "line_end": 140,
+          "quote": "太岁乃众杀之主，入命未必为灾；若遇战斗之乡，必主刑于本命。"
+        },
+        {
+          "citation": "《渊海子平》·基础·L144-150",
+          "chunk_id": "yuanhai_ziping#0007",
+          "line_start": 144,
+          "line_end": 150,
+          "quote": "日干支合太岁干支曰晦……遇此者主晦气，一年反覆、欲速不达。"
+        }
+      ],
+      "gender": "any",
+      "school": "yuanhai",
+      "reading": "太岁入命未必为灾：应期只列复核窗口"
+    },
+    {
+      "id": "ri_chen_ying_qi",
+      "topic": "应期·日辰",
+      "when": {
+        "always": true
+      },
+      "tone": "约束",
+      "confidence": "low",
+      "claim": "流日干支冲刑触及日支／月令／配偶宫时，《神峰通考·继善篇》「岁君月建日辰猜忌者，最为刑害」把日辰与岁君、月建并列为引动之位；《三命通会》「日辰只取財官為用最為親切……亡刼二神一年至重之惡煞也須凖嵗君推參」亦以日辰财官、亡劫须参太岁。但同段「如逢此者，必生灾祸」属古法直断，本层不采信其必然性；《渊海子平》「太岁乃众杀之主，入命未必为灾」同样约束日辰。流日是最高时间粒度，子平诸家极少直断日级事件，本层只登记冲刑引动窗口，不作日级事件预测。古法禄命（珞琭子、五行精纪）另有「太岁月建日辰大小运五处……灾有五期」纳音说，与本层子平口径不同系统，不并入。",
+      "citations": [
+        {
+          "citation": "《神峰通考》·继善篇·L3832-3836",
+          "chunk_id": "shenfeng_tongkao#0259",
+          "line_start": 3832,
+          "line_end": 3836,
+          "quote": "岁君月建日辰猜忌者，最为刑害。应如仇人相见，怒生厮杀难回。如逢此者，必生灾祸，宜精研喜忌。"
+        },
+        {
+          "citation": "《三命通会》·卷十·財官只倚日辰亡刼須參太嵗·L10548",
+          "chunk_id": "sanming_tonghui#1061",
+          "line_start": 10548,
+          "line_end": 10548,
+          "quote": "日辰只取財官為用最為親切興衰旺絶相生相尅却與嵗家如何統攝其行藏禍福極驗亡刼二神一年至重之惡煞也須凖嵗君推參各有進退吉凶"
+        },
+        {
+          "citation": "《渊海子平》·基础·L130-140",
+          "chunk_id": "yuanhai_ziping#0006",
+          "line_start": 130,
+          "line_end": 140,
+          "quote": "太岁乃众杀之主，入命未必为灾；若遇战斗之乡，必主刑于本命。"
+        }
+      ],
+      "gender": "any",
+      "school": "shenfeng+sanming",
+      "reading": "日辰冲刑触及日支／月令为复核窗口；「必生灾祸」不采信，只作引动登记，不作日级事件预测"
+    },
+    {
+      "id": "nv_guan_sha_wei_fu",
+      "topic": "六亲·婚姻",
+      "gender": "female",
+      "school": "yuanhai+shenfeng",
+      "when": {
+        "gender": "female"
+      },
+      "tone": "中性（定位）",
+      "confidence": "high",
+      "reading": "女命以官杀为夫，只喜一位；财官印三般物旺夫，先定位夫星透藏与占比",
+      "claim": "按明清通行口径，女命以官杀为夫。《渊海子平》「女命用官为夫、或杀；只喜一位，多者剋夫」，《神峰通考·女命歌》「财官印绶三般物，女命逢之必旺夫。不犯杀多无混杂，身强制伏有称呼」。本条只作夫星定位登记（透干／藏支／占比），吉凶须看下方各条与成败救应，不据此直断。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·渊海子平十神·L1284",
+          "chunk_id": "yuanhai_ziping#0051",
+          "line_start": 1284,
+          "line_end": 1284,
+          "quote": "女命用官为夫、或杀；只喜一位，多者剋夫。"
+        },
+        {
+          "citation": "《神峰通考》·女命歌·L3206",
+          "chunk_id": "shenfeng_tongkao#0223",
+          "line_start": 3206,
+          "line_end": 3206,
+          "quote": "财官印绶三般物，女命逢之必旺夫。不犯杀多无混杂，身强制伏有称呼。"
+        }
+      ]
+    },
+    {
+      "id": "nv_shang_guan_fu_bu_zhen",
+      "topic": "六亲·婚姻",
+      "gender": "female",
+      "school": "shenfeng+sanming",
+      "when": {
+        "gender": "female",
+        "shang_visible": true
+      },
+      "tone": "偏不利（有救）",
+      "confidence": "medium",
+      "reading": "伤官透干，古歌读作福不真；但带财带印、财命有气者通关可解，不作定论",
+      "claim": "女命伤官透干，《神峰通考·女命歌》「女命伤官福不真，无财无印受孤贫。局中若见伤官透，必作堂前使唤人」，古法读作婚姻偏不利。但同赋紧接着说「女命伤官格内嫌，带财带印福方坚」，《三命通会》注「内有伤而反见夫者，乃财命有气，伤官生财，财生官星为夫故也」——有财印通关则不作此断。「使唤人」等身份贬语不采信，只取伤官见官的结构义。",
+      "citations": [
+        {
+          "citation": "《神峰通考》·女命歌·L3208",
+          "chunk_id": "shenfeng_tongkao#0223",
+          "line_start": 3208,
+          "line_end": 3208,
+          "quote": "女命伤官福不真，无财无印受孤贫。局中若见伤官透，必作堂前使唤人。"
+        },
+        {
+          "citation": "《神峰通考》·女命歌·L3214",
+          "chunk_id": "shenfeng_tongkao#0223",
+          "line_start": 3214,
+          "line_end": 3214,
+          "quote": "女命伤官格内嫌，带财带印福方坚。伤官旺处伤夫主，破了伤官损寿元。"
+        },
+        {
+          "citation": "《三命通会》·卷十二·L12220",
+          "chunk_id": "sanming_tonghui#1301",
+          "line_start": 12220,
+          "line_end": 12220,
+          "quote": "内有傷而反見夫者乃財命有氣傷官生財財生官星為夫故也"
+        }
+      ]
+    },
+    {
+      "id": "nv_guan_sha_hun_za",
+      "topic": "六亲·婚姻",
+      "gender": "female",
+      "school": "yuanhai+shenfeng",
+      "when": {
+        "gender": "female",
+        "guansha_mixed": true
+      },
+      "tone": "中性偏不利",
+      "confidence": "medium",
+      "reading": "官杀并见，古歌读作成下格；有制伏去留则可救，须核成败救应",
+      "claim": "女命正官七杀并见，《神峰通考·女命歌》「官杀犯重成下格」，《渊海子平》「只喜一位，多者剋夫」。但《喜忌篇》「类有去官留杀，亦有去杀留官。四柱纯杂有制，定居一品之尊」，补曰明言「官杀混杂反贱，是无制伏，无去留之谓也」——有制伏去留者不作此断。「主贱」一类价值评判字眼不采信，只取官杀混杂须制伏的结构义。",
+      "citations": [
+        {
+          "citation": "《神峰通考》·女命歌·L3210",
+          "chunk_id": "shenfeng_tongkao#0223",
+          "line_start": 3210,
+          "line_end": 3210,
+          "quote": "有夫带合须还正，有合无夫定是偏。官杀犯重成下格，伤官重合不须言。"
+        },
+        {
+          "citation": "《神峰通考》·偏官格附弃命从杀格·L206",
+          "chunk_id": "shenfeng_tongkao#0025",
+          "line_start": 206,
+          "line_end": 206,
+          "quote": "《喜忌篇》云：五行遇月支偏官，岁时中亦宜制伏，类有去官留杀，亦有去杀留官。四柱纯杂有制，定居一品之尊，略见一位正官，官杀混杂反贱。"
+        },
+        {
+          "citation": "《神峰通考》·偏官格附弃命从杀格·L208",
+          "chunk_id": "shenfeng_tongkao#0025",
+          "line_start": 208,
+          "line_end": 208,
+          "quote": "略见一位正官，官杀混杂反贱，是无制伏，无去留之谓也。"
+        }
+      ]
+    },
+    {
+      "id": "nv_wu_guan_kan_cai",
+      "topic": "六亲·婚姻",
+      "gender": "female",
+      "school": "shenfeng+ditianshui",
+      "when": {
+        "gender": "female",
+        "guan_present": false,
+        "cai_share_min": 0.15
+      },
+      "tone": "偏有利（条件）",
+      "confidence": "medium",
+      "reading": "无官看财，财旺生官；滴天髓以财为夫之恩星，须身旺财得令方作上格",
+      "claim": "女命原局官杀不现而财星有气，《神峰通考·崖泉女命赋》「无官便要看财星，财旺生官富贵真」，《滴天髓阐微》女命章原注「财乃夫之恩星，女命身旺无官，财星得令得局者，上格也」。古法读作偏有利，但条件是身旺、财得令得局；本层只登记财星占比，是否得令须核月令，不作定论。",
+      "citations": [
+        {
+          "citation": "《神峰通考》·崖泉女命赋·L3426",
+          "chunk_id": "shenfeng_tongkao#0237",
+          "line_start": 3426,
+          "line_end": 3426,
+          "quote": "无官便要看财星，财旺生官富贵真。食神禄旺有财星，子贵夫荣理最明。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·女命第四十一（原注）·L2666",
+          "chunk_id": "ditiansui_chanwei#0153",
+          "line_start": 2666,
+          "line_end": 2666,
+          "quote": "财乃夫之恩星，女命身旺无官，财星得令得局者，上格也。"
+        }
+      ]
+    },
+    {
+      "id": "nv_an_xiang",
+      "topic": "六亲·婚姻",
+      "gender": "female",
+      "school": "ditianshui",
+      "when": {
+        "gender": "female"
+      },
+      "tone": "中性（总纲）",
+      "confidence": "high",
+      "reading": "滴天髓女命章以官星明顺、气静平和为纲，与男命论子论贵理相似",
+      "claim": "《滴天髓阐微》女命章「论夫论子要安样，气静平和妇道章」（「安样」为底本原字），原注「局中官星明顺，夫贵而吉，理自然矣」，并列官太旺／太微等变格取夫法，「大体与男命论子论贵之理相似」。本层只采「官星明顺、气静平和」的结构取向；「妇道」等时代价值语不采信。此为滴天髓口径，与主口径直断并列，不合并。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·女命第四十一（原注）·L2658",
+          "chunk_id": "ditiansui_chanwei#0152",
+          "line_start": 2658,
+          "line_end": 2658,
+          "quote": "论夫论子要安样，气静平和妇道章，三奇二德虚好语，咸池驿马半推详。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·女命第四十一（原注）·L2660",
+          "chunk_id": "ditiansui_chanwei#0152",
+          "line_start": 2660,
+          "line_end": 2660,
+          "quote": "局中官星明顺，夫贵而吉，理自然矣。……大体与男命论子论贵之理相似。"
+        }
+      ]
+    },
+    {
+      "id": "nv_shen_ruo_zhong_he",
+      "topic": "六亲·婚姻",
+      "gender": "female",
+      "school": "yuanhai",
+      "when": {
+        "gender": "female",
+        "strength_verdict": "偏弱"
+      },
+      "tone": "中性（结构）",
+      "confidence": "medium",
+      "reading": "古法以纯和柔弱为贵、刚健太强为病；只采中和结构义，性别角色评判不采信",
+      "claim": "《渊海子平》「女命只要身弱……身弱为病，身强亦然」「八字喜贵……要纯和柔弱，不宜刚健太强，岁运亦同」。本层只采「中和为贵、偏枯为病」的结构义：日主偏弱登记为承托不足，与男命身弱同构。原文「能奉公姑、助益夫主／身强欺夫、不孝公姑」等性别角色价值评判**不采信**，不据以评价具体人。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·渊海子平十神·L1124",
+          "chunk_id": "yuanhai_ziping#0047",
+          "line_start": 1124,
+          "line_end": 1124,
+          "quote": "女命只要身弱，主性纯粹而温柔、能奉公姑、助益夫主；身强欺夫，不孝公姑、是非生事、性多急躁。身弱为病，身强亦然。"
+        },
+        {
+          "citation": "《渊海子平》·渊海子平十神·L1126",
+          "chunk_id": "yuanhai_ziping#0047",
+          "line_start": 1126,
+          "line_end": 1126,
+          "quote": "八字喜贵，不宜驛马咸池；要纯和柔弱，不宜刚健太强，岁运亦同。"
+        }
+      ]
+    },
+    {
+      "id": "nv_fu_xing_shou_chong",
+      "topic": "岁运·波动",
+      "gender": "female",
+      "school": "yuanhai+shenfeng",
+      "when": {
+        "gender": "female",
+        "luck_chong_spouse_branch": true
+      },
+      "tone": "中性偏波动",
+      "confidence": "low",
+      "reading": "大运冲夫星地支，该十年夫星一线易有变动；太岁入命未必为灾，只作波动提示",
+      "claim": "大运地支冲夫星所在之支，按《渊海子平》「若遇战斗之乡，必主刑于本命」与《神峰通考》「岁君月建日辰猜忌者，最为刑害」，古法会读作该十年夫星一线易有变动。但同段原文紧接「太岁乃众杀之主，入命未必为灾」，只能作波动提示，不能当灾祸断语。此条为类比引用（大运冲，非流年岁君）。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·基础·L130-140",
+          "chunk_id": "yuanhai_ziping#0006",
+          "line_start": 130,
+          "line_end": 140,
+          "quote": "太岁乃众杀之主，入命未必为灾；若遇战斗之乡，必主刑于本命。"
+        },
+        {
+          "citation": "《神峰通考》·继善篇·L3816-3852",
+          "chunk_id": "shenfeng_tongkao#0259",
+          "line_start": 3816,
+          "line_end": 3852,
+          "quote": "岁君月建日辰猜忌者，最为刑害……如逢此者，必生灾祸，宜精研喜忌。"
+        }
+      ]
+    },
+    {
+      "id": "nv_shi_shen_ru_mu",
+      "topic": "六亲·子女",
+      "gender": "female",
+      "school": "shenfeng",
+      "when": {
+        "gender": "female",
+        "children_branch_is_storage": true
+      },
+      "tone": "中性偏提示",
+      "confidence": "low",
+      "reading": "女命食伤为子，食神落四库登记；墓库喜冲开，是否损须看冲合岁运",
+      "claim": "女命以食伤为子女。《神峰通考·崖泉女命赋》「食神入墓子必损，官星入墓夫先亡」——本盘食神落辰戌丑未四库，古法有此一条。但墓库喜冲开，是否「损」须看冲合与岁运，本层只作结构登记与提示，不作子女吉凶定论。",
+      "citations": [
+        {
+          "citation": "《神峰通考》·崖泉女命赋·L3430",
+          "chunk_id": "shenfeng_tongkao#0237",
+          "line_start": 3430,
+          "line_end": 3430,
+          "quote": "财官得禄食神强，因子因夫紫诰章。食神入墓子必损，官星入墓夫先亡。"
+        }
+      ]
+    },
+    {
+      "id": "guan_xing_you_li_hui",
+      "topic": "事业·官运",
+      "gender": "any",
+      "school": "ditianshui+shenfeng",
+      "when": {
+        "guan_present": true,
+        "yin_visible": true
+      },
+      "tone": "偏有利（条件）",
+      "confidence": "medium",
+      "reading": "官星有理会、印绶卫官，古法读作贵征；只登记官印同透一项，非全条件成立",
+      "claim": "《滴天髓阐微》「何知其人贵？官星有理会」，原注以「官旺身旺，印绶卫官，忌劫而官能去劫，喜印而官能生印」等为条件；《神峰通考·正官格》「正气官星月上推，无冲无破始为奇」。本盘官星现而印透，登记「印绶卫官」一项，古法读作事业偏有利；但是否官旺身旺、月令无冲破须另核，不等于全条件成立，不作贵显定论。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·何知第四十（原注）·L2426",
+          "chunk_id": "ditiansui_chanwei#0139",
+          "line_start": 2426,
+          "line_end": 2426,
+          "quote": "何知其人贵？官星有理会。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·何知第四十（原注）·L2428",
+          "chunk_id": "ditiansui_chanwei#0139",
+          "line_start": 2428,
+          "line_end": 2428,
+          "quote": "官旺身旺，印绶卫官，忌劫而官能去劫，喜印而官能生印"
+        },
+        {
+          "citation": "《神峰通考》·正官格·L114",
+          "chunk_id": "shenfeng_tongkao#0020",
+          "line_start": 114,
+          "line_end": 114,
+          "quote": "古歌云：正气官星月上推，无冲无破始为奇。中年岁运来相助，将相公侯总可为。"
+        }
+      ]
+    },
+    {
+      "id": "shang_guan_jian_guan",
+      "topic": "事业·官运",
+      "gender": "any",
+      "school": "yuanhai+ziping",
+      "when": {
+        "shang_visible": true,
+        "guan_present": true
+      },
+      "tone": "偏不利（有救）",
+      "confidence": "medium",
+      "reading": "伤官见官，古书归官讼疾病一类；金水调候或财通关者反秀，不作定论",
+      "claim": "伤官透干而官星现，《渊海子平》「伤官见官，为祸百端；若非疾病伤躯，必当官讼囚繫、子丧妻伤」，古法读作事业与际遇偏不利。但《子平真诠》「伤官见官，为祸百端，而金水见之，反为秀气……调候为急，权而用之也」，徐注「伤官生财，财生官，官星不但无伤，伤官反为生官之具，凶转为吉」——金水伤官或财星通关者不作此断，须核调候与救应。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·渊海子平十神·L1744",
+          "chunk_id": "yuanhai_ziping#0060",
+          "line_start": 1744,
+          "line_end": 1744,
+          "quote": "伤官见官，为祸百端；若非疾病伤躯，必当官讼囚繫、子丧妻伤。"
+        },
+        {
+          "citation": "《子平真诠评注》·14、论用神配气候得失（原文）·L2549",
+          "chunk_id": "ziping_zhenquan_pingzhu#0376",
+          "line_start": 2549,
+          "line_end": 2549,
+          "quote": "伤官见官，为祸百端，而金水见之，反为秀气。非官之不畏夫伤，而调候为急，权而用之也。"
+        },
+        {
+          "citation": "《子平真诠评注》·41、论伤官（徐注）·L5883",
+          "chunk_id": "ziping_zhenquan_pingzhu#0967",
+          "line_start": 5883,
+          "line_end": 5883,
+          "quote": "总之用官者，不宜见伤，用伤者不宜见官，未可并用。……伤官生财，财生官，官星不但无伤，伤官反为生官之具，凶转为吉。"
+        }
+      ]
+    },
+    {
+      "id": "guan_sha_hun_za_shi_ye",
+      "topic": "事业·官运",
+      "gender": "any",
+      "school": "shenfeng",
+      "when": {
+        "guansha_mixed": true
+      },
+      "tone": "中性偏不利",
+      "confidence": "medium",
+      "reading": "官杀混杂须制伏去留；有食神制伏或去官留杀则反贵，须核成败救应",
+      "claim": "正官七杀并见，《神峰通考》引《喜忌篇》「略见一位正官，官杀混杂反贱」，补曰「是无制伏，无去留之谓也」；反之「有食神制伏得宜，定居一品之尊」「类有去官留杀，亦有去杀留官」。古法读作事业须先清格：有制伏去留者偏有利，无制伏者偏不利。本层只登记混杂结构，制伏去留须核判断层。",
+      "citations": [
+        {
+          "citation": "《神峰通考》·偏官格附弃命从杀格·L206",
+          "chunk_id": "shenfeng_tongkao#0025",
+          "line_start": 206,
+          "line_end": 206,
+          "quote": "《喜忌篇》云：五行遇月支偏官，岁时中亦宜制伏，类有去官留杀，亦有去杀留官。四柱纯杂有制，定居一品之尊，略见一位正官，官杀混杂反贱。"
+        },
+        {
+          "citation": "《神峰通考》·偏官格附弃命从杀格·L208",
+          "chunk_id": "shenfeng_tongkao#0025",
+          "line_start": 208,
+          "line_end": 208,
+          "quote": "有食神制伏得宜，定居一品之尊。……略见一位正官，官杀混杂反贱，是无制伏，无去留之谓也。"
+        }
+      ]
+    },
+    {
+      "id": "cai_qi_tong_men_hu",
+      "topic": "财运",
+      "gender": "any",
+      "school": "ditianshui",
+      "when": {
+        "cai_share_min": 0.2,
+        "strength_verdict": "偏强"
+      },
+      "tone": "偏有利（条件）",
+      "confidence": "medium",
+      "reading": "财气通门户须财旺身强；只登记财旺身强一项，非富定论",
+      "claim": "《滴天髓阐微》「何知其人富？财气通门户」，原注「财旺身强，官星卫财」等。本盘财星占比偏高而日主偏强，登记「财旺身强」一项，古法读作财运偏有利；但是否官星卫财、财神清浊须另核，不作富定论。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·何知第四十（原注）·L2406",
+          "chunk_id": "ditiansui_chanwei#0138",
+          "line_start": 2406,
+          "line_end": 2406,
+          "quote": "何知其人富？财气通门户。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·何知第四十（原注）·L2408",
+          "chunk_id": "ditiansui_chanwei#0138",
+          "line_start": 2408,
+          "line_end": 2408,
+          "quote": "财旺身强，官星卫财"
+        }
+      ]
+    },
+    {
+      "id": "cai_duo_shen_ruo_fu_wu",
+      "topic": "财运",
+      "gender": "any",
+      "school": "yuanhai",
+      "when": {
+        "strength_verdict": "偏弱",
+        "cai_share_min": 0.25
+      },
+      "tone": "偏不利",
+      "confidence": "medium",
+      "reading": "财多身弱，富屋贫人：承财乏力，与婚姻条同源结构",
+      "claim": "《渊海子平》「财多身弱，正为富屋贫人」。日主偏弱而财星占比偏高，古法读作承财乏力、财来财去难聚，与婚姻「财多身弱」条同源结构。这是按古籍规则的推论，不是对具体人财务状况的事实判断。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·渊海子平十神·L1558",
+          "chunk_id": "yuanhai_ziping#0056",
+          "line_start": 1558,
+          "line_end": 1558,
+          "quote": "财多身弱，正为富屋贫人。"
+        }
+      ]
+    },
+    {
+      "id": "qun_jie_zheng_cai",
+      "topic": "财运",
+      "gender": "any",
+      "school": "ziping",
+      "when": {
+        "bijie_visible": true,
+        "cai_present": true
+      },
+      "tone": "中性偏不利",
+      "confidence": "medium",
+      "reading": "比劫透干夺财，成中有败；须看官杀制劫或食伤通关",
+      "claim": "比劫透干而财星现，《子平真诠评注》徐注杨杏佛造「年时两癸，群劫争财，成中有败也」。古法读作财被分夺、合作易生争竞；须看官杀制劫或食伤通关是否成立，本层只登记结构，不作破财定论。",
+      "citations": [
+        {
+          "citation": "《子平真诠评注》·9、论用神成败救应（徐注）·L1785",
+          "chunk_id": "ziping_zhenquan_pingzhu#0254",
+          "line_start": 1785,
+          "line_end": 1785,
+          "quote": "年时两癸，群劫争财， 成中有败也。"
+        }
+      ]
+    },
+    {
+      "id": "wu_xing_ju_quan",
+      "topic": "健康·疾厄",
+      "gender": "any",
+      "school": "ditianshui",
+      "when": {
+        "element_missing_max": 0,
+        "element_max_max": 3
+      },
+      "tone": "中性偏有利",
+      "confidence": "low",
+      "reading": "五行俱全且无独旺，结构代理「五行和」；原注明言和不等于全，非医学判断",
+      "claim": "《滴天髓阐微》疾病章「五行和者，一世无灾」。本盘八字五行俱全、无一行独大，登记为接近「和」的结构代理。但原注明言「不特全而不缺，生而不克，只是全者宜全，缺者宜缺，生者宜生，克者宜克，则和矣」——俱全不等于和，更**不是医学判断、不构成健康建议**。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·疾病第六十（原注）·L4002",
+          "chunk_id": "ditiansui_chanwei#0220",
+          "line_start": 4002,
+          "line_end": 4002,
+          "quote": "五行和者，一世无灾。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·疾病第六十（原注）·L4004",
+          "chunk_id": "ditiansui_chanwei#0220",
+          "line_start": 4004,
+          "line_end": 4004,
+          "quote": "【原注】五行和者，不特全而不缺，生而不克，只是全者宜全。缺者宜缺，生者宜生，克者宜克，则和矣。主一世无灾。"
+        }
+      ]
+    },
+    {
+      "id": "wu_xing_pian_ku",
+      "topic": "健康·疾厄",
+      "gender": "any",
+      "school": "yuzhao+ditianshui",
+      "when": {
+        "element_missing_min": 1
+      },
+      "tone": "中性（登记）",
+      "confidence": "low",
+      "reading": "五行有缺，古法按所缺之行关联脏腑；只登记象类关联，不是医学诊断",
+      "claim": "八字五行有缺，《玉照神应真经》「五行金木水火土，各有所主之疾，甲乙木主头面，丙丁火主眼目，戊己土主脾胃腹肚，庚辛金主筋骨四肢，壬癸水主膀胱肾」，《滴天髓》「浊乱偏枯，性情乖逆」。本层只登记所缺之行与古法脏腑象类关联，**不是医学诊断、不构成健康建议**；是否成病须看岁运与制化。",
+      "citations": [
+        {
+          "citation": "《玉照神应真经》·玉照神应真经注解·L510",
+          "chunk_id": "yuzhao_shenyingzhenjing#0009",
+          "line_start": 510,
+          "line_end": 510,
+          "quote": "五行金木水火土，各有所主之疾，甲乙木主头面，丙丁火主眼目，戊己土主脾胃腹肚，庚辛金主筋骨四肢，壬癸水主膀胱肾。……命局五行偏枯或过旺，则易灾疾。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·性情第五十九（原注）·L3690",
+          "chunk_id": "ditiansui_chanwei#0207",
+          "line_start": 3690,
+          "line_end": 3690,
+          "quote": "五气不戾，性情中和；浊乱偏枯，性情乖逆。"
+        }
+      ]
+    },
+    {
+      "id": "wu_xing_guo_wang",
+      "topic": "健康·疾厄",
+      "gender": "any",
+      "school": "yuzhao+ditianshui",
+      "when": {
+        "element_max_min": 4
+      },
+      "tone": "中性（登记）",
+      "confidence": "low",
+      "reading": "一行独旺（≥4字），古法读作偏枯过旺；只登记结构，非医学判断",
+      "claim": "八字中一行达四字以上，《玉照神应真经》「命局五行偏枯或过旺，则易灾疾」，《滴天髓阐微》「血气乱者，生平多疾」，原注「五气反逆，上下不通，往来不顺，谓之乱」。本层只登记独旺之行与古法象类关联，**不是医学判断**；太过宜克、不及宜生，须看制化。",
+      "citations": [
+        {
+          "citation": "《玉照神应真经》·玉照神应真经注解·L510",
+          "chunk_id": "yuzhao_shenyingzhenjing#0009",
+          "line_start": 510,
+          "line_end": 510,
+          "quote": "命局五行偏枯或过旺，则易灾疾。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·疾病第六十（原注）·L4028",
+          "chunk_id": "ditiansui_chanwei#0221",
+          "line_start": 4028,
+          "line_end": 4028,
+          "quote": "血气乱者，生平多疾。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·疾病第六十（原注）·L4030",
+          "chunk_id": "ditiansui_chanwei#0221",
+          "line_start": 4030,
+          "line_end": 4030,
+          "quote": "【原注】血气乱者，不特火胜水，水克火之类；五气反逆，上下不通，往来不顺，谓之乱，主人多病。"
+        }
+      ]
+    },
+    {
+      "id": "xue_qi_luan",
+      "topic": "健康·疾厄",
+      "gender": "any",
+      "school": "ditianshui",
+      "when": {
+        "chong_xing_count_min": 2
+      },
+      "tone": "中性偏提示",
+      "confidence": "low",
+      "reading": "原局冲刑≥2，登记为结构扰动（血气乱之代理）；非医学判断",
+      "claim": "原局六冲／三刑／自刑达两处以上，《滴天髓辑要》「血氣亂者，平生多疾」，《滴天髓阐微》原注「五气反逆，上下不通，往来不顺，谓之乱，主人多病」。本层把冲刑计数作为「血气乱」的结构代理登记，**不是医学判断**；冲刑是否成乱须看喜忌与制化。",
+      "citations": [
+        {
+          "citation": "《滴天髓辑要》·疾病論·L789",
+          "chunk_id": "ditiansui_jiyao#0054",
+          "line_start": 789,
+          "line_end": 789,
+          "quote": "血氣亂者，平生多疾。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·疾病第六十（原注）·L4030",
+          "chunk_id": "ditiansui_chanwei#0221",
+          "line_start": 4030,
+          "line_end": 4030,
+          "quote": "【原注】血气乱者，不特火胜水，水克火之类；五气反逆，上下不通，往来不顺，谓之乱，主人多病。"
+        }
+      ]
+    },
+    {
+      "id": "zi_nv_xing_ding_wei",
+      "topic": "六亲·子女",
+      "gender": "any",
+      "school": "yuetanfu+ditianshui",
+      "when": {
+        "always": true
+      },
+      "tone": "中性（定位）",
+      "confidence": "high",
+      "reading": "男命官杀为子、女命食伤为子；滴天髓依官看子又有活法，只登记子女星结构",
+      "claim": "《月谈赋》「男以旺财为妻，正官为子」「女命食旺官透，子秀夫荣」——男命以官杀为子女、女命以食伤为子女。《滴天髓阐微》「子女根枝一世传，喜神看与杀相连」，原注「大率依官看子」又有活法：「官轻须要助官；杀重身轻，只要印比；无官星，只论财」。本条只登记子女星透藏与占比，不判子女吉凶。",
+      "citations": [
+        {
+          "citation": "《月谈赋》·月谈赋·L20",
+          "chunk_id": "yuetianfu#0001",
+          "line_start": 16,
+          "line_end": 20,
+          "quote": "男以旺财为妻，正官为子……女命食旺官透，子秀夫荣。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·子女第三十七（原注）·L2258",
+          "chunk_id": "ditiansui_chanwei#0130",
+          "line_start": 2258,
+          "line_end": 2258,
+          "quote": "子女根枝一世传，喜神看与杀相连。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·子女第三十七（原注）·L2260",
+          "chunk_id": "ditiansui_chanwei#0130",
+          "line_start": 2260,
+          "line_end": 2260,
+          "quote": "大率依官看子，如喜神即是官星，其子贤俊……无官星，只论财"
+        }
+      ]
+    },
+    {
+      "id": "guan_ru_ku_zi_san",
+      "topic": "六亲·子女",
+      "gender": "male",
+      "school": "yuetanfu",
+      "when": {
+        "gender": "male",
+        "children_branch_is_storage": true
+      },
+      "tone": "中性偏提示",
+      "confidence": "low",
+      "reading": "男命官杀为子，子星落四库登记；墓库喜冲开，不作子散定论",
+      "claim": "《月谈赋》「官入库而子散」——男命以官杀为子女，子星落辰戌丑未四库时古法有此一条。但墓库喜冲开，是否「散」须看冲合与岁运，本层只作结构登记与提示，不作子女吉凶定论。",
+      "citations": [
+        {
+          "citation": "《月谈赋》·月谈赋·L20",
+          "chunk_id": "yuetianfu#0001",
+          "line_start": 16,
+          "line_end": 20,
+          "quote": "财入库而妻离，官入库而子散。"
+        }
+      ]
+    },
+    {
+      "id": "fu_mu_sui_yue",
+      "topic": "六亲·父母",
+      "gender": "any",
+      "school": "ditianshui",
+      "when": {
+        "always": true
+      },
+      "tone": "中性（定位）",
+      "confidence": "high",
+      "reading": "以财为父、印为母，看岁月为紧；只登记印财占比与年月结构",
+      "claim": "《滴天髓阐微》「父母或降与或替，岁月所关果非细」，原注「子平之法，以财为父，以印为母……然看岁月为紧」。本条只登记印星（母）／财星（父）占比与年月柱结构，不判父母吉凶；「岁月财气斩丧于时干者先克父」一类断语须看位置轻重与救应，本层不直断。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·父母第三十八（原注）·L2348",
+          "chunk_id": "ditiansui_chanwei#0134",
+          "line_start": 2348,
+          "line_end": 2348,
+          "quote": "父母或降与或替，岁月所关果非细。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·父母第三十八（原注）·L2350",
+          "chunk_id": "ditiansui_chanwei#0134",
+          "line_start": 2350,
+          "line_end": 2350,
+          "quote": "子平之法，以财为父，以印为母，以断其吉凶，十有九验，然看岁月为紧。"
+        }
+      ]
+    },
+    {
+      "id": "yin_shou_bei_shang",
+      "topic": "六亲·父母",
+      "gender": "any",
+      "school": "yuanhai",
+      "when": {
+        "yin_visible": true,
+        "cai_visible": true,
+        "cai_share_min": 0.2
+      },
+      "tone": "中性偏不利",
+      "confidence": "low",
+      "reading": "财印同透且财旺，古法读作财坏印（印绶被伤）；须看位置轻重与救应",
+      "claim": "印星透干而财星亦透、财星占比偏高，《渊海子平》「印綬被伤，剋父母」。古法读作财坏印、母星一线受扰；但是否真伤须看位置轻重（财印是否紧贴）、有无官杀通关与救应，本层只登记结构，不作父母吉凶定论。",
+      "citations": [
+        {
+          "citation": "《渊海子平》·渊海子平十神·L370",
+          "chunk_id": "yuanhai_ziping#0017",
+          "line_start": 370,
+          "line_end": 370,
+          "quote": "印綬被伤，剋父母。"
+        }
+      ]
+    },
+    {
+      "id": "wu_chang_pei_wu_xing",
+      "topic": "性情",
+      "gender": "any",
+      "school": "ditianshui",
+      "when": {
+        "always": true
+      },
+      "tone": "中性（象类）",
+      "confidence": "low",
+      "reading": "五气配五常（木仁火礼土信金义水智），只登记古法象类，不是心理评估",
+      "claim": "《滴天髓阐微》性情章「五气不戾，性情中和」，原注「赋在人，则仁、义、礼、智、信之性」；《滴天髓辑要》「五行在天，為金木水火土之氣，在人為仁義禮智信之性」。古法以日主五行配五常：木仁、火礼、土信、金义、水智。本层只登记这一象类关联，**不是心理评估、不据以评价具体人**。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·性情第五十九（原注）·L3690",
+          "chunk_id": "ditiansui_chanwei#0207",
+          "line_start": 3690,
+          "line_end": 3690,
+          "quote": "五气不戾，性情中和；浊乱偏枯，性情乖逆。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·性情第五十九（原注）·L3692",
+          "chunk_id": "ditiansui_chanwei#0207",
+          "line_start": 3692,
+          "line_end": 3692,
+          "quote": "赋在人，则仁、义、礼、智、信之性"
+        },
+        {
+          "citation": "《滴天髓辑要》·性情論·L735",
+          "chunk_id": "ditiansui_jiyao#0052",
+          "line_start": 735,
+          "line_end": 735,
+          "quote": "五行在天，為金木水火土之氣，在人為仁義禮智信之性，五氣不乖張，則其存於人之性，發於外為情，莫不清和矣，反此者乖戾。"
+        }
+      ]
+    },
+    {
+      "id": "xing_qing_pian_ku",
+      "topic": "性情",
+      "gender": "any",
+      "school": "ditianshui",
+      "when": {
+        "element_missing_min": 1
+      },
+      "tone": "中性偏提示",
+      "confidence": "low",
+      "reading": "五行有缺，古法读作偏枯乖逆之倾向；须看日主与激神，不作定论",
+      "claim": "五行有缺，《滴天髓阐微》「浊乱偏枯，性情乖逆」；《滴天髓辑要》另言「火烈而性燥者，遇金水之激」——偏枯之性须看日主五行与激神是否成立。本层只登记结构倾向，不是心理评估，不据以评价具体人。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·性情第五十九（原注）·L3690",
+          "chunk_id": "ditiansui_chanwei#0207",
+          "line_start": 3690,
+          "line_end": 3690,
+          "quote": "五气不戾，性情中和；浊乱偏枯，性情乖逆。"
+        },
+        {
+          "citation": "《滴天髓辑要》·性情論·L737",
+          "chunk_id": "ditiansui_jiyao#0052",
+          "line_start": 737,
+          "line_end": 737,
+          "quote": "火烈而性燥者，遇金水之激。"
+        }
+      ]
+    },
+    {
+      "id": "fu_qi_xi_shen_bang_cai",
+      "topic": "六亲·婚姻",
+      "gender": "male",
+      "school": "ditianshui",
+      "when": {
+        "gender": "male"
+      },
+      "tone": "中性（他口径）",
+      "confidence": "medium",
+      "reading": "滴天髓依财看妻、以喜神为要，与主口径财多身弱直断不同，并列不合并",
+      "claim": "《滴天髓阐微》夫妻章「夫妻因缘宿世来，喜神有意傍天财」，原注「大率依财看妻，如喜神即是财神，其妻美而且富贵」，又言「财旺身弱，又喜比劫」——与主口径「财多身弱直断偏不利」不同：滴天髓以喜神是否傍财为要，身弱反喜比劫帮身任财。两说并列，不强行合并；本条只登记口径差异，不另下吉凶。",
+      "citations": [
+        {
+          "citation": "《滴天髓阐微》·下篇·夫妻第三十六（原注）·L2192",
+          "chunk_id": "ditiansui_chanwei#0127",
+          "line_start": 2192,
+          "line_end": 2192,
+          "quote": "夫妻因缘宿世来，喜神有意傍天财。"
+        },
+        {
+          "citation": "《滴天髓阐微》·下篇·夫妻第三十六（原注）·L2194",
+          "chunk_id": "ditiansui_chanwei#0127",
+          "line_start": 2194,
+          "line_end": 2194,
+          "quote": "大率依财看妻，如喜神即是财神，其妻美而且富贵……财旺身弱，又喜比劫"
+        }
+      ]
+    }
+  ],
+  "caveats": [
+    "本层是解释层推论，不是事实；不可证伪，不构成现实决策依据。",
+    "命理学本身不是可验证的科学，结论只用于传统文化研习与自我反思。",
+    "古籍断语之间常有冲突，程序不合成唯一答案；主口径之外的差异并列列出。",
+    "应期候补只是「值得复核的年份／月份／日辰」，古书自身即言「入命未必为灾」；流日为最高时间粒度，子平诸家极少直断日事，本层只登记冲刑引动窗口，不作日级事件预测。",
+    "含价值评判的古法条文（财临桃花、女命主贱、欺夫、使唤人等）命中但不采信，不据以评价具体人。",
+    "健康话题只登记五行偏枯与古法脏腑象类关联，不是医学诊断、不构成健康建议。",
+    "性情话题只登记五常象类与偏枯倾向，不是心理评估。",
+    "不改四柱、不改格局 status、不合成唯一用神；计算层与事实层输出保持原样。"
+  ]
+}

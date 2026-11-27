@@ -1,0 +1,277 @@
+{
+  "version": "1.0",
+  "built_at": "2026-11-25T10:50:36",
+  "source": {
+    "book": "子平真诠评注",
+    "book_id": "ziping_zhenquan_pingzhu",
+    "family": "子平真诠",
+    "role": "primary",
+    "note": "清·沈孝瞻著，徐乐吾评注；取格以月令为经，透干会支为变。"
+  },
+  "rules": [
+    {
+      "ge": "正官格",
+      "month_god": "正官",
+      "chapter": "31、论正官",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "31、论正官",
+          "citation": "《子平真诠评注》·31、论正官·L4063",
+          "quote": "官以克身，虽与七煞有别，终受彼制，何以切忌刑冲破害，尊之若是乎？岂知人生天地间，必无矫焉自尊之理，虽贵极天子，亦有天祖临之。正官者分所当尊，如在国有君，在家有亲，刑冲破害，以下犯上，乌乎可乎？",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0654",
+            "line_start": 4063,
+            "line_end": 4063
+          }
+        }
+      ]
+    },
+    {
+      "ge": "七杀格",
+      "month_god": "七杀",
+      "chapter": "39、论偏官",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "39、论偏官",
+          "citation": "《子平真诠评注》·39、论偏官·L5559",
+          "quote": "煞以攻身，似非美物，而大贵之格，多存七煞。盖控制得宜，煞为我用，如大英雄大豪杰，似难驾驭，而处之有方，则惊天动地之功，忽焉而就。此王侯将相所以多存七煞也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0907",
+            "line_start": 5559,
+            "line_end": 5559
+          }
+        }
+      ]
+    },
+    {
+      "ge": "偏财格",
+      "month_god": "偏财",
+      "chapter": "33、论财",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "33、论财",
+          "citation": "《子平真诠评注》·33、论财·L4300",
+          "quote": "财为我克，使用之物也，以能生官，所以为美。为财帛，为妻妾，为才能，为驿马，皆财类也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0696",
+            "line_start": 4300,
+            "line_end": 4300
+          }
+        }
+      ]
+    },
+    {
+      "ge": "正财格",
+      "month_god": "正财",
+      "chapter": "33、论财",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "33、论财",
+          "citation": "《子平真诠评注》·33、论财·L4300",
+          "quote": "财为我克，使用之物也，以能生官，所以为美。为财帛，为妻妾，为才能，为驿马，皆财类也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0696",
+            "line_start": 4300,
+            "line_end": 4300
+          }
+        }
+      ]
+    },
+    {
+      "ge": "正印格",
+      "month_god": "正印",
+      "chapter": "35、论印绶",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "35、论印绶",
+          "citation": "《子平真诠评注》·35、论印绶·L4741",
+          "quote": "印绶喜其生身，正偏同为美格，故财与印不分偏正，同为一格而论之。印绶之格局亦不一，有印而透官者，正官不独取其生印，而即可以为用，与用煞者不同。故身旺印强，不愁太过，只要官星清纯，如丙寅、戊戌、辛酉、戊子，张参政之命是也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0771",
+            "line_start": 4741,
+            "line_end": 4741
+          }
+        }
+      ]
+    },
+    {
+      "ge": "偏印格",
+      "month_god": "偏印",
+      "chapter": "35、论印绶",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "35、论印绶",
+          "citation": "《子平真诠评注》·35、论印绶·L4741",
+          "quote": "印绶喜其生身，正偏同为美格，故财与印不分偏正，同为一格而论之。印绶之格局亦不一，有印而透官者，正官不独取其生印，而即可以为用，与用煞者不同。故身旺印强，不愁太过，只要官星清纯，如丙寅、戊戌、辛酉、戊子，张参政之命是也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0771",
+            "line_start": 4741,
+            "line_end": 4741
+          }
+        }
+      ]
+    },
+    {
+      "ge": "食神格",
+      "month_god": "食神",
+      "chapter": "37、论食神",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "37、论食神",
+          "citation": "《子平真诠评注》·37、论食神·L5168",
+          "quote": "食神本属泄气，以其能生正财，所以喜之。故食神生财，美格也。财要有根，不必偏正叠出，如身强食旺而财透，大贵之格。若丁未、癸卯、癸亥、癸丑，梁丞相之命是也；己未、壬申、戊子、庚申，谢阁老之命是也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0843",
+            "line_start": 5168,
+            "line_end": 5168
+          }
+        }
+      ]
+    },
+    {
+      "ge": "伤官格",
+      "month_god": "伤官",
+      "chapter": "41、论伤官",
+      "kind": "正格",
+      "note": "月令本气或中余气透干取格；本气不透而中余气透者，格随透神变化。",
+      "citations": [
+        {
+          "chapter": "41、论伤官",
+          "citation": "《子平真诠评注》·41、论伤官·L5871",
+          "quote": "伤官虽非吉神，实为秀气，故文人学士，多于伤官格内得之。而夏木见水，冬金见火，则又为秀之尤秀者也。其中格局比他格多，变化尤多，在查其气候，量其强弱，审其喜忌，观其纯杂，微之又微，不可执也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0964",
+            "line_start": 5871,
+            "line_end": 5871
+          }
+        }
+      ]
+    }
+  ],
+  "specials": [
+    {
+      "name": "阳刃",
+      "chapter": "43、论阳刃",
+      "citations": [
+        {
+          "chapter": "43、论阳刃",
+          "citation": "《子平真诠评注》·43、论阳刃·L6261",
+          "quote": "阳刃者，劫我正财之神，乃正财之七煞也。禄前一位，惟五阳有之，故为阳刃。不曰劫而曰刃，劫之甚也。刃宜伏制，官煞皆宜，财印相随，尤为贵显。夫正官而财印相随美矣，七煞得之，夫乃甚乎？岂知他格以煞能伤身，故喜制伏，忌财印；阳刃用之，则赖以制刃，不怕",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1031",
+            "line_start": 6261,
+            "line_end": 6261
+          }
+        }
+      ]
+    },
+    {
+      "name": "建禄月劫",
+      "chapter": "45、论建禄月劫",
+      "citations": [
+        {
+          "chapter": "45、论建禄月劫",
+          "citation": "《子平真诠评注》·45、论建禄月劫·L6453",
+          "quote": "建禄者，月建逢禄堂也，禄即是劫。或以禄堂透出，即可依以用者，非也。故建禄与月劫，可同一格，不必加分，皆以透干支，别取财官煞食为用。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#1064",
+            "line_start": 6453,
+            "line_end": 6453
+          }
+        }
+      ]
+    },
+    {
+      "name": "杂气",
+      "chapter": "16、论杂气如何取用",
+      "citations": [
+        {
+          "chapter": "16、论杂气如何取用",
+          "citation": "《子平真诠评注》·16、论杂气如何取用·L2676",
+          "quote": "四墓者，杂气也，何以谓之杂气？以其所藏者多，用神不一，故谓之杂气也。如辰本藏戊，而又为水库，为乙余气，三者俱有，于何取用？然而甚易也，透干会取其清者用之，杂而不杂也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0403",
+            "line_start": 2676,
+            "line_end": 2676
+          }
+        }
+      ]
+    },
+    {
+      "name": "用神总纲",
+      "chapter": "8、论用神",
+      "citations": [
+        {
+          "chapter": "8、论用神",
+          "citation": "《子平真诠评注》·8、论用神·L1153",
+          "quote": "八字用神，专求月令，以日干配月令地支，而生克不同，格局分焉。财官印食，此用神之善而顺用之者也；煞伤劫刃，用神之不善而逆用之者也。当顺而顺，当逆而逆，配合得宜，皆为贵格。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0163",
+            "line_start": 1153,
+            "line_end": 1153
+          }
+        }
+      ]
+    },
+    {
+      "name": "用神变化",
+      "chapter": "10、论用神变化",
+      "citations": [
+        {
+          "chapter": "10、论用神变化",
+          "citation": "《子平真诠评注》·10、论用神变化·L1972",
+          "quote": "用神既主月令矣，然月令所藏不一，而用神遂有变化。如十二支中，除子午卯酉外，余皆有藏，不必四库也。即以寅论，甲为本主，如郡之有府，丙其长生，如郡之有同知，戊亦长生，如郡之有通判；假使寅月为提，不透甲而透丙，则如知府不临郡，而同知得以作主。此变",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0280",
+            "line_start": 1972,
+            "line_end": 1972
+          }
+        }
+      ]
+    },
+    {
+      "name": "外格",
+      "chapter": "22、论外格用舍",
+      "citations": [
+        {
+          "chapter": "22、论外格用舍",
+          "citation": "《子平真诠评注》·22、论外格用舍·L3327",
+          "quote": "八字用神既专主月令，何以又有外格乎？外格者，盖因月令无用，权而用之，故曰外格也。",
+          "source": {
+            "book_id": "ziping_zhenquan_pingzhu",
+            "chunk_id": "ziping_zhenquan_pingzhu#0517",
+            "line_start": 3327,
+            "line_end": 3327
+          }
+        }
+      ]
+    }
+  ]
+}

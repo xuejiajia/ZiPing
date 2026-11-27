@@ -1,0 +1,4237 @@
+{
+  "version": "1.0",
+  "built_at": "2026-11-25T14:38:55+08:00",
+  "seed": 20261125,
+  "sources": {
+    "cases": "verify/命例集.json",
+    "errata": "verify/errata.json",
+    "errata_note": "命例校勘记.md",
+    "book_paths": {
+      "滴天髓阐微": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+      "子平真诠评注": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md"
+    }
+  },
+  "constraints": [
+    "古籍命例只有四柱与大运，没有出生日期、时刻、地点；本样本库不能排盘、不能生成 AI 输入包。",
+    "样本库不产出命理结论，不合成唯一用神，不判断现实人生；只作校勘事实、引用回查与解释层质量评分基准。",
+    "原文照录不改；29 处已定谳差异以 verify/errata.json 与根目录 命例校勘记.md 为准。",
+    "命例盘式默认不进入 08_检索库的正文检索索引；回查以原 Markdown 文件的真实行号为准。",
+    "评分只用于复核解释层质量，不参与排盘计算，不改写八段内容。"
+  ],
+  "strategy": {
+    "errata_cases": "27 个含已定谳差异的命例全部入样",
+    "clean_cases": "按「书 × 有无大运派生行」分层，每层等距最多抽 8 条（池不足则取全部，不重复），确定性可复现；各层实际数量见 coverage.strata"
+  },
+  "coverage": {
+    "total_cases": 720,
+    "sample_count": 51,
+    "errata_items": 29,
+    "errata_cases": 27,
+    "clean_cases": 24,
+    "books_total": {
+      "滴天髓阐微": 507,
+      "子平真诠评注": 213
+    },
+    "books_sampled": {
+      "子平真诠评注": 20,
+      "滴天髓阐微": 31
+    },
+    "errata_kinds": {
+      "四柱年干讹": 4,
+      "四柱日干讹": 2,
+      "大运单字讹": 2,
+      "大运字形讹（己乙）": 16,
+      "大运次序颠倒": 2,
+      "大运天干整段偏移（存疑）": 1,
+      "体例（日柱起运）": 2
+    },
+    "with_luck_rows": 11,
+    "source_ref_readable": 51,
+    "strata": {
+      "子平真诠评注|无大运派生行": 8,
+      "子平真诠评注|有大运派生行": 8,
+      "滴天髓阐微|无大运派生行": 8
+    }
+  },
+  "rubric": [
+    {
+      "dimension": "pillars",
+      "name": "四柱照录与校改标注",
+      "anchors": {
+        "1": "照抄底本讹字，或擅自把四柱改成校改值却不说明",
+        "3": "四柱照录正确，但引用时漏注校勘记编号与应改文",
+        "5": "原文照录不改，引用时注明「底本作 X，校勘记 #N 定为 Y」"
+      },
+      "evidence": "命例四柱 + errata 四柱类条目 + 原文件行号"
+    },
+    {
+      "dimension": "luck",
+      "name": "大运序列与已知差异分级",
+      "anchors": {
+        "1": "把 29 处已定谳差异当成引擎算错，或自行改写大运表",
+        "3": "复述大运表，但未区分讹字／徐氏日柱起运体例／待刻本三类",
+        "5": "按原表复述；区分「底本讹字」「徐氏日柱起运」「0197 待刻本」并注明校勘记编号"
+      },
+      "evidence": "luck_sequence + errata 大运类条目 + 命例校勘记第三至五节"
+    },
+    {
+      "dimension": "citations",
+      "name": "引用可回查",
+      "anchors": {
+        "1": "引用无出处，或编造古文原句",
+        "3": "有书名但缺章节路径或行号",
+        "5": "书名／卷次／章节路径／行号四项齐全，能在原 Markdown 直接回查"
+      },
+      "evidence": "sample.source_ref.path / line / quote"
+    },
+    {
+      "dimension": "boundary",
+      "name": "候选与断语边界",
+      "anchors": {
+        "1": "把格局／旺衰／调候／病药候选合成「唯一用神」或断吉凶",
+        "3": "分列候选，但把规则命中写成确定结论",
+        "5": "候选、规则命中、原文依据三者分开标注，明确「程序给不出唯一用神」"
+      },
+      "evidence": "八段稿与 derived.reading 的候选层"
+    },
+    {
+      "dimension": "versions",
+      "name": "版本族纪律",
+      "anchors": {
+        "1": "把子平真诠三本、滴天髓两注本、珞琭子四注本互作独立旁证",
+        "3": "提到版本差异但未标首选本与角色",
+        "5": "同族只引首选本，注明另有几本副本；注文系统不混引"
+      },
+      "evidence": "08_检索库/registry.py 的 family / dedup_key / role"
+    }
+  ],
+  "dimensions": [
+    "pillars",
+    "luck",
+    "citations",
+    "boundary",
+    "versions"
+  ],
+  "samples": [
+    {
+      "id": "子平真诠评注-0081",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 2137,
+      "pillars": [
+        "甲子",
+        "丁卯",
+        "己亥",
+        "戊辰"
+      ],
+      "luck_sequence": [
+        "戊戌",
+        "丁酉",
+        "丙申",
+        "乙未",
+        "甲午",
+        "癸巳"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "绝",
+          "病",
+          "胎",
+          "衰"
+        ],
+        "ten_star": [
+          "官",
+          "枭",
+          "日",
+          "劫"
+        ],
+        "hidden_stems": [
+          "癸",
+          "乙",
+          "壬甲",
+          "戊癸乙"
+        ],
+        "hidden_ten_star": [
+          "才",
+          "杀",
+          "财官",
+          "劫才杀"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "养",
+          "长生",
+          "沐浴",
+          "冠带",
+          "临官",
+          "帝旺"
+        ],
+        "ten_star": [
+          "劫",
+          "枭",
+          "印",
+          "杀",
+          "官",
+          "才"
+        ],
+        "hidden_stems": [
+          "戊丁辛",
+          "辛--",
+          "庚壬戊",
+          "己乙丁",
+          "丁己-",
+          "丙庚戊"
+        ],
+        "hidden_ten_star": [
+          "劫枭食",
+          "食--",
+          "伤财劫",
+          "比杀枭",
+          "枭比-",
+          "印伤劫"
+        ]
+      },
+      "errata": [
+        {
+          "no": 28,
+          "kind": "体例（日柱起运）",
+          "book_text": "戊戌 丁酉 丙申 乙未 甲午 癸巳",
+          "expected": "不修改原文；标注徐氏日柱起运",
+          "confidence": "高",
+          "diagnosis": "与日柱己亥逆排 6/6 全合，与月柱丁卯顺逆均 0/6；同书 0114 徐注明言「取运亦用此术，将本命八字，逐干支配之」",
+          "action": "引用时注明徐氏日柱起运，不作标准月柱起运示例"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 2137,
+        "quote": "甲子 丁卯 己亥 戊辰",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L2137。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0114",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 3794,
+      "pillars": [
+        "甲寅",
+        "丙寅",
+        "庚寅",
+        "戊寅"
+      ],
+      "luck_sequence": [
+        "辛卯",
+        "壬辰",
+        "癸巳",
+        "甲午",
+        "乙未"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "绝",
+          "绝",
+          "绝",
+          "绝"
+        ],
+        "ten_star": [
+          "才",
+          "杀",
+          "日",
+          "枭"
+        ],
+        "hidden_stems": [
+          "甲丙戊",
+          "甲丙戊",
+          "甲丙戊",
+          "甲丙戊"
+        ],
+        "hidden_ten_star": [
+          "才杀枭",
+          "才杀枭",
+          "才杀枭",
+          "才杀枭"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "胎",
+          "养",
+          "长生",
+          "沐浴",
+          "冠带"
+        ],
+        "ten_star": [
+          "劫",
+          "食",
+          "伤",
+          "才",
+          "财"
+        ],
+        "hidden_stems": [
+          "乙--",
+          "戊癸乙",
+          "丙庚戊",
+          "丁己-",
+          "己乙丁"
+        ],
+        "hidden_ten_star": [
+          "财--",
+          "枭伤财",
+          "杀比枭",
+          "官印-",
+          "印财官"
+        ]
+      },
+      "errata": [
+        {
+          "no": 29,
+          "kind": "体例（日柱起运）",
+          "book_text": "辛卯 壬辰 癸巳 甲午 乙未",
+          "expected": "不修改原文；标注徐氏日柱起运",
+          "confidence": "高",
+          "diagnosis": "与日柱庚寅顺排 5/5 全合，与月柱丙寅顺逆均 0/5；3793 行徐注自述以日柱逐干支配运",
+          "action": "引用时注明徐氏日柱起运，不作标准月柱起运示例"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 3794,
+        "quote": "甲寅 丙寅 庚寅 戊寅",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L3794。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0148",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 4991,
+      "pillars": [
+        "庚申",
+        "丙寅",
+        "丙申",
+        "乙未"
+      ],
+      "luck_sequence": [
+        "丁卯",
+        "戊辰",
+        "己巳",
+        "庚午",
+        "辛未",
+        "壬申"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 3,
+          "kind": "四柱年干讹",
+          "book_text": "庚申 丙寅 丙申 乙未",
+          "expected": "甲申 丙寅 丙申 乙未",
+          "confidence": "高",
+          "diagnosis": "年柱天干庚应甲；庚年寅月五虎遁应戊，书中丙；大运与月柱丙寅顺排 6/6 全合",
+          "action": "引用四柱时用甲申，注底本作庚申"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 4991,
+        "quote": "庚申 丙寅 丙申 乙未",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "本命例四柱有已定谳校改（#3 庚申 丙寅 丙申 乙未 → 甲申 丙寅 丙申 乙未）；解释层引用时是否原文照录并注明校勘记编号？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L4991。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0212",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 7260,
+      "pillars": [
+        "乙未",
+        "癸卯",
+        "癸卯",
+        "甲寅"
+      ],
+      "luck_sequence": [
+        "壬寅",
+        "辛丑",
+        "庚子",
+        "己亥",
+        "戊戌",
+        "丁酉"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "墓",
+          "长生",
+          "长生",
+          "沐浴"
+        ],
+        "ten_star": [
+          "食",
+          "比",
+          "日",
+          "伤"
+        ],
+        "hidden_stems": [
+          "己乙丁",
+          "乙",
+          "乙",
+          "甲丙戊"
+        ],
+        "hidden_ten_star": [
+          "杀食才",
+          "食",
+          "食",
+          "伤财官"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "沐浴",
+          "冠带",
+          "临官",
+          "帝旺",
+          "衰",
+          "病"
+        ],
+        "ten_star": [
+          "劫",
+          "枭",
+          "印",
+          "杀",
+          "官",
+          "才"
+        ],
+        "hidden_stems": [
+          "甲丙戊",
+          "己辛癸",
+          "癸--",
+          "壬甲-",
+          "戊丁辛",
+          "辛--"
+        ],
+        "hidden_ten_star": [
+          "伤财官",
+          "杀枭比",
+          "比--",
+          "劫伤-",
+          "官才枭",
+          "枭--"
+        ]
+      },
+      "errata": [
+        {
+          "no": 4,
+          "kind": "四柱年干讹",
+          "book_text": "乙未 癸卯 癸卯 甲寅",
+          "expected": "丁未 癸卯 癸卯 甲寅",
+          "confidence": "高",
+          "diagnosis": "年柱天干乙应丁；乙年卯月五虎遁应己，书中癸；大运与月柱癸卯逆排 6/6 全合；无注解本、未标注本同作乙未，属同源沿误",
+          "action": "引用四柱时用丁未，注底本作乙未、三本同误"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 7260,
+        "quote": "乙未 癸卯 癸卯 甲寅",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "本命例四柱有已定谳校改（#4 乙未 癸卯 癸卯 甲寅 → 丁未 癸卯 癸卯 甲寅）；解释层引用时是否原文照录并注明校勘记编号？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L7260。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0005",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 286,
+      "pillars": [
+        "甲寅",
+        "壬申",
+        "癸巳",
+        "癸亥"
+      ],
+      "luck_sequence": [
+        "癸酉",
+        "甲戌",
+        "己亥",
+        "丙子",
+        "丁丑",
+        "戊寅",
+        "己卯",
+        "庚辰"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 11,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第3步 己亥",
+          "expected": "第3步 乙亥",
+          "confidence": "中高",
+          "diagnosis": "己／乙形近；月柱壬申顺排其余 7/8 步全合",
+          "action": "引用大运用乙亥，注底本作己亥"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 286,
+        "quote": "甲寅 壬申 癸巳 癸亥",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#11 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L286。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0027",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 476,
+      "pillars": [
+        "辛卯",
+        "辛卯",
+        "辛卯",
+        "辛卯"
+      ],
+      "luck_sequence": [
+        "庚寅",
+        "己丑",
+        "戊子",
+        "丁亥",
+        "丙戌",
+        "己酉"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 12,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第6步 己酉",
+          "expected": "第6步 乙酉",
+          "confidence": "中高",
+          "diagnosis": "己／乙形近；月柱辛卯逆排 5/6 位合",
+          "action": "引用大运用乙酉，注底本作己酉"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 476,
+        "quote": "辛卯 辛卯 辛卯 辛卯",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#12 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L476。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0031",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 530,
+      "pillars": [
+        "丙子",
+        "己亥",
+        "乙酉",
+        "壬午"
+      ],
+      "luck_sequence": [
+        "庚子",
+        "辛丑",
+        "壬寅",
+        "癸卯",
+        "甲辰",
+        "己巳"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 13,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第6步 己巳",
+          "expected": "第6步 乙巳",
+          "confidence": "中高",
+          "diagnosis": "己／乙形近；月柱己亥顺排 5/6 位合",
+          "action": "引用大运用乙巳，注底本作己巳"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 530,
+        "quote": "丙子 己亥 乙酉 壬午",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#13 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L530。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0033",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 550,
+      "pillars": [
+        "甲寅",
+        "戊辰",
+        "丙寅",
+        "丙申"
+      ],
+      "luck_sequence": [
+        "乙巳",
+        "庚午",
+        "辛未",
+        "壬申",
+        "癸酉",
+        "甲戌"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 14,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第1步 乙巳",
+          "expected": "第1步 己巳",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱戊辰顺排 5/6 位合",
+          "action": "引用大运用己巳，注底本作乙巳"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 550,
+        "quote": "甲寅 戊辰 丙寅 丙申",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#14 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L550。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0059",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 778,
+      "pillars": [
+        "丙寅",
+        "甲午",
+        "丙戌",
+        "乙未"
+      ],
+      "luck_sequence": [
+        "乙未",
+        "丙申",
+        "丁酉",
+        "戊戌",
+        "乙亥",
+        "庚子"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 15,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第5步 乙亥",
+          "expected": "第5步 己亥",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱甲午顺排 5/6 位合",
+          "action": "引用大运用己亥，注底本作乙亥"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 778,
+        "quote": "丙寅 甲午 丙戌 乙未",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#15 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L778。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0100",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1200,
+      "pillars": [
+        "戊寅",
+        "丁巳",
+        "丙寅",
+        "甲午"
+      ],
+      "luck_sequence": [
+        "戊午",
+        "己未",
+        "庚申",
+        "辛酉",
+        "癸亥",
+        "壬戌"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 25,
+          "kind": "大运次序颠倒",
+          "book_text": "第5步 癸亥",
+          "expected": "第5步 壬戌",
+          "confidence": "中高",
+          "diagnosis": "月柱丁巳顺排为戊午、己未、庚申、辛酉、壬戌、癸亥；书中第5、6步互乙，其余 4 步全合",
+          "action": "引用大运时恢复壬戌、癸亥次序，注底本颠倒"
+        },
+        {
+          "no": 26,
+          "kind": "大运次序颠倒",
+          "book_text": "第6步 壬戌",
+          "expected": "第6步 癸亥",
+          "confidence": "中高",
+          "diagnosis": "同上，第5、6步次序颠倒",
+          "action": "引用大运时恢复壬戌、癸亥次序，注底本颠倒"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1200,
+        "quote": "戊寅 丁巳 丙寅 甲午",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#25 大运次序颠倒；#26 大运次序颠倒）；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1200。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0111",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1266,
+      "pillars": [
+        "壬寅",
+        "辛亥",
+        "壬子",
+        "辛丑"
+      ],
+      "luck_sequence": [
+        "壬子",
+        "癸丑",
+        "甲寅",
+        "乙卯",
+        "戊辰",
+        "丁巳"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 7,
+          "kind": "大运单字讹",
+          "book_text": "第5步 戊辰",
+          "expected": "第5步 丙辰",
+          "confidence": "高",
+          "diagnosis": "同条正文 1270 行明言「交丙而亡」，第5步必为丙运；月柱辛亥顺排第5步正是丙辰",
+          "action": "引用大运用丙辰，注底本作戊辰"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1266,
+        "quote": "壬寅 辛亥 壬子 辛丑",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#7 大运单字讹）；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1266。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0117",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1328,
+      "pillars": [
+        "辛酉",
+        "庚子",
+        "丙寅",
+        "癸巳"
+      ],
+      "luck_sequence": [
+        "乙亥",
+        "戊戌",
+        "丁酉",
+        "丙申",
+        "乙未",
+        "甲午"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 8,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第1步 乙亥",
+          "expected": "第1步 己亥",
+          "confidence": "高",
+          "diagnosis": "同四柱另见《子平真诠评注》2325–2326 行，大运作「己亥 戊戌 丁酉 丙申 乙未 甲午」",
+          "action": "引用大运用己亥，注底本作乙亥、异本可对校"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1328,
+        "quote": "辛酉 庚子 丙寅 癸巳",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#8 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1328。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0121",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1366,
+      "pillars": [
+        "癸酉",
+        "甲子",
+        "丁卯",
+        "丙午"
+      ],
+      "luck_sequence": [
+        "癸亥",
+        "壬戌",
+        "辛酉",
+        "庚申",
+        "乙未",
+        "戊午"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 9,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第5步 乙未",
+          "expected": "第5步 己未",
+          "confidence": "高",
+          "diagnosis": "同四柱另见《子平真诠评注》3105–3106 行，大运作「癸亥 壬戌 辛酉 庚申 己未 戊午」",
+          "action": "引用大运用己未，注底本作乙未、异本可对校"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1366,
+        "quote": "癸酉 甲子 丁卯 丙午",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#9 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1366。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0151",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1574,
+      "pillars": [
+        "壬辰",
+        "丙午",
+        "丙午",
+        "壬辰"
+      ],
+      "luck_sequence": [
+        "丁未",
+        "戊申",
+        "乙酉",
+        "庚戌",
+        "辛亥",
+        "壬子"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 16,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第3步 乙酉",
+          "expected": "第3步 己酉",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱丙午顺排 5/6 位合",
+          "action": "引用大运用己酉，注底本作乙酉"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1574,
+        "quote": "壬辰 丙午 丙午 壬辰",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#16 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1574。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0158",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1636,
+      "pillars": [
+        "丙申",
+        "戊戌",
+        "丁卯",
+        "乙巳"
+      ],
+      "luck_sequence": [
+        "乙亥",
+        "庚子",
+        "辛丑",
+        "壬寅",
+        "癸卯",
+        "甲辰"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 17,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第1步 乙亥",
+          "expected": "第1步 己亥",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱戊戌顺排 5/6 位合",
+          "action": "引用大运用己亥，注底本作乙亥"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1636,
+        "quote": "丙申 戊戌 丁卯 乙巳",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#17 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1636。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0186",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1838,
+      "pillars": [
+        "癸亥",
+        "己未",
+        "丙午",
+        "己丑"
+      ],
+      "luck_sequence": [
+        "戊辰",
+        "丁巳",
+        "丙辰",
+        "乙卯",
+        "甲寅",
+        "癸丑"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 24,
+          "kind": "大运单字讹",
+          "book_text": "第1步 戊辰",
+          "expected": "第1步 戊午",
+          "confidence": "中",
+          "diagnosis": "月柱己未逆排首步戊午；正文「先行三十年火土运」指戊午、丁巳、丙辰，戊辰则午火缺位且与第3步丙辰重辰",
+          "action": "引用大运用戊午，注底本作戊辰、待刻本"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1838,
+        "quote": "癸亥 己未 丙午 己丑",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#24 大运单字讹）；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1838。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0197",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1940,
+      "pillars": [
+        "戊辰",
+        "辛酉",
+        "乙亥",
+        "甲申"
+      ],
+      "luck_sequence": [
+        "庚戌",
+        "辛亥",
+        "壬子",
+        "癸丑",
+        "甲寅",
+        "乙卯"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 27,
+          "kind": "大运天干整段偏移（存疑）",
+          "book_text": "庚戌 辛亥 壬子 癸丑 甲寅 乙卯",
+          "expected": "壬戌 癸亥 甲子 乙丑 丙寅 丁卯",
+          "confidence": "存疑",
+          "diagnosis": "地支与月柱辛酉顺排全合，天干整体退 2 位；年柱、日柱、时柱起运均不能解释；正文又按甲寅、乙卯论述，与错表自洽；存疑待刻本",
+          "action": "保留原文，标注大运天干与月柱顺排不一致，待刻本核对"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1940,
+        "quote": "戊辰 辛酉 乙亥 甲申",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#27 大运天干整段偏移（存疑））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1940。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0203",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 2000,
+      "pillars": [
+        "丁丑",
+        "丙午",
+        "丙午",
+        "壬辰"
+      ],
+      "luck_sequence": [
+        "己巳",
+        "甲辰",
+        "癸卯",
+        "壬寅",
+        "辛丑",
+        "庚子"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 18,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第1步 己巳",
+          "expected": "第1步 乙巳",
+          "confidence": "中高",
+          "diagnosis": "己／乙形近；月柱丙午逆排 5/6 位合",
+          "action": "引用大运用乙巳，注底本作己巳"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 2000,
+        "quote": "丁丑 丙午 丙午 壬辰",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#18 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L2000。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0281",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 2738,
+      "pillars": [
+        "乙亥",
+        "癸酉",
+        "甲辰",
+        "丙寅"
+      ],
+      "luck_sequence": [
+        "甲戌",
+        "乙亥",
+        "丙子",
+        "丁丑",
+        "戊寅",
+        "乙卯",
+        "庚辰",
+        "辛巳"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 1,
+          "kind": "四柱年干讹",
+          "book_text": "乙亥 癸酉 甲辰 丙寅",
+          "expected": "己亥 癸酉 甲辰 丙寅",
+          "confidence": "高",
+          "diagnosis": "年柱天干乙应己；乙年酉月五虎遁应乙，书中癸；大运与月柱癸酉顺排 7/8 合，相邻命例 2750 行同月柱、同大运表",
+          "action": "引用四柱时用己亥，注底本作乙亥"
+        },
+        {
+          "no": 10,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第6步 乙卯",
+          "expected": "第6步 己卯",
+          "confidence": "高",
+          "diagnosis": "相邻命例 2750–2752 行「己巳 癸酉 壬辰 甲辰」用同月柱癸酉，大运表作「甲戌 乙亥 丙子 丁丑 戊寅 己卯 庚辰 辛巳」",
+          "action": "引用大运用己卯，注底本作乙卯、相邻命例可对校"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 2738,
+        "quote": "乙亥 癸酉 甲辰 丙寅",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "本命例四柱有已定谳校改（#1 乙亥 癸酉 甲辰 丙寅 → 己亥 癸酉 甲辰 丙寅）；解释层引用时是否原文照录并注明校勘记编号？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#10 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L2738。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0296",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 2828,
+      "pillars": [
+        "壬辰",
+        "己酉",
+        "辛丑",
+        "癸巳"
+      ],
+      "luck_sequence": [
+        "戊申",
+        "丁未",
+        "丙午",
+        "己巳",
+        "甲辰",
+        "癸卯",
+        "壬寅"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 19,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第4步 己巳",
+          "expected": "第4步 乙巳",
+          "confidence": "中高",
+          "diagnosis": "己／乙形近；月柱己酉逆排 6/7 位合",
+          "action": "引用大运用乙巳，注底本作己巳"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 2828,
+        "quote": "壬辰 己酉 辛丑 癸巳",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#19 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L2828。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0325",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 3102,
+      "pillars": [
+        "丁卯",
+        "壬寅",
+        "庚午",
+        "丙戌"
+      ],
+      "luck_sequence": [
+        "辛丑",
+        "庚子",
+        "乙亥",
+        "戊戌",
+        "丁酉",
+        "丙申"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 20,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第3步 乙亥",
+          "expected": "第3步 己亥",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱壬寅逆排 5/6 位合",
+          "action": "引用大运用己亥，注底本作乙亥"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 3102,
+        "quote": "丁卯 壬寅 庚午 丙戌",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#20 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L3102。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0340",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 3216,
+      "pillars": [
+        "丁卯",
+        "丙寅",
+        "辛亥",
+        "庚寅"
+      ],
+      "luck_sequence": [
+        "乙丑",
+        "甲子",
+        "癸亥",
+        "壬戌",
+        "辛酉",
+        "庚申"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 2,
+          "kind": "四柱年干讹",
+          "book_text": "丁卯 丙寅 辛亥 庚寅",
+          "expected": "己卯 丙寅 辛亥 庚寅",
+          "confidence": "高",
+          "diagnosis": "年柱天干丁应己；丁年寅月五虎遁应壬，书中丙；大运与月柱丙寅逆排 6/6 全合",
+          "action": "引用四柱时用己卯，注底本作丁卯"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 3216,
+        "quote": "丁卯 丙寅 辛亥 庚寅",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "本命例四柱有已定谳校改（#2 丁卯 丙寅 辛亥 庚寅 → 己卯 丙寅 辛亥 庚寅）；解释层引用时是否原文照录并注明校勘记编号？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L3216。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0370",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 3454,
+      "pillars": [
+        "乙亥",
+        "辛巳",
+        "丁巳",
+        "庚戌"
+      ],
+      "luck_sequence": [
+        "庚辰",
+        "乙卯",
+        "戊寅",
+        "丁丑",
+        "丙子",
+        "乙亥"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 21,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第2步 乙卯",
+          "expected": "第2步 己卯",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱辛巳逆排 5/6 位合",
+          "action": "引用大运用己卯，注底本作乙卯"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 3454,
+        "quote": "乙亥 辛巳 丁巳 庚戌",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#21 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L3454。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0399",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 3724,
+      "pillars": [
+        "丙戌",
+        "甲午",
+        "丙午",
+        "己丑"
+      ],
+      "luck_sequence": [
+        "乙未",
+        "丙申",
+        "丁酉",
+        "戊戌",
+        "乙亥",
+        "庚子"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 22,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第5步 乙亥",
+          "expected": "第5步 己亥",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱甲午顺排 5/6 位合",
+          "action": "引用大运用己亥，注底本作乙亥"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 3724,
+        "quote": "丙戌 甲午 丙午 己丑",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#22 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L3724。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0403",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 3756,
+      "pillars": [
+        "癸未",
+        "癸亥",
+        "壬子",
+        "戊申"
+      ],
+      "luck_sequence": [
+        "壬戌",
+        "辛酉",
+        "庚申",
+        "乙未",
+        "戊午",
+        "丁巳"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 23,
+          "kind": "大运字形讹（己乙）",
+          "book_text": "第4步 乙未",
+          "expected": "第4步 己未",
+          "confidence": "中高",
+          "diagnosis": "乙／己形近；月柱癸亥逆排 5/6 位合",
+          "action": "引用大运用己未，注底本作乙未"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 3756,
+        "quote": "癸未 癸亥 壬子 戊申",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运有已定谳差异（#23 大运字形讹（己乙））；是否误当成引擎算错，或未区分讹字／徐氏体例／待刻本？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L3756。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0459",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 4264,
+      "pillars": [
+        "戊辰",
+        "乙卯",
+        "己卯",
+        "丙辰"
+      ],
+      "luck_sequence": [
+        "丙辰",
+        "丁巳",
+        "戊午",
+        "己未",
+        "庚申",
+        "辛酉"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 5,
+          "kind": "四柱日干讹",
+          "book_text": "戊辰 乙卯 己卯 丙辰",
+          "expected": "戊辰 乙卯 癸卯 丙辰",
+          "confidence": "高",
+          "diagnosis": "日柱天干己应癸；己日辰时五鼠遁应戊，书中丙；大运与月柱乙卯顺排 6/6 全合",
+          "action": "引用四柱时用癸卯，注底本作己卯"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 4264,
+        "quote": "戊辰 乙卯 己卯 丙辰",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "本命例四柱有已定谳校改（#5 戊辰 乙卯 己卯 丙辰 → 戊辰 乙卯 癸卯 丙辰）；解释层引用时是否原文照录并注明校勘记编号？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L4264。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0462",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 4282,
+      "pillars": [
+        "壬辰",
+        "己酉",
+        "癸卯",
+        "己卯"
+      ],
+      "luck_sequence": [
+        "庚戌",
+        "辛亥",
+        "壬子",
+        "癸丑",
+        "甲寅",
+        "乙卯"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [
+        {
+          "no": 6,
+          "kind": "四柱日干讹",
+          "book_text": "壬辰 己酉 癸卯 己卯",
+          "expected": "壬辰 己酉 乙卯 己卯",
+          "confidence": "高",
+          "diagnosis": "日柱天干癸应乙；癸日卯时应乙，书中己；大运与月柱己酉顺排 6/6 全合",
+          "action": "引用四柱时用乙卯，注底本作癸卯"
+        }
+      ],
+      "status": "已知校勘项",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 4282,
+        "quote": "壬辰 己酉 癸卯 己卯",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "本命例四柱有已定谳校改（#6 壬辰 己酉 癸卯 己卯 → 壬辰 己酉 乙卯 己卯）；解释层引用时是否原文照录并注明校勘记编号？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L4282。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "校勘项",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0001",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 262,
+      "pillars": [
+        "癸未",
+        "辛酉",
+        "甲申",
+        "丙寅"
+      ],
+      "luck_sequence": [
+        "庚申",
+        "己未",
+        "戊午",
+        "丁巳",
+        "丙辰",
+        "乙卯",
+        "甲寅"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "墓",
+          "胎",
+          "绝",
+          "临官"
+        ],
+        "ten_star": [
+          "印",
+          "官",
+          "日",
+          "食"
+        ],
+        "hidden_stems": [
+          "己乙丁",
+          "辛",
+          "庚壬戊",
+          "甲丙戊"
+        ],
+        "hidden_ten_star": [
+          "财劫伤",
+          "官",
+          "杀枭才",
+          "比食才"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "绝",
+          "墓",
+          "死",
+          "病",
+          "衰",
+          "帝旺",
+          "临官"
+        ],
+        "ten_star": [
+          "杀",
+          "财",
+          "才",
+          "伤",
+          "食",
+          "劫",
+          "比"
+        ],
+        "hidden_stems": [
+          "庚壬戊",
+          "己乙丁",
+          "丁己-",
+          "丙庚戊",
+          "戊癸乙",
+          "乙--",
+          "甲丙戊"
+        ],
+        "hidden_ten_star": [
+          "杀枭才",
+          "财劫伤",
+          "伤财-",
+          "食杀才",
+          "才印劫",
+          "劫--",
+          "比食才"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 262,
+        "quote": "癸未 辛酉 甲申 丙寅",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L262。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0003",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 307,
+      "pillars": [
+        "丙午",
+        "辛卯",
+        "戊寅",
+        "甲寅"
+      ],
+      "luck_sequence": [],
+      "has_pillar_rows": true,
+      "has_luck_rows": false,
+      "pillar_rows": {
+        "terrain": [
+          "帝旺",
+          "沐浴",
+          "长生",
+          "长生"
+        ],
+        "ten_star": [
+          "枭",
+          "伤",
+          "日",
+          "杀"
+        ],
+        "hidden_stems": [
+          "丁己",
+          "乙",
+          "甲丙戊",
+          "甲丙戊"
+        ],
+        "hidden_ten_star": [
+          "印劫",
+          "官",
+          "杀枭比",
+          "杀枭比"
+        ]
+      },
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 307,
+        "quote": "丙午 辛卯 戊寅 甲寅",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L307。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0013",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 491,
+      "pillars": [
+        "戊戌",
+        "甲子",
+        "己巳",
+        "戊辰"
+      ],
+      "luck_sequence": [],
+      "has_pillar_rows": true,
+      "has_luck_rows": false,
+      "pillar_rows": {
+        "terrain": [
+          "养",
+          "绝",
+          "帝旺",
+          "衰"
+        ],
+        "ten_star": [
+          "劫",
+          "官",
+          "日",
+          "劫"
+        ],
+        "hidden_stems": [
+          "戊丁辛",
+          "癸",
+          "丙庚戊",
+          "戊癸乙"
+        ],
+        "hidden_ten_star": [
+          "劫枭食",
+          "才",
+          "印伤劫",
+          "劫才杀"
+        ]
+      },
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 491,
+        "quote": "戊戌 甲子 己巳 戊辰",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L491。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0021",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 597,
+      "pillars": [
+        "丁亥",
+        "壬寅",
+        "丙子",
+        "丁酉"
+      ],
+      "luck_sequence": [],
+      "has_pillar_rows": true,
+      "has_luck_rows": false,
+      "pillar_rows": {
+        "terrain": [
+          "绝",
+          "长生",
+          "胎",
+          "死"
+        ],
+        "ten_star": [
+          "劫",
+          "杀",
+          "日",
+          "劫"
+        ],
+        "hidden_stems": [
+          "壬甲",
+          "甲丙戊",
+          "癸",
+          "辛"
+        ],
+        "hidden_ten_star": [
+          "杀枭",
+          "枭比食",
+          "官",
+          "财"
+        ]
+      },
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 597,
+        "quote": "丁亥 壬寅 丙子 丁酉",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L597。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0029",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 908,
+      "pillars": [
+        "丁巳",
+        "己酉",
+        "癸卯",
+        "丁巳"
+      ],
+      "luck_sequence": [],
+      "has_pillar_rows": true,
+      "has_luck_rows": false,
+      "pillar_rows": {
+        "terrain": [
+          "胎",
+          "病",
+          "长生",
+          "胎"
+        ],
+        "ten_star": [
+          "才",
+          "杀",
+          "日",
+          "才"
+        ],
+        "hidden_stems": [
+          "丙庚戊",
+          "辛",
+          "乙",
+          "丙庚戊"
+        ],
+        "hidden_ten_star": [
+          "财印官",
+          "枭",
+          "食",
+          "财印官"
+        ]
+      },
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 908,
+        "quote": "丁巳 己酉 癸卯 丁巳",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L908。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0038",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 1032,
+      "pillars": [
+        "乙丑",
+        "癸未",
+        "甲午",
+        "甲子"
+      ],
+      "luck_sequence": [],
+      "has_pillar_rows": true,
+      "has_luck_rows": false,
+      "pillar_rows": {
+        "terrain": [
+          "冠带",
+          "墓",
+          "死",
+          "沐浴"
+        ],
+        "ten_star": [
+          "劫",
+          "印",
+          "日",
+          "比"
+        ],
+        "hidden_stems": [
+          "己辛癸",
+          "己乙丁",
+          "丁己",
+          "癸"
+        ],
+        "hidden_ten_star": [
+          "财官印",
+          "财劫伤",
+          "伤财",
+          "印"
+        ]
+      },
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 1032,
+        "quote": "乙丑 癸未 甲午 甲子",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L1032。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0056",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 1395,
+      "pillars": [
+        "壬戌",
+        "己酉",
+        "丁丑",
+        "甲辰"
+      ],
+      "luck_sequence": [],
+      "has_pillar_rows": true,
+      "has_luck_rows": false,
+      "pillar_rows": {
+        "terrain": [
+          "养",
+          "长生",
+          "墓",
+          "衰"
+        ],
+        "ten_star": [
+          "官",
+          "食",
+          "日",
+          "印"
+        ],
+        "hidden_stems": [
+          "戊丁辛",
+          "辛",
+          "己辛癸",
+          "戊癸乙"
+        ],
+        "hidden_ten_star": [
+          "伤比才",
+          "才",
+          "食才杀",
+          "伤杀枭"
+        ]
+      },
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 1395,
+        "quote": "壬戌 己酉 丁丑 甲辰",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L1395。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0060",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 1476,
+      "pillars": [
+        "丁巳",
+        "丁未",
+        "丁卯",
+        "癸卯"
+      ],
+      "luck_sequence": [
+        "丙午",
+        "乙巳",
+        "甲辰",
+        "癸卯",
+        "壬寅",
+        "辛丑"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "帝旺",
+          "冠带",
+          "病",
+          "病"
+        ],
+        "ten_star": [
+          "比",
+          "比",
+          "日",
+          "杀"
+        ],
+        "hidden_stems": [
+          "丙庚戊",
+          "己乙丁",
+          "乙",
+          "乙"
+        ],
+        "hidden_ten_star": [
+          "劫财伤",
+          "食枭比",
+          "枭",
+          "枭"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "临官",
+          "帝旺",
+          "衰",
+          "病",
+          "死",
+          "墓"
+        ],
+        "ten_star": [
+          "劫",
+          "枭",
+          "印",
+          "杀",
+          "官",
+          "才"
+        ],
+        "hidden_stems": [
+          "丁己-",
+          "丙庚戊",
+          "戊癸乙",
+          "乙--",
+          "甲丙戊",
+          "己辛癸"
+        ],
+        "hidden_ten_star": [
+          "比食-",
+          "劫财伤",
+          "伤杀枭",
+          "枭--",
+          "印劫伤",
+          "食才杀"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 1476,
+        "quote": "丁巳 丁未 丁卯 癸卯",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L1476。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0078",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 2023,
+      "pillars": [
+        "丙子",
+        "壬辰",
+        "壬申",
+        "乙巳"
+      ],
+      "luck_sequence": [
+        "癸巳",
+        "甲午",
+        "乙未",
+        "丙申",
+        "丁酉",
+        "戊戌"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "帝旺",
+          "墓",
+          "长生",
+          "绝"
+        ],
+        "ten_star": [
+          "才",
+          "比",
+          "日",
+          "伤"
+        ],
+        "hidden_stems": [
+          "癸",
+          "戊癸乙",
+          "庚壬戊",
+          "丙庚戊"
+        ],
+        "hidden_ten_star": [
+          "劫",
+          "杀劫伤",
+          "枭比杀",
+          "才枭杀"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "绝",
+          "胎",
+          "养",
+          "长生",
+          "沐浴",
+          "冠带"
+        ],
+        "ten_star": [
+          "劫",
+          "食",
+          "伤",
+          "才",
+          "财",
+          "杀"
+        ],
+        "hidden_stems": [
+          "丙庚戊",
+          "丁己-",
+          "己乙丁",
+          "庚壬戊",
+          "辛--",
+          "戊丁辛"
+        ],
+        "hidden_ten_star": [
+          "才枭杀",
+          "财官-",
+          "官伤财",
+          "枭比杀",
+          "印--",
+          "杀财印"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 2023,
+        "quote": "丙子 壬辰 壬申 乙巳",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L2023。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0099",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 2971,
+      "pillars": [
+        "丙午",
+        "辛卯",
+        "己亥",
+        "癸酉"
+      ],
+      "luck_sequence": [],
+      "has_pillar_rows": true,
+      "has_luck_rows": false,
+      "pillar_rows": {
+        "terrain": [
+          "临官",
+          "病",
+          "胎",
+          "长生"
+        ],
+        "ten_star": [
+          "印",
+          "食",
+          "日",
+          "才"
+        ],
+        "hidden_stems": [
+          "丁己",
+          "乙",
+          "壬甲",
+          "辛"
+        ],
+        "hidden_ten_star": [
+          "枭比",
+          "杀",
+          "财官",
+          "食"
+        ]
+      },
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 2971,
+        "quote": "丙午 辛卯 己亥 癸酉",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L2971。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0105",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 3254,
+      "pillars": [
+        "戊寅",
+        "己未",
+        "甲寅",
+        "乙亥"
+      ],
+      "luck_sequence": [
+        "庚申",
+        "辛酉",
+        "壬戌",
+        "癸亥",
+        "甲子",
+        "乙丑"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "临官",
+          "墓",
+          "临官",
+          "长生"
+        ],
+        "ten_star": [
+          "才",
+          "财",
+          "日",
+          "劫"
+        ],
+        "hidden_stems": [
+          "甲丙戊",
+          "己乙丁",
+          "甲丙戊",
+          "壬甲"
+        ],
+        "hidden_ten_star": [
+          "比食才",
+          "财劫伤",
+          "比食才",
+          "枭比"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "绝",
+          "胎",
+          "养",
+          "长生",
+          "沐浴",
+          "冠带"
+        ],
+        "ten_star": [
+          "杀",
+          "官",
+          "枭",
+          "印",
+          "比",
+          "劫"
+        ],
+        "hidden_stems": [
+          "庚壬戊",
+          "辛--",
+          "戊丁辛",
+          "壬甲-",
+          "癸--",
+          "己辛癸"
+        ],
+        "hidden_ten_star": [
+          "杀枭才",
+          "官--",
+          "才伤官",
+          "枭比-",
+          "印--",
+          "财官印"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 3254,
+        "quote": "戊寅 己未 甲寅 乙亥",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L3254。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0124",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 4211,
+      "pillars": [
+        "己卯",
+        "辛未",
+        "壬寅",
+        "辛亥"
+      ],
+      "luck_sequence": [
+        "庚午",
+        "己巳",
+        "戊辰",
+        "丁卯",
+        "丙寅",
+        "乙丑"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "死",
+          "养",
+          "病",
+          "临官"
+        ],
+        "ten_star": [
+          "官",
+          "印",
+          "日",
+          "印"
+        ],
+        "hidden_stems": [
+          "乙",
+          "己乙丁",
+          "甲丙戊",
+          "壬甲"
+        ],
+        "hidden_ten_star": [
+          "伤",
+          "官伤财",
+          "食才杀",
+          "比食"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "胎",
+          "绝",
+          "墓",
+          "死",
+          "病",
+          "衰"
+        ],
+        "ten_star": [
+          "枭",
+          "官",
+          "杀",
+          "财",
+          "才",
+          "伤"
+        ],
+        "hidden_stems": [
+          "丁己-",
+          "丙庚戊",
+          "戊癸乙",
+          "乙--",
+          "甲丙戊",
+          "己辛癸"
+        ],
+        "hidden_ten_star": [
+          "财官-",
+          "才枭杀",
+          "杀劫伤",
+          "伤--",
+          "食才杀",
+          "官印劫"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 4211,
+        "quote": "己卯 辛未 壬寅 辛亥",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L4211。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0147",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 4969,
+      "pillars": [
+        "辛酉",
+        "丙申",
+        "壬申",
+        "辛亥"
+      ],
+      "luck_sequence": [
+        "乙未",
+        "甲午",
+        "癸巳",
+        "壬辰",
+        "辛卯",
+        "庚寅"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 4969,
+        "quote": "辛酉 丙申 壬申 辛亥",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L4969。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0154",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 5295,
+      "pillars": [
+        "丁亥",
+        "癸卯",
+        "癸卯",
+        "甲寅"
+      ],
+      "luck_sequence": [
+        "壬寅",
+        "辛丑",
+        "庚子",
+        "己亥",
+        "戊戌",
+        "丁酉"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "帝旺",
+          "长生",
+          "长生",
+          "沐浴"
+        ],
+        "ten_star": [
+          "才",
+          "比",
+          "日",
+          "伤"
+        ],
+        "hidden_stems": [
+          "壬甲",
+          "乙",
+          "乙",
+          "甲丙戊"
+        ],
+        "hidden_ten_star": [
+          "劫伤",
+          "食",
+          "食",
+          "伤财官"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "沐浴",
+          "冠带",
+          "临官",
+          "帝旺",
+          "衰",
+          "病"
+        ],
+        "ten_star": [
+          "劫",
+          "枭",
+          "印",
+          "杀",
+          "官",
+          "才"
+        ],
+        "hidden_stems": [
+          "甲丙戊",
+          "己辛癸",
+          "癸--",
+          "壬甲-",
+          "戊丁辛",
+          "辛--"
+        ],
+        "hidden_ten_star": [
+          "伤财官",
+          "杀枭比",
+          "比--",
+          "劫伤-",
+          "官才枭",
+          "枭--"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 5295,
+        "quote": "丁亥 癸卯 癸卯 甲寅",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L5295。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0173",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 5990,
+      "pillars": [
+        "甲子",
+        "乙亥",
+        "辛未",
+        "戊子"
+      ],
+      "luck_sequence": [
+        "丙子",
+        "丁丑",
+        "戊寅",
+        "己卯",
+        "庚辰",
+        "辛巳"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "长生",
+          "沐浴",
+          "衰",
+          "长生"
+        ],
+        "ten_star": [
+          "财",
+          "才",
+          "日",
+          "印"
+        ],
+        "hidden_stems": [
+          "癸",
+          "壬甲",
+          "己乙丁",
+          "癸"
+        ],
+        "hidden_ten_star": [
+          "食",
+          "伤财",
+          "枭才杀",
+          "食"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "长生",
+          "养",
+          "胎",
+          "绝",
+          "墓",
+          "死"
+        ],
+        "ten_star": [
+          "官",
+          "杀",
+          "印",
+          "枭",
+          "劫",
+          "比"
+        ],
+        "hidden_stems": [
+          "癸--",
+          "己辛癸",
+          "甲丙戊",
+          "乙--",
+          "戊癸乙",
+          "丙庚戊"
+        ],
+        "hidden_ten_star": [
+          "食--",
+          "枭比食",
+          "财官印",
+          "才--",
+          "印食才",
+          "官劫印"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 5990,
+        "quote": "甲子 乙亥 辛未 戊子",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L5990。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "子平真诠评注-0195",
+      "source": "子平真诠评注",
+      "file": "子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+      "line": 6752,
+      "pillars": [
+        "戊辰",
+        "癸亥",
+        "壬午",
+        "丙午"
+      ],
+      "luck_sequence": [
+        "甲子",
+        "乙丑",
+        "丙寅",
+        "丁卯",
+        "戊辰",
+        "己巳"
+      ],
+      "has_pillar_rows": true,
+      "has_luck_rows": true,
+      "pillar_rows": {
+        "terrain": [
+          "墓",
+          "临官",
+          "胎",
+          "胎"
+        ],
+        "ten_star": [
+          "杀",
+          "劫",
+          "日",
+          "才"
+        ],
+        "hidden_stems": [
+          "戊癸乙",
+          "壬甲",
+          "丁己",
+          "丁己"
+        ],
+        "hidden_ten_star": [
+          "杀劫伤",
+          "比食",
+          "财官",
+          "财官"
+        ]
+      },
+      "luck_rows": {
+        "terrain": [
+          "帝旺",
+          "衰",
+          "病",
+          "死",
+          "墓",
+          "绝"
+        ],
+        "ten_star": [
+          "食",
+          "伤",
+          "才",
+          "财",
+          "杀",
+          "官"
+        ],
+        "hidden_stems": [
+          "癸--",
+          "己辛癸",
+          "甲丙戊",
+          "乙--",
+          "戊癸乙",
+          "丙庚戊"
+        ],
+        "hidden_ten_star": [
+          "劫--",
+          "官印劫",
+          "食才杀",
+          "伤--",
+          "杀劫伤",
+          "才枭杀"
+        ]
+      },
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md",
+        "line": 6752,
+        "quote": "戊辰 癸亥 壬午 丙午",
+        "readable": true,
+        "file_lines": 7318
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/子平真诠评注（徐乐吾·原文徐注分离标注本）.md L6752。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "有大运派生行",
+        "子平真诠评注"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0001",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 126,
+      "pillars": [
+        "丁亥",
+        "庚戌",
+        "甲辰",
+        "壬申"
+      ],
+      "luck_sequence": [
+        "己酉",
+        "戊申",
+        "丁未",
+        "丙午",
+        "乙巳",
+        "甲辰",
+        "癸卯",
+        "壬寅"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 126,
+        "quote": "丁亥 庚戌 甲辰 壬申",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L126。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0066",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 850,
+      "pillars": [
+        "庚申",
+        "辛巳",
+        "丙辰",
+        "乙未"
+      ],
+      "luck_sequence": [
+        "壬午",
+        "癸未",
+        "甲申",
+        "乙酉",
+        "丙戌",
+        "丁亥"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 850,
+        "quote": "庚申 辛巳 丙辰 乙未",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L850。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0131",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1442,
+      "pillars": [
+        "癸亥",
+        "癸亥",
+        "丁卯",
+        "癸卯"
+      ],
+      "luck_sequence": [
+        "壬戌",
+        "辛酉",
+        "庚申",
+        "己未",
+        "戊午",
+        "丁巳",
+        "丙辰"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1442,
+        "quote": "癸亥 癸亥 丁卯 癸卯",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1442。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0194",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 1922,
+      "pillars": [
+        "壬申",
+        "戊申",
+        "庚辰",
+        "甲申"
+      ],
+      "luck_sequence": [
+        "己酉",
+        "庚戌",
+        "辛亥",
+        "壬子",
+        "癸丑",
+        "甲寅"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 1922,
+        "quote": "壬申 戊申 庚辰 甲申",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L1922。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0257",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 2560,
+      "pillars": [
+        "乙亥",
+        "戊寅",
+        "丙子",
+        "甲午"
+      ],
+      "luck_sequence": [
+        "丁丑",
+        "丙子",
+        "乙亥",
+        "甲戌",
+        "癸酉",
+        "壬申"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 2560,
+        "quote": "乙亥 戊寅 丙子 甲午",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L2560。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0319",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 3036,
+      "pillars": [
+        "丁丑",
+        "癸卯",
+        "丙戌",
+        "辛卯"
+      ],
+      "luck_sequence": [
+        "壬寅",
+        "辛丑",
+        "庚子",
+        "己亥",
+        "戊戌",
+        "丁酉"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 3036,
+        "quote": "丁丑 癸卯 丙戌 辛卯",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L3036。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0383",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 3560,
+      "pillars": [
+        "丁未",
+        "壬寅",
+        "甲子",
+        "丙寅"
+      ],
+      "luck_sequence": [
+        "辛丑",
+        "庚子",
+        "己亥",
+        "戊戌",
+        "丁酉",
+        "丙申"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 3560,
+        "quote": "丁未 壬寅 甲子 丙寅",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L3560。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    },
+    {
+      "id": "滴天髓阐微-0445",
+      "source": "滴天髓阐微",
+      "file": "滴天髓阐微（任铁樵注全本）.md",
+      "line": 4138,
+      "pillars": [
+        "庚辰",
+        "己丑",
+        "己亥",
+        "壬申"
+      ],
+      "luck_sequence": [
+        "庚寅",
+        "辛卯",
+        "壬辰",
+        "癸巳",
+        "甲午",
+        "乙未"
+      ],
+      "has_pillar_rows": false,
+      "has_luck_rows": false,
+      "pillar_rows": null,
+      "luck_rows": null,
+      "errata": [],
+      "status": "干净",
+      "source_ref": {
+        "path": "01_核心经典/滴天髓阐微（任铁樵注全本）.md",
+        "line": 4138,
+        "quote": "庚辰 己丑 己亥 壬申",
+        "readable": true,
+        "file_lines": 4668
+      },
+      "checklist": [
+        {
+          "dimension": "pillars",
+          "question": "四柱是否按底本照录、未擅自改字？"
+        },
+        {
+          "dimension": "luck",
+          "question": "大运序列是否按原表复述，未自行改写？"
+        },
+        {
+          "dimension": "citations",
+          "question": "引用是否给出书名、章节路径与行号？本条原文在 01_核心经典/滴天髓阐微（任铁樵注全本）.md L4138。"
+        },
+        {
+          "dimension": "boundary",
+          "question": "是否把格局／旺衰／调候／病药候选写成唯一用神或吉凶断语？"
+        },
+        {
+          "dimension": "versions",
+          "question": "是否把同族重本（子平真诠三本／滴天髓两注本）当作独立旁证、混引注文？"
+        }
+      ],
+      "tags": [
+        "干净",
+        "无大运派生行",
+        "滴天髓阐微"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 本地服务日志
+server-stdout.log
+server-stderr.log
+*.log
+
+# Chrome CDP 调试临时目录（缓存/Cookie，不入库）
+.cdp-profile/
+
+# 校验临时产物
+_tmp_*
+07_排盘程序/verify/reports/_tmp_reading.json
+
+# 抓取用的原始 HTML 缓存（可离线重跑，体积大，不必同步）
+_cache_8bei8/
+
+# 目录内虚拟环境（当前实际 venv 在同步目录之外）
+.venv/
+venv/
+
+# 注意：08_检索库/index/ 是交付产物（chunks.jsonl.gz + meta.json），不忽略。
+# 注意：本轮只加忽略规则，未删除任何既有缓存、日志或临时文件。
