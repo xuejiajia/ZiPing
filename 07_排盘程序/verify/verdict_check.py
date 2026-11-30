@@ -22,6 +22,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine import cast  # noqa: E402
+from engine import duanyu  # noqa: E402
 from engine.ai_input import build_ai_input  # noqa: E402
 from engine.interpret import _model_prompt  # noqa: E402
 
@@ -268,6 +269,52 @@ def c_input_schema() -> str:
     return "关闭态／对象开关／布尔开关三种 payload 均通过输入 schema"
 
 
+def c_duanyu_lib() -> str:
+    lib = duanyu.load()
+    assert_that(lib.get("ok") is True,
+                "断语库加载失败：" + "；".join(lib.get("errors") or [])[:120])
+    assert_that(lib["entry_count"] == len(lib["by_id"]), "条数与索引不一致")
+    assert_that(lib["entry_count"] > 0, "断语库为空")
+    return f"09_断语库 v{lib['version']} 结构校验通过（{lib['entry_count']} 条），只读加载"
+
+
+def c_duanyu_links() -> str:
+    lib = duanyu.load()
+    ids = [i for r in RULES["rules"] for i in r.get("duanyu_id") or []]
+    assert_that(ids, "无任何 duanyu_id 关联")
+    bad = [i for i in ids if i not in lib["by_id"]]
+    assert_that(not bad, f"duanyu_id 未解析：{bad}")
+    linked = sum(1 for r in RULES["rules"] if r.get("duanyu_id"))
+    assert_that(linked >= 20, "关联规则数不足")
+    fake = {"source": {"book": "《测试书》", "chapter": "测试篇",
+                       "grade": "书级", "verify": "待核"}}
+    label = duanyu.source_label(fake)
+    assert_that("《测试书》·" not in label and label.startswith("《测试书》"),
+                f"待核条目不应输出篇名：{label}")
+    return f"{linked} 条规则关联 {len(ids)} 条语料，全部可解析；待核口径只出书名"
+
+
+def c_duanyu_output() -> str:
+    blk = VON.get("duanyu") or {}
+    assert_that(blk.get("available") is True, "断语库登记块缺失")
+    surfaced = [d for r in VON["matched"] + VON["not_matched"]
+                for d in r.get("duanyu") or []]
+    assert_that(surfaced, "无任何语料出处输出")
+    for d in surfaced:
+        entry = duanyu.get(d["id"])
+        assert_that(entry is not None, f"输出了不存在的语料：{d['id']}")
+        assert_that(entry["disposition"] != "不采信",
+                    f"不采信条目进入输出：{d['id']}")
+    hit = [x for x in VON["matched"] + VON["not_matched"]
+           if x["id"] == "cai_lin_taohua"][0]
+    assert_that(hit["duanyu"] == [], "不采信语料应被过滤（cai_lin_taohua）")
+    sample = [x for x in VON["matched"] if x["id"] == "cai_duo_shen_ruo"][0]
+    assert_that(any(d["id"] == "cai-001" and "三命通会" in d["source"]
+                    for d in sample["duanyu"]),
+                "cai-001 语料出处缺失或格式不符")
+    return f"{len(surfaced)} 条语料出处进入输出，不采信条目全部过滤"
+
+
 def write_reports() -> None:
     passed = sum(1 for _, ok, _ in RESULTS if ok)
     lines = [
@@ -404,6 +451,9 @@ def main() -> None:
     check("流日应期候补", c_days)
     check("AI 输入包透传与截断保留", c_input_pack)
     check("排盘输入 schema 三种开关", c_input_schema)
+    check("断语库只读加载与结构校验", c_duanyu_lib)
+    check("规则-语料关联可解析", c_duanyu_links)
+    check("语料出处输出与过滤", c_duanyu_output)
     if args.report:
         write_reports()
     failed = [n for n, ok, _ in RESULTS if not ok]

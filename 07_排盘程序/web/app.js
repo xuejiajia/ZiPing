@@ -2003,6 +2003,14 @@
     p.textContent = r.claim || "";
     block.append(p);
     if (hit && (r.citations || []).length) block.append(citationBox(r.citations));
+    if ((r.duanyu || []).length) {
+      const dy = node("details", "reading-citation");
+      add(dy, node("summary", null, `语料出处（断语库）· ${r.duanyu.length}`));
+      for (const d of r.duanyu) {
+        add(dy, node("p", null, `${d.id}　${d.text || ""}　——${d.source || ""}`));
+      }
+      block.append(dy);
+    }
     return block;
   }
 
@@ -2019,6 +2027,14 @@
     panel.append(node("p", "field-hint",
       `口径 ${v.adopted_variant || ""} · ${v.gender_ruleset === "female" ? "女命（官杀为夫）" : "男命（财为妻）"}`
       + ` · 版本 ${v.version || ""} · 非事实、不可证伪、不作现实决策依据`));
+    const dy = v.duanyu;
+    if (dy && dy.available) {
+      panel.append(node("p", "field-hint",
+        `语料出处：09_断语库 v${dy.version || "?"}（${dy.entry_count || 0} 条，关联规则 ${dy.linked_rules || 0} 条）`
+        + " · 不采信条目不进入输出，待核条目只列书名"));
+    } else if (dy && dy.reason) {
+      panel.append(node("p", "field-hint", dy.reason));
+    }
 
     const concl = node("div", "verdict-conclusions");
     const k = node("p");

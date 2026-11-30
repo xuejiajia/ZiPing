@@ -22,7 +22,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import relations
+from . import duanyu, relations
 from .derived import GROUP_OF_GOD, ten_star
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -491,6 +491,7 @@ def build(result: dict, config=None) -> dict:
             "tone": rule.get("tone"), "confidence": rule.get("confidence"),
             "claim": rule.get("claim"), "reading": rule.get("reading"),
             "citations": rule.get("citations") or [],
+            "duanyu": duanyu.surface(rule),
             "fact": False, "falsifiable": False,
         }
         (matched if _match(rule.get("when") or {}, ctx) else not_matched).append(item)
@@ -499,6 +500,7 @@ def build(result: dict, config=None) -> dict:
     kin_conclusion = _kin_conclusion(ctx, by_id, variant)
     fortune_conclusion = _fortune_conclusion(ctx, by_id)
     citations = [c for r in matched for c in r["citations"]]
+    lib = duanyu.load()
     gender_word = {"male": "男", "female": "女"}[gender]
     return {
         "available": True,
@@ -509,6 +511,18 @@ def build(result: dict, config=None) -> dict:
         "adopted_variant": variant,
         "gender_ruleset": gender,
         "variants": rules.get("variants") or [],
+        "duanyu": {
+            "available": bool(lib.get("ok")),
+            "version": lib.get("version"),
+            "entry_count": lib.get("entry_count"),
+            "linked_rules": sum(1 for r in (rules.get("rules") or [])
+                                if r.get("duanyu_id")),
+            "filter_note": "语料出处来自 09_断语库（只读）；"
+                           "disposition=不采信 条目不进入输出，"
+                           "verify=待核 条目只输出书名、不输出篇名与行号。",
+            "reason": None if lib.get("ok") else
+                      "断语库校验未通过，语料出处未输出：" + "；".join(lib.get("errors") or [])[:200],
+        },
         "context": {k: v for k, v in ctx.items()
                     if k not in ("always", "spouse_stems", "children_stems")},
         "kin_conclusion": kin_conclusion,
